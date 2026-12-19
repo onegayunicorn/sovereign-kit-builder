@@ -1,0 +1,95 @@
+      <section id="creationPage" class="creation-page" data-app-page="create" hidden aria-labelledby="creationTitle">
+        <header class="page-heading creation-heading">
+          <div><p class="section-kicker" data-i18n="creation.kicker">11 / PROMPT-FIRST ASSET WORKSPACE</p><h2 id="creationTitle" data-i18n="creation.title">Create, inspect, and place</h2><p data-i18n="creation.lede">Describe a game-ready asset or sector. Review its brief and project context before staging it offline or dispatching through your secure bridge.</p></div>
+          <span id="creationStatus" class="creation-status" role="status" aria-live="polite">Ready for a prompt</span>
+        </header>
+        <div class="creation-layout">
+          <aside class="panel creation-chat-panel" aria-labelledby="creationChatTitle">
+            <div class="creation-panel-heading"><div><p class="section-kicker" data-i18n="creation.chat.kicker">CREATE CHAT</p><h3 id="creationChatTitle" data-i18n="creation.chat.title">Describe what you need</h3></div><span class="creation-step">01</span></div>
+            <p class="creation-intro" data-i18n="creation.chat.intro">Describe a 3D asset, prop, environment kit, or playable sector. The builder turns it into a tracked task and an engine-ready contract.</p>
+            <div id="creationConversationEmpty" class="creation-conversation-empty"><strong data-i18n="creation.chat.emptyTitle">Start with one clear idea</strong><span data-i18n="creation.chat.emptyCopy">Your prompt and each task status will appear here.</span></div>
+            <div id="creationConversation" class="creation-conversation" aria-live="polite" aria-relevant="additions text"></div>
+            <div class="creation-prompt-chips" aria-label="Example prompts" data-i18n-aria-label="creation.chat.examplesLabel">
+              <button type="button" data-creation-prompt="airlock" data-i18n="creation.prompts.airlock">Modular sci-fi airlock door on a 2 metre grid</button>
+              <button type="button" data-creation-prompt="grate" data-i18n="creation.prompts.grate">Damaged floor-grate kit with three LOD tiers</button>
+              <button type="button" data-creation-prompt="sector" data-i18n="creation.prompts.sector">Abandoned outpost sector using existing WFC rules</button>
+            </div>
+            <form id="creationPromptForm" class="creation-prompt-form">
+              <label class="field-label" for="creationPrompt" data-i18n="creation.chat.promptLabel">Creation prompt</label>
+              <textarea id="creationPrompt" rows="4" maxlength="2000" data-i18n-placeholder="creation.chat.promptPlaceholder" placeholder="Describe the asset, its scale, materials, and intended use"></textarea>
+              <button id="creationPromptSubmit" class="button button-primary button-wide" type="submit" data-i18n="creation.chat.parsePrompt">Interpret prompt</button>
+            </form>
+            <label class="field-label" for="creationProvider" data-i18n="creation.provider.label">Generation route</label>
+            <select id="creationProvider"><option value="offline" data-i18n="creation.provider.offline">Offline deterministic contract</option><option value="meshy" data-i18n="creation.provider.meshy">Meshy via secure local bridge</option></select>
+            <p class="creation-provider-note" data-i18n="creation.provider.note">Offline mode creates a deterministic contract preview only. Meshy credentials stay in the local daemon environment.</p>
+            <details class="creation-context-details">
+              <summary data-i18n="creation.context.title">Project context sent with this task</summary>
+              <div class="creation-context-actions"><button id="creationRefreshContext" class="button button-small button-ghost" type="button" data-i18n="creation.context.refresh">Refresh from project</button><button id="creationSaveContext" class="button button-small button-ghost" type="button" data-i18n="creation.context.save">Save edited context</button></div>
+              <label class="sr-only" for="creationContext" data-i18n="creation.context.label">Editable project context in JSON format</label>
+              <textarea id="creationContext" rows="10" spellcheck="false" aria-describedby="creationContextHint"></textarea>
+              <small id="creationContextHint" data-i18n="creation.context.hint">Review or edit the JSON before dispatch. No provider secret belongs here.</small>
+            </details>
+          </aside>
+
+          <section class="panel creation-preview-panel" aria-labelledby="creationPreviewTitle">
+            <div class="creation-panel-heading"><div><p class="section-kicker" data-i18n="creation.preview.kicker">CONTRACT PREVIEW</p><h3 id="creationPreviewTitle" data-i18n="creation.preview.title">Inspect the shape</h3></div><span class="creation-step">02</span></div>
+            <p class="creation-preview-copy" data-i18n="creation.preview.copy">This deterministic 2D contract view is not a generated GLB. Drag to orbit the preview; switch overlays before review.</p>
+            <div class="creation-preview-tools">
+              <label class="creation-tool-select" for="creationMaterialMode"><span data-i18n="creation.preview.viewMode">View mode</span><select id="creationMaterialMode"><option value="material" data-i18n="creation.preview.material">Material</option><option value="wireframe" data-i18n="creation.preview.wireframe">Wireframe</option><option value="collider" data-i18n="creation.preview.colliderView">Collider</option></select></label>
+              <label class="creation-check"><input id="creationGridToggle" type="checkbox" checked><span data-i18n="creation.preview.grid">Grid</span></label>
+              <label class="creation-check"><input id="creationColliderToggle" type="checkbox"><span data-i18n="creation.preview.colliderToggle">Collider bounds</span></label>
+              <label class="creation-zoom" for="creationPreviewZoom"><span data-i18n="creation.preview.zoom">Zoom</span><input id="creationPreviewZoom" type="range" min="70" max="140" value="100"></label>
+              <button id="creationResetPreview" class="button button-small button-ghost" type="button" data-i18n="creation.preview.reset">Reset view</button>
+            </div>
+            <div class="creation-canvas-wrap"><canvas id="creationCanvas" class="creation-canvas" width="800" height="480" aria-label="Deterministic asset contract preview" data-i18n-aria-label="creation.preview.canvasLabel"></canvas><div id="creationCanvasFallback" class="creation-canvas-fallback" hidden><strong data-i18n="creation.preview.fallbackTitle">Canvas preview unavailable</strong><span data-i18n="creation.preview.fallbackCopy">The editable contract remains available on the right.</span></div></div>
+            <div class="creation-preview-footer"><span data-i18n="creation.preview.coordinate">Y-up · metres</span><button id="creationOpenRuntime" class="button button-small button-ghost" type="button" data-i18n="creation.preview.openRuntime">Open scene in runtime</button></div>
+          </section>
+
+          <aside class="panel creation-contract-panel" aria-labelledby="creationContractTitle">
+            <div class="creation-panel-heading"><div><p class="section-kicker" data-i18n="creation.contract.kicker">ASSET CONTRACT</p><h3 id="creationContractTitle" data-i18n="creation.contract.title">Review the build spec</h3></div><span id="creationSelectedTaskState" class="creation-state">—</span></div>
+            <div id="creationContractEmpty" class="creation-contract-empty"><strong data-i18n="creation.contract.emptyTitle">No task selected</strong><span data-i18n="creation.contract.emptyCopy">Submit a prompt to build an editable brief.</span></div>
+            <div id="creationContractDetail" hidden>
+              <form id="creationBriefForm" class="creation-brief-form">
+                <label class="field-label" for="creationBriefName" data-i18n="creation.brief.name">Asset name</label><input id="creationBriefName" type="text" maxlength="120">
+                <div class="creation-form-row"><div><label class="field-label" for="creationBriefType" data-i18n="creation.brief.type">Creation type</label><select id="creationBriefType"><option value="asset" data-i18n="creation.brief.typeAsset">Asset</option><option value="prop" data-i18n="creation.brief.typeProp">Prop</option><option value="kit" data-i18n="creation.brief.typeKit">Kit</option><option value="sector" data-i18n="creation.brief.typeSector">Sector</option></select></div><div><label class="field-label" for="creationBriefCategory" data-i18n="creation.brief.category">Category</label><select id="creationBriefCategory"><option value="Environment" data-i18n="creation.brief.environment">Environment</option><option value="Props" data-i18n="creation.brief.props">Props</option><option value="Characters" data-i18n="creation.brief.characters">Characters</option><option value="Pickups/UI" data-i18n="creation.brief.pickups">Pickups / UI</option></select></div></div>
+                <label class="field-label" for="creationBriefStyle" data-i18n="creation.brief.style">Visual style</label><input id="creationBriefStyle" type="text" maxlength="100">
+                <div class="creation-form-row"><div><label class="field-label" for="creationBriefScale" data-i18n="creation.brief.scale">Metric scale (m)</label><input id="creationBriefScale" type="number" min="0.1" max="100" step="0.1"></div><div><label class="field-label" for="creationBriefEngine" data-i18n="creation.brief.engine">Target engine</label><select id="creationBriefEngine"><option value="unity" data-i18n="creation.brief.unity">Unity</option><option value="godot" data-i18n="creation.brief.godot">Godot</option></select></div></div>
+                <label class="field-label" for="creationBriefMaterials" data-i18n="creation.brief.materials">Materials, comma separated</label><input id="creationBriefMaterials" type="text">
+                <div class="creation-form-row"><div><label class="field-label" for="creationBriefCollider" data-i18n="creation.brief.collider">Collider</label><select id="creationBriefCollider"><option value="Box" data-i18n="creation.colliders.box">Box</option><option value="Sphere" data-i18n="creation.colliders.sphere">Sphere</option><option value="Capsule" data-i18n="creation.colliders.capsule">Capsule</option><option value="Convex Mesh" data-i18n="creation.colliders.convex">Convex Mesh</option><option value="Cylinder" data-i18n="creation.colliders.cylinder">Cylinder</option><option value="Trigger" data-i18n="creation.colliders.trigger">Trigger</option></select></div><div><label class="field-label" for="creationBriefMass" data-i18n="creation.brief.mass">Mass (kg)</label><input id="creationBriefMass" type="number" min="0" step="0.1"></div></div>
+                <div class="creation-form-row"><div><label class="field-label" for="creationBriefFriction" data-i18n="creation.brief.friction">Friction (0–1)</label><input id="creationBriefFriction" type="number" min="0" max="1" step="0.05"></div><div><label class="field-label" for="creationBriefTriangles" data-i18n="creation.brief.triangles">Triangle budget</label><input id="creationBriefTriangles" type="number" min="100" max="1000000" step="100"></div></div>
+                <label class="field-label" for="creationBriefPlacement" data-i18n="creation.brief.placement">Placement notes</label><input id="creationBriefPlacement" type="text" maxlength="240">
+                <label class="field-label" for="creationBriefSockets" data-i18n="creation.brief.sockets">Optional WFC socket JSON</label><input id="creationBriefSockets" type="text" spellcheck="false" data-i18n-placeholder="creation.brief.socketsPlaceholder" placeholder="north, east, south, west sockets">
+              </form>
+              <div class="creation-contract-data"><h4 data-i18n="creation.contract.normalizedTitle">Normalized contract</h4><dl>
+                <div><dt data-i18n="creation.contract.name">Name / category</dt><dd><span id="creationContractName">—</span> · <span id="creationContractCategory">—</span></dd></div>
+                <div><dt data-i18n="creation.contract.dimensions">Dimensions</dt><dd id="creationContractDimensions">—</dd></div>
+                <div><dt data-i18n="creation.contract.pivot">Pivot</dt><dd id="creationContractPivot">—</dd></div>
+                <div><dt data-i18n="creation.contract.engine">Engine target</dt><dd id="creationContractEngine">—</dd></div>
+                <div><dt data-i18n="creation.contract.pbr">PBR channels</dt><dd id="creationContractPbr">—</dd></div>
+                <div><dt data-i18n="creation.contract.geometry">Geometry budget</dt><dd id="creationContractGeometry">—</dd></div>
+                <div><dt data-i18n="creation.contract.physics">Collider / mass / friction</dt><dd><span id="creationContractCollider">—</span> · <span id="creationContractPhysics">—</span></dd></div>
+                <div><dt data-i18n="creation.contract.lod">LOD0 / LOD1 / LOD2</dt><dd id="creationContractLod">—</dd></div>
+              </dl><div id="creationValidation" class="creation-validation" aria-live="polite"></div></div>
+              <details class="creation-contract-json"><summary data-i18n="creation.contract.json">Inspect contract JSON</summary><pre id="creationContractJson" tabindex="0"></pre></details>
+            </div>
+            <div class="creation-actions">
+              <button id="creationConfirmButton" class="button button-primary" type="button" disabled data-i18n="creation.actions.confirm">Confirm and dispatch</button>
+              <button id="creationStageOfflineButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.stageOffline">Stage offline</button>
+              <button id="creationDispatchStagedButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.dispatchStaged">Dispatch staged task</button>
+              <button id="creationCatalogButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.addCatalog">Add to catalog</button>
+              <button id="creationPlaceButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.place">Place in scene</button>
+              <button id="creationSendButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.sync">Send scene to engine</button>
+              <button id="creationDownloadModelButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.downloadModel">Download model via bridge</button>
+              <button id="creationDownloadContractButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.downloadContract">Download contract</button>
+              <button id="creationReviseButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.revise">Revise prompt</button>
+              <button id="creationRetryButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.retry">Retry task</button>
+              <button id="creationCancelButton" class="button button-small button-ghost" type="button" disabled data-i18n="creation.actions.cancel">Cancel tracking</button>
+            </div>
+          </aside>
+        </div>
+        <section class="panel creation-activity-panel" aria-labelledby="creationActivityTitle">
+          <div class="creation-activity-heading"><div><p class="section-kicker" data-i18n="creation.activity.kicker">TASK QUEUE / ACTIVITY</p><h3 id="creationActivityTitle" data-i18n="creation.activity.title">Creation history</h3></div><span id="creationTaskCount" class="creation-task-count">0</span></div>
+          <div class="creation-activity-meta"><span id="creationActivityStatus">Tasks stay in this workspace.</span><span><span data-i18n="creation.activity.bridge">Bridge</span>: <strong id="creationBridgeState">Offline</strong></span><span><span data-i18n="creation.activity.lastUpdate">Last task update</span>: <strong id="creationLastSync">—</strong></span><span data-i18n="creation.activity.version">Manifest 1.6.0</span></div>
+          <ol id="creationTaskList" class="creation-task-list" aria-label="Generation task history" data-i18n-aria-label="creation.activity.taskList"></ol>
+        </section>
+      </section>

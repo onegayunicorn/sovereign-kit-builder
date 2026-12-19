@@ -1,0 +1,82 @@
+      <section class="hero" data-app-page="overview">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">PRODUCTION WORKBENCH / v1.0</p>
+          <h1 data-i18n="hero.title">Turn a game idea into an engine-ready kit.</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Design your art direction, physics, folder hierarchy, and build automation in one focused workspace.</p>
+        </div>
+        <div class="hero-badge"><span class="badge-icon" aria-hidden="true">04</span><span><strong data-i18n="hero.badgeTitle">Live pipeline</strong><small data-i18n="hero.badgeCopy">ready to execute</small></span></div>
+      </section>
+
+      <section class="dashboard-section" data-app-page="overview" aria-labelledby="dashboardTitle">
+        <div class="dashboard-heading">
+          <div><p class="section-kicker" data-i18n="dashboard.kicker">OPERATIONS DASHBOARD</p><h2 id="dashboardTitle" data-i18n="dashboard.title">Sovereign control surface</h2></div>
+          <div class="dashboard-heading-actions">
+            <span id="dashboardPulse" class="dashboard-pulse"><i></i><span data-i18n="dashboard.live">Live workspace</span></span>
+            <button id="runWorkspaceAuditButton" class="button button-small button-ghost" type="button" data-i18n="audit.button">Run workspace audit</button>
+          </div>
+        </div>
+        <section id="workspaceAuditPanel" class="workspace-audit-panel" hidden aria-labelledby="workspaceAuditTitle">
+          <div class="workspace-audit-head">
+            <div><h3 id="workspaceAuditTitle" data-i18n="audit.title">Workspace audit</h3><p class="workspace-audit-note" data-i18n="audit.note">Structural checks only; no bridge, GitHub, or build requests are sent.</p></div>
+            <p id="workspaceAuditSummary" class="workspace-audit-summary" role="status" aria-live="polite" data-i18n="audit.summary.ready">No audit has been run yet.</p>
+          </div>
+          <ol id="workspaceAuditResults" class="workspace-audit-results" aria-label="Audit results" data-i18n-aria-label="audit.resultsLabel"></ol>
+        </section>
+        <div class="hero-cards">
+          <article class="hero-card topology-card">
+            <div class="hero-card-top"><span class="hero-card-index">01</span><span class="hero-card-badge" data-i18n="dashboard.engine.badge">UNITY / GODOT</span></div>
+            <h3 data-i18n="dashboard.engine.title">Engine topology</h3>
+            <div class="hero-card-status"><span id="heroEngineStatus" class="status-dot"></span><strong id="heroEngineTarget">Unity 2022.3 LTS</strong><span data-i18n="dashboard.engine.synced">synchronized</span></div>
+            <dl class="hero-metrics"><div><dt data-i18n="dashboard.engine.manifest">Manifest</dt><dd>v1.4.0</dd></div><div><dt data-i18n="dashboard.engine.coordinates">Coordinates</dt><dd>Y-up / metric</dd></div><div><dt data-i18n="dashboard.engine.material">Material</dt><dd>ORM packed</dd></div></dl>
+            <div class="hero-card-controls"><label class="sr-only" for="targetEngineSelect" data-i18n="dashboard.engine.targetLabel">Target engine</label><select id="targetEngineSelect"><option value="unity" data-i18n="dashboard.engine.unity">Unity 2022.3 LTS</option><option value="godot" data-i18n="dashboard.engine.godot">Godot 4.2+</option></select><button id="syncTargetsButton" class="card-action" type="button" data-i18n="dashboard.engine.sync">Sync targets</button></div>
+            <div class="format-toggles"><label><input id="unityFormatToggle" type="checkbox" checked><span>.unitypackage</span></label><label><input id="godotFormatToggle" type="checkbox" checked><span>.tscn / .pck</span></label></div>
+          </article>
+
+          <article class="hero-card integrity-card">
+            <div class="hero-card-top"><span class="hero-card-index">02</span><span class="hero-card-badge success-badge" data-i18n="dashboard.integrity.badge">14 / 14 VERIFIED</span></div>
+            <h3 data-i18n="dashboard.integrity.title">Asset integrity</h3>
+            <div class="hero-card-status"><span class="status-dot success"></span><strong id="heroAssetCount">14 assets</strong><span data-i18n="dashboard.integrity.health">registry healthy</span></div>
+            <dl class="hero-metrics"><div><dt data-i18n="dashboard.integrity.triangles">Triangle budget</dt><dd id="heroTriangleCount">18.7k tris</dd></div><div><dt data-i18n="dashboard.integrity.colliders">Colliders</dt><dd>100%</dd></div><div><dt data-i18n="dashboard.integrity.rigs">Rig coverage</dt><dd>1 + 1</dd></div></dl>
+            <div class="hero-card-controls"><button id="catalogDashboardButton" class="card-action" type="button" data-i18n="dashboard.integrity.catalog">View catalog</button><button id="physicsDashboardButton" class="card-action secondary" type="button" data-i18n="dashboard.integrity.physics">Physics table</button></div>
+          </article>
+
+          <article class="hero-card scene-card">
+            <div class="hero-card-top"><span class="hero-card-index">03</span><span class="hero-card-badge" data-i18n="dashboard.scene.badge">PROCEDURAL</span></div>
+            <h3 data-i18n="dashboard.scene.title">Scene composition</h3>
+            <div class="hero-card-status"><span class="status-dot accent"></span><strong id="heroNodeCount">8 nodes</strong><span data-i18n="dashboard.scene.active">active layout</span></div>
+            <dl class="hero-metrics"><div><dt data-i18n="dashboard.scene.grid">Metric grid</dt><dd id="heroGridSize">2.0m snap</dd></div><div><dt data-i18n="dashboard.scene.level">Level</dt><dd id="heroSceneName">Sector_04</dd></div><div><dt data-i18n="dashboard.scene.mix">Static / dynamic</dt><dd id="heroSceneMix">75% / 25%</dd></div></dl>
+            <div class="hero-card-controls"><button id="clearDashboardButton" class="card-action secondary" type="button" data-i18n="dashboard.scene.clear">Clear grid</button><button id="rotateDashboardButton" class="card-action secondary" type="button" data-i18n="dashboard.scene.rotate">Rotate (R)</button><button id="autofillDashboardButton" class="card-action" type="button" data-i18n="dashboard.scene.autofill">Auto-fill ground</button></div>
+            <button id="exportLayoutDashboardButton" class="card-link" type="button"><span data-i18n="dashboard.scene.export">Export layout recipe</span><span aria-hidden="true">↗</span></button>
+          </article>
+
+          <article class="hero-card bridge-card">
+            <div class="hero-card-top"><span class="hero-card-index">04</span><span class="hero-card-badge" data-i18n="dashboard.bridge.badge">LOCALHOST :8420</span></div>
+            <h3 data-i18n="dashboard.bridge.title">Bridge daemon</h3>
+            <div class="hero-card-status"><span id="heroBridgeStatus" class="status-dot offline"></span><strong id="heroBridgeLabel">Offline</strong><span id="heroBridgePing">—</span></div>
+            <dl class="hero-metrics"><div><dt data-i18n="dashboard.bridge.directory">Ingestion directory</dt><dd id="heroBridgeDirectory">./GameAssets_…</dd></div><div><dt data-i18n="dashboard.bridge.transport">Transport</dt><dd>REST / WS</dd></div><div><dt data-i18n="dashboard.bridge.pending">Pending writes</dt><dd id="heroPendingWrites">0</dd></div></dl>
+            <div class="hero-card-controls"><button id="resyncDashboardButton" class="card-action" type="button" data-i18n="dashboard.bridge.resync">Manual re-sync</button><button id="diagnosticsDashboardButton" class="card-action secondary" type="button" data-i18n="dashboard.bridge.diagnostics">Diagnostics</button></div>
+            <button id="logsDashboardButton" class="card-link" type="button"><span data-i18n="dashboard.bridge.logs">Open bridge logs</span><span aria-hidden="true">↗</span></button>
+          </article>
+
+          <article class="hero-card pipeline-card">
+            <div class="hero-card-top"><span class="hero-card-index">05</span><span class="hero-card-badge" data-i18n="dashboard.pipeline.badge">OPTIMIZED</span></div>
+            <h3 data-i18n="dashboard.pipeline.title">Production pipeline</h3>
+            <div class="hero-card-status"><span class="status-dot success"></span><strong>LOD0 / LOD1 / LOD2</strong><span data-i18n="dashboard.pipeline.active">tri-tier active</span></div>
+            <dl class="hero-metrics"><div><dt data-i18n="dashboard.pipeline.compression">Compression</dt><dd>Draco v1.5</dd></div><div><dt data-i18n="dashboard.pipeline.reduction">Expected reduction</dt><dd>~68%</dd></div><div><dt data-i18n="dashboard.pipeline.frame">Frame target</dt><dd>60 FPS</dd></div></dl>
+            <div class="hero-card-controls"><button id="lodDashboardButton" class="card-action secondary" type="button" data-i18n="dashboard.pipeline.lod">Run LOD optimizer</button><button id="buildDashboardButton" class="card-action" type="button"><span data-i18n="dashboard.pipeline.build">Trigger build</span><span aria-hidden="true">⚡</span></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="module-section" data-app-page="overview" aria-labelledby="moduleTitle">
+        <div class="module-heading"><div><p class="section-kicker" data-i18n="modules.kicker">APP MODULE TOPOLOGY</p><h2 id="moduleTitle" data-i18n="modules.title">One workspace, six production surfaces</h2></div><p data-i18n="modules.subtitle">Every module writes to the same manifest contract.</p></div>
+        <div class="module-grid">
+          <article class="module-card"><span class="module-number">01</span><div><h3 data-i18n="modules.brief.title">Project brief & manifest</h3><p data-i18n="modules.brief.copy">Theme, engine targets, coordinate rules, and generated metadata.</p></div><button id="briefModuleButton" class="module-jump" type="button" data-i18n="modules.open">Open module</button></article>
+          <article class="module-card"><span class="module-number">02</span><div><h3 data-i18n="modules.grid.title">Metric grid assembler</h3><p data-i18n="modules.grid.copy">Click-to-place layout editing with snap, rotation, and recipe export.</p></div><button id="gridModuleButton" class="module-jump" type="button" data-i18n="modules.open">Open module</button></article>
+          <article class="module-card"><span class="module-number">03</span><div><h3 data-i18n="modules.inspector.title">Asset inspector & physics</h3><p data-i18n="modules.inspector.copy">Geometry metrics, collider contracts, mass, and friction at a glance.</p></div><button id="inspectorModuleButton" class="module-jump" type="button" data-i18n="modules.open">Open module</button></article>
+          <article class="module-card"><span class="module-number">04</span><div><h3 data-i18n="modules.lod.title">LOD & geometry optimizer</h3><p data-i18n="modules.lod.copy">Three distance tiers with Draco compression and UV-safe decimation targets.</p></div><button id="lodModuleButton" class="module-jump" type="button" data-i18n="modules.open">Open module</button></article>
+          <article class="module-card"><span class="module-number">05</span><div><h3 data-i18n="modules.bridge.title">Local bridge & hot reload</h3><p data-i18n="modules.bridge.copy">Write recipes to disk, diagnose the daemon, and stream scene updates.</p></div><button id="bridgeModuleButton" class="module-jump" type="button" data-i18n="modules.open">Open module</button></article>
+          <article class="module-card"><span class="module-number">06</span><div><h3 data-i18n="modules.builder.title">Headless engine builder</h3><p data-i18n="modules.builder.copy">Build Unity packages and Godot scenes from one shared recipe.</p></div><button id="builderModuleButton" class="module-jump" type="button" data-i18n="modules.run">Run builder</button></article>
+          <article class="module-card"><span class="module-number">07</span><div><h3 data-i18n="modules.creation.title">AI creation workspace</h3><p data-i18n="modules.creation.copy">Turn a prompt into a reviewable contract, staged task, and scene-ready asset.</p></div><button id="creationModuleButton" class="module-jump" type="button" data-i18n="modules.creation.open">Open AI Create</button></article>
+        </div>
+      </section>
