@@ -1,4 +1,5 @@
 import { createZipBlob, downloadBlob } from './zip_builder.js';
+import { inspectModel } from './model_inspect.js';
 
 const WAYPOINTS = {
   workbench: { x: -0.32, y: 0.08, scale: 0.92, labelKey: 'portal.npcWpBench' },
@@ -201,6 +202,8 @@ function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 export function createPortalNpcLab({ t, notify }) {
   const byId = (id) => document.getElementById(id);
+  const root = document.querySelector('[data-app-page="portal"]');
+  const characterViewVisible = () => root?.querySelector('[data-portal-tab="character"]')?.getAttribute('aria-pressed') === 'true';
   function bind() {
     const canvas = byId('portalNpcCanvas');
     if (!canvas) return;
@@ -321,14 +324,24 @@ export function createPortalNpcLab({ t, notify }) {
 
     const glbInput = byId('portalNpcGlbInput');
     if (glbInput) {
-      glbInput.addEventListener('change', () => {
+      glbInput.addEventListener('change', async () => {
         const file = glbInput.files?.[0];
         const out = byId('portalNpcGlbStatus');
         if (!file || !out) return;
         out.hidden = false;
-        out.textContent = t('portal.npcGlbLoaded', { name: file.name, size: Math.round(file.size / 1024) });
-        expression = t('portal.npcExprAnimated');
-        updateHud();
+        try {
+          const inspection = inspectModel(file.name, new Uint8Array(await file.arrayBuffer()));
+          if (!inspection.inspected) throw new Error('invalid model');
+          out.textContent = t('portal.npcGlbLoaded', {
+            name: file.name,
+            meshes: inspection.meshes,
+            vertices: inspection.vertices,
+            triangles: inspection.triangles,
+            animations: inspection.animations,
+          });
+        } catch {
+          out.textContent = t('portal.npcGlbError');
+        }
       });
     }
 
@@ -356,11 +369,18 @@ export function createPortalNpcLab({ t, notify }) {
     function resize() {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(300, Math.round(rect.width * dpr));
-      canvas.height = Math.max(220, Math.round(rect.height * dpr));
+      const width = Math.max(1, Math.round(rect.width * dpr));
+      const height = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
     }
+    let resizeFrame = 0;
+    const scheduleResize = () => { cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(resize); };
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(scheduleResize);
+      observer.observe(canvas.parentElement || canvas);
+    } else window.addEventListener('resize', scheduleResize);
     resize();
-    window.addEventListener('resize', resize);
 
     canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener('pointermove', (e) => {
@@ -443,6 +463,7 @@ export function createPortalNpcLab({ t, notify }) {
 
     function frame(now) {
       if (!running) return;
+      if (!characterViewVisible()) { requestAnimationFrame(frame); return; }
       const time = now / 1000;
       const w = canvas.width; const h = canvas.height;
       if (moving) {

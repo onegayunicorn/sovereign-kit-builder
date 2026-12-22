@@ -1,0 +1,49 @@
+<section id="meshyDashboardPage" class="dashboards-page meshy-dashboard-page" data-app-page="meshy" hidden aria-labelledby="meshyDashboardTitle">
+  <header class="page-heading dashboards-heading">
+    <div><p class="section-kicker" data-i18n="meshyDashboard.kicker">MESHY / BRIDGE JOB CONSOLE</p><h2 id="meshyDashboardTitle" data-i18n="meshyDashboard.title">3D Model Builder</h2><p data-i18n="meshyDashboard.lede">Configure a real Meshy workflow through your local daemon, then track provider progress and download completed outputs.</p></div>
+    <span id="meshyDashboardConnection" class="dashboard-status" data-state="offline" data-i18n="meshyDashboard.offline">Bridge offline</span>
+  </header>
+  <div class="meshy-dashboard-notice" role="note"><strong data-i18n="meshyDashboard.noticeTitle">Real jobs, no simulated credits</strong><p data-i18n="meshyDashboard.noticeCopy">Generation requires your running local daemon and Meshy credentials. This dashboard never claims a model was generated locally. Hosted pages may block loopback connections.</p></div>
+  <div class="meshy-dashboard-layout">
+    <aside class="panel meshy-settings-panel" aria-labelledby="meshySettingsTitle">
+      <h3 id="meshySettingsTitle" data-i18n="meshyDashboard.settings">Model settings</h3>
+      <form id="meshyDashboardForm" class="dashboard-form-stack">
+        <label class="field-label" for="meshyDashboardWorkflow" data-i18n="meshyDashboard.workflow">Workflow</label>
+        <select id="meshyDashboardWorkflow"><option value="text-to-3d" data-i18n="meshyDashboard.textWorkflow">Text to 3D</option><option value="image-to-3d" data-i18n="meshyDashboard.imageWorkflow">Image to 3D</option><option value="rig" data-i18n="meshyDashboard.rigWorkflow">Auto-rig model</option><option value="animate" data-i18n="meshyDashboard.animateWorkflow">Apply animation</option><option value="print-basics" data-i18n="meshyDashboard.printWorkflow">Print analysis</option></select>
+        <label class="field-label" for="meshyDashboardModel" data-i18n="meshyDashboard.model">Mesh model</label>
+        <select id="meshyDashboardModel"><option value="meshy-7.5" data-i18n="meshyDashboard.flagship">Meshy 7.5 · Flagship</option><option value="meshy-7.1" data-i18n="meshyDashboard.standard">Meshy 7.1 · Standard</option><option value="meshy-t3-preview" data-i18n="meshyDashboard.topologyModel">Smart Topology T3 · Quads</option><option value="meshy-6-lite" data-i18n="meshyDashboard.fast">Meshy 6 Lite · Fast</option></select>
+        <label class="field-label" for="meshyDashboardTextureModel" data-i18n="meshyDashboard.textureModel">Texture model</label>
+        <select id="meshyDashboardTextureModel"><option value="meshy-7">Meshy 7 · PBR</option><option value="meshy-6-lite">Meshy 6 Lite</option><option value="meshy-n1">Meshy N1 · Base color</option></select>
+        <label class="field-label" for="meshyDashboardPrompt" data-i18n="meshyDashboard.prompt">Prompt / motion description</label>
+        <textarea id="meshyDashboardPrompt" rows="5" maxlength="1600" data-i18n-placeholder="meshyDashboard.promptPlaceholder" placeholder="Cyberpunk helmet with a glowing visor, clean PBR, game-ready topology"></textarea>
+        <label class="field-label" for="meshyDashboardSource" data-i18n="meshyDashboard.source">Model ID or URL (rig / animate / print)</label>
+        <input id="meshyDashboardSource" type="text" spellcheck="false" data-i18n-placeholder="meshyDashboard.sourcePlaceholder" placeholder="Provider task ID or https://…glb">
+        <label class="field-label" for="meshyDashboardPrintHeight" data-i18n="meshyDashboard.printHeight">Print target height (mm)</label>
+        <input id="meshyDashboardPrintHeight" type="number" min="10" max="1000" value="150">
+        <label class="field-label" for="meshyDashboardImage" data-i18n="meshyDashboard.reference">Reference image (image workflow)</label>
+        <input id="meshyDashboardImage" type="file" accept="image/png,image/jpeg,image/webp">
+        <img id="meshyDashboardPreview" class="meshy-reference-preview" alt="Selected reference" data-i18n-alt="meshyDashboard.previewAlt" hidden>
+        <fieldset class="meshy-option-grid"><legend data-i18n="meshyDashboard.quality">Geometry quality</legend><label><input type="radio" name="meshyQuality" value="standard" checked><span data-i18n="meshyDashboard.standardQuality">Standard</span></label><label><input type="radio" name="meshyQuality" value="2k"><span>Ultra 2K</span></label><label><input type="radio" name="meshyQuality" value="4k"><span>Ultra 4K</span></label></fieldset>
+        <label class="field-label" for="meshyDashboardTextureResolution" data-i18n="meshyDashboard.textureResolution">Texture resolution</label>
+        <select id="meshyDashboardTextureResolution"><option value="2k">2K</option><option value="4k">4K</option><option value="8k">8K</option></select>
+        <label class="dashboard-check-field"><input id="meshyDashboardPbr" type="checkbox" checked><span data-i18n="meshyDashboard.pbr">PBR textures</span></label>
+        <label class="dashboard-check-field"><input id="meshyDashboardTopology" type="checkbox"><span data-i18n="meshyDashboard.topology">Smart topology / low-poly</span></label>
+        <label class="dashboard-check-field"><input id="meshyDashboardEnhance" type="checkbox" checked><span data-i18n="meshyDashboard.enhance">Image enhancement</span></label>
+        <button id="meshyDashboardGenerate" class="button button-primary button-wide" type="submit" data-i18n="meshyDashboard.generate">Send generation job</button>
+      </form>
+      <p id="meshyDashboardStatus" class="dashboard-inline-status" role="status" aria-live="polite" data-i18n="meshyDashboard.idle">Choose a workflow and submit a job through the bridge.</p>
+    </aside>
+    <main class="meshy-main-column">
+      <section class="panel meshy-viewer-panel" aria-labelledby="meshyViewerTitle">
+        <div class="meshy-panel-heading"><div><p class="section-kicker" data-i18n="meshyDashboard.viewerKicker">OUTPUT INSPECTOR</p><h3 id="meshyViewerTitle" data-i18n="meshyDashboard.viewer">Generated model</h3></div><span id="meshySelectedTask" class="dashboard-status">—</span></div>
+        <div id="meshyViewerEmpty" class="meshy-viewer-empty"><strong data-i18n="meshyDashboard.emptyTitle">No output selected</strong><p data-i18n="meshyDashboard.emptyCopy">Completed jobs with a GLB URL will appear here. Select a job below to inspect it.</p></div>
+        <div id="meshyViewerResult" hidden><img id="meshyResultThumb" alt="Generated model thumbnail" data-i18n-alt="meshyDashboard.resultAlt"><div class="meshy-result-actions"><a id="meshyDownloadModel" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="meshyDashboard.download">Download GLB</a><button id="meshyCopyModelUrl" class="button button-secondary" type="button" data-i18n="meshyDashboard.copyUrl">Copy model URL</button></div></div>
+      </section>
+      <section class="panel" aria-labelledby="meshyJobsTitle">
+        <div class="meshy-panel-heading"><div><p class="section-kicker" data-i18n="meshyDashboard.jobsKicker">PROVIDER TASKS</p><h3 id="meshyJobsTitle" data-i18n="meshyDashboard.jobs">Generation jobs</h3></div><div class="meshy-job-actions"><button id="meshyRefreshJobs" class="button button-small button-ghost" type="button" data-i18n="meshyDashboard.refresh">Refresh</button><button id="meshyClearJobs" class="button button-small button-ghost" type="button" data-i18n="meshyDashboard.clearHistory">Clear history</button></div></div>
+        <p id="meshyJobsEmpty" class="dashboard-empty" data-i18n="meshyDashboard.jobsEmpty">No jobs yet. Submitted tasks are saved on this device.</p>
+        <ul id="meshyJobsList" class="meshy-jobs-list"></ul>
+      </section>
+    </main>
+  </div>
+</section>

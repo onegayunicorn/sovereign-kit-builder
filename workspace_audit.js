@@ -1,10 +1,15 @@
-const PAGE_KEYS = ['overview', 'project', 'create', 'lab', 'portal', 'tripo', 'world', 'runtime', 'developer', 'settings'];
+const PAGE_KEYS = ['overview', 'project', 'create', 'character', 'realCharacter', 'lifeBuilder', 'meshy', 'studio', 'lab', 'portal', 'tripo', 'world', 'runtime', 'developer', 'settings'];
 
 const WORKFLOW_CONTROLS = [
   { key: 'audit.check.project', ids: ['briefForm', 'fileList', 'previewContent', 'bundleButton', 'sourceBundleButton', 'studioImportFilesButton', 'studioImportFolderButton', 'studioBuilderForm', 'studioCanvas', 'studioGenerateButton', 'studioAddButton', 'connectButton', 'syncButton', 'unityButton', 'godotButton'] },
   { key: 'audit.check.creation', ids: ['creationPromptForm', 'creationPrompt', 'creationProvider', 'creationContext', 'creationCanvas', 'creationBriefForm', 'creationContractDetail'] },
+  { key: 'audit.check.character', ids: ['characterCanvas', 'characterSkinColor', 'characterHead', 'characterChest', 'characterArms', 'characterLegs', 'characterHairStyle', 'characterTopStyle', 'characterSwayButton', 'characterRandomizeButton', 'characterSaveButton', 'characterLoadButton'] },
+  { key: 'audit.check.realCharacter', ids: ['realCharacterCanvas', 'realCharacterImportForm', 'realCharacterModelFile', 'realCharacterDependencies', 'realCharacterImportButton', 'realCharacterFocus', 'realCharacterScreenshot', 'realCharacterExportSettings', 'realCharacterExposure', 'realCharacterClip', 'realCharacterPlay', 'realCharacterTurntable'] },
+  { key: 'audit.check.lifeBuilder', ids: ['lifeBuilderCanvas', 'lifeBuilderForm', 'lifeBuilderFileInput', 'lifeBuilderImageList', 'lifeBuilderMode', 'lifeBuilderModel', 'lifeBuilderQuality', 'lifeBuilderTextureModel', 'lifeBuilderPrompt', 'lifeBuilderPbr', 'lifeBuilderEnhance', 'lifeBuilderGenerate', 'lifeBuilderStatus', 'lifeBuilderJobsList', 'lifeBuilderRefresh'] },
+  { key: 'audit.check.meshyDashboard', ids: ['meshyDashboardForm', 'meshyDashboardWorkflow', 'meshyDashboardModel', 'meshyDashboardTextureModel', 'meshyDashboardPrompt', 'meshyDashboardImage', 'meshyDashboardGenerate', 'meshyDashboardStatus', 'meshyJobsList', 'meshyRefreshJobs'] },
+  { key: 'audit.check.studioDashboard', ids: ['studioDiscoverGrid', 'studioCreateForm', 'studioCreatePrompt', 'studioAnimateForm', 'studioPrintForm', 'studioAssetsGrid', 'studioExportLibrary', 'studioImportLibrary', 'studioInstallButton'] },
   { key: 'audit.check.lab', ids: ['labSettingsForm', 'labCanvas', 'labView', 'labClip', 'labPlayButton', 'labSkeletonButton', 'labPrompt', 'labPrintButton', 'labDownloadKitButton', 'labFileList'] },
-  { key: 'audit.check.portal', ids: ['hudContainer', 'vortexCanvas'] },
+  { key: 'audit.check.portal', ids: ['hudContainer', 'vortexCanvas', 'portalForm', 'portalBrain', 'portalFireBtn', 'portalVideoInput', 'portalAnimCanvas', 'portalMotionSelect', 'portalGlbInput', 'portalTimelineNext', 'portalCharKitBtn', 'portalNpcCanvas', 'portalNpcForm', 'portalNpcGlbInput', 'portalConvertBtn', 'portalBlueprintBtn', 'portalMatrixTitle'] },
   { key: 'audit.check.tripo', ids: ['tripoConnectionForm', 'tripoEndpoint', 'tripoConnectButton', 'tripoDisconnectButton', 'tripoPingButton', 'tripoTransferForm', 'tripoModelFile', 'tripoSendButton', 'tripoEngineList', 'tripoDownloadEngineButton', 'tripoLog', 'tripoSourceSelect', 'tripoDownloadBundleButton', 'tripoContentTitle', 'tripoHistoryList'] },
   { key: 'audit.check.world', ids: ['sceneGrid', 'sceneAssetSelect', 'placementList', 'assetCatalog', 'inspectorSelect', 'wfcGenerateButton', 'regenerateSceneButton', 'downloadSceneButton'] },
   { key: 'audit.check.runtime', ids: ['runtimeCanvas', 'runtimeExportButton', 'graphicsAAMode', 'graphicsSsaoToggle', 'graphicsResetHistoryButton'] },
@@ -66,6 +71,12 @@ export function createWorkspaceAudit({ t }) {
       const missing = ids.filter((id) => !byId(id));
       add(key, missing.length ? 'fail' : 'pass', missing.length ? 'audit.detail.controlsMissing' : 'audit.detail.controlsPass', { count: ids.length, missing: missing.join(', ') });
     });
+
+    const portalRoot = document.querySelector('[data-app-page="portal"]');
+    const portalTabs = [...(portalRoot?.querySelectorAll('[data-portal-tab]') || [])];
+    const portalViews = new Set(portalTabs.map((tab) => tab.dataset.portalTab));
+    const portalViewsOk = ['live', 'character', 'tools'].every((view) => portalViews.has(view) && portalRoot.querySelectorAll(`[data-portal-view="${view}"]`).length > 0) && portalTabs.every((tab) => tab.hasAttribute('aria-pressed'));
+    add('audit.check.portalViews', portalViewsOk ? 'pass' : 'fail', portalViewsOk ? 'audit.detail.portalViewsPass' : 'audit.detail.portalViewsFail', { count: portalTabs.length });
 
     const runtimeTabs = [...document.querySelectorAll('.runtime-tab')];
     const runtimeViews = new Set(runtimeTabs.map((tab) => tab.dataset.tab));

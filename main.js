@@ -14,7 +14,6 @@ import { mountWorkspacePages } from './page_loader.js';
 import { createExportTargetController, filterExportFiles } from './export_targets.js';
 import { assetSeeds, frictionMap } from './asset_seeds.js';
 import { createProjectStudio } from './project_studio.js';
-import { fileBytes } from './project_files.js';
 import { createExecutionController } from './execution_controller.js';
 import { requestBridge } from './bridge_client.js';
 import { prepareStandaloneRuntime } from './standalone_runtime.js';
@@ -27,6 +26,15 @@ import { createPortalAnimation } from './portal_animation.js';
 import { createPortalCharacter } from './portal_character.js';
 import { createPortalNpcLab } from './portal_npc_lab.js';
 import { createTripoWorkspace } from './tripo_workspace.js';
+import { createCharacterDashboard } from './character_dashboard.js';
+import { createAssetLibrary } from './dashboard_library.js';
+import { createMeshyDashboard } from './meshy_dashboard.js';
+import { createStudioDashboard } from './studio_dashboard.js';
+import { createRealCharacterDashboard } from './real_character_dashboard.js';
+import { createLifeBuilderDashboard } from './life_builder_dashboard.js';
+import { createJobTimeline } from './job_timeline.js';
+import { createDraftStore } from './draft_store.js';
+import { createFileBrowser } from './file_browser.js';
 
 await prepareStandaloneRuntime();
 const pagesMounted = await mountWorkspacePages();
@@ -48,7 +56,9 @@ let files = [];
 let projectStudio;
 let selectedFile = '';
 let selectedAsset = assetSeeds[0].id;
-let jobs = [];
+let fileBrowser;
+let draftStore;
+let jobTimeline;
 let sceneLayout = [
   { assetId: 'floor_grate_2x2m', x: 0, y: 0, z: 0, rotationY: 0 },
   { assetId: 'floor_grate_2x2m', x: 1, y: 0, z: 0, rotationY: 0 },
@@ -73,10 +83,6 @@ let productionController;
 
 const byId = (id) => document.getElementById(id);
 const form = byId('briefForm');
-const fileList = byId('fileList');
-const previewContent = byId('previewContent');
-const previewPath = byId('previewPath');
-const previewType = byId('previewType');
 
 function themeLabel(theme) {
   const key = { SciFi_Outpost: 'themes.scifi', Cyberpunk_City: 'themes.cyberpunk', Medieval_Fantasy: 'themes.medieval', Cozy_Village: 'themes.cozy' }[theme];
@@ -107,22 +113,8 @@ function applyDraft(draft) {
   byId('includeCi').checked = draft.includeCi !== false;
 }
 
-async function saveDraft() {
-  try {
-    if (window.miniappsAI?.storage) await window.miniappsAI.storage.setItem('sovereign-kit-draft', JSON.stringify(getDraft()));
-  } catch (error) {
-    console.warn('Draft could not be saved.', error);
-  }
-}
-
-async function loadDraft() {
-  try {
-    const raw = window.miniappsAI?.storage ? await window.miniappsAI.storage.getItem('sovereign-kit-draft') : null;
-    if (raw) applyDraft({ ...DEFAULT_DRAFT, ...JSON.parse(raw) });
-  } catch (error) {
-    applyDraft(DEFAULT_DRAFT);
-  }
-}
+const saveDraft = () => draftStore.saveDraft();
+const loadDraft = () => draftStore.loadDraft();
 
 function readmeContent(draft, root) {
   const requirements = draft.requirements.split('\n').map((item) => item.trim()).filter(Boolean).map((item) => `- ${item}`).join('\n') || '- Modular, engine-ready asset kit';
@@ -345,7 +337,7 @@ function autoFillGround() {
 
 function openLodFile() {
   const lodFile = files.find((file) => file.path === 'tools/lod_optimizer.py');
-  if (lodFile) selectFile(lodFile.path);
+  if (lodFile) { selectedFile = lodFile.path; selectFile(lodFile.path); }
   document.querySelector('.output-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   showToast(t('toast.lodReady'));
 }
@@ -355,46 +347,9 @@ function downloadSceneRecipe() {
   showToast(t('toast.sceneDownloaded'));
 }
 
-function renderFiles() {
-  fileList.replaceChildren();
-  const groups = [...new Set(files.map((file) => file.group))];
-  groups.forEach((group) => {
-    const heading = document.createElement('div');
-    heading.className = 'file-group';
-    heading.textContent = group;
-    fileList.append(heading);
-    files.filter((file) => file.group === group).forEach((file) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `file-item${file.path === selectedFile ? ' active' : ''}`;
-      const icon = document.createElement('span');
-      icon.className = 'file-icon';
-      icon.textContent = file.type;
-      const label = document.createElement('span');
-      label.textContent = file.path.split('/').pop();
-      button.append(icon, label);
-      button.addEventListener('click', () => selectFile(file.path));
-      fileList.append(button);
-    });
-  });
-}
-
-function selectFile(path) {
-  const file = files.find((item) => item.path === path) || files[0];
-  if (!file) return;
-  selectedFile = file.path;
-  previewPath.textContent = file.path;
-  previewType.textContent = file.type;
-  previewContent.textContent = file.binary ? t('studio.binaryPreview', { size: file.size || 0, type: file.type }) : String(file.content ?? '');
-  renderFiles();
-}
-
-function updateStats() {
-  byId('assetCount').textContent = assetSeeds.length;
-  byId('fileCount').textContent = files.length;
-  const folders = new Set(files.flatMap((file) => file.path.split('/').slice(0, -1).map((_, index, parts) => parts.slice(0, index + 1).join('/'))));
-  byId('folderCount').textContent = folders.size + 4;
-}
+const renderFiles = () => fileBrowser.renderFiles();
+const selectFile = (path) => { selectedFile = path; fileBrowser.selectFile(path); selectedFile = fileBrowser.getSelectedPath(); };
+const updateStats = () => fileBrowser.updateStats(assetSeeds.length);
 
 function showToast(message) {
   const toast = byId('toast');
@@ -418,46 +373,9 @@ function getAsset(id) {
   return assetSeeds.find((asset) => asset.id === id) || assetSeeds[0];
 }
 
-function renderJobs() {
-  const timeline = byId('jobTimeline');
-  timeline.replaceChildren();
-  byId('jobCount').textContent = jobs.length;
-  if (!jobs.length) {
-    const empty = document.createElement('li');
-    empty.className = 'job-empty';
-    empty.textContent = t('execution.noJobs');
-    timeline.append(empty);
-    return;
-  }
-  jobs.slice(-6).reverse().forEach((job) => {
-    const item = document.createElement('li');
-    item.className = `job-item ${job.state}`;
-    const dot = document.createElement('span');
-    dot.className = 'job-dot';
-    const copy = document.createElement('span');
-    copy.className = 'job-copy';
-    const title = document.createElement('strong');
-    title.textContent = job.title;
-    const detail = document.createElement('small');
-    detail.textContent = job.detail;
-    copy.append(title, detail);
-    item.append(dot, copy);
-    timeline.append(item);
-  });
-}
-
-function addJob(title, detail, state = 'running') {
-  const job = { id: `${Date.now()}-${Math.random()}`, title, detail, state };
-  jobs.push(job);
-  renderJobs();
-  return job;
-}
-
-function finishJob(job, state, detail) {
-  job.state = state;
-  job.detail = detail;
-  renderJobs();
-}
+const renderJobs = () => jobTimeline.renderJobs();
+const addJob = (...args) => jobTimeline.addJob(...args);
+const finishJob = (...args) => jobTimeline.finishJob(...args);
 
 function bridgeBase() {
   return byId('bridgeUrl').value.trim().replace(/\/$/, '');
@@ -478,9 +396,9 @@ function buildWorkspace() {
   const productionFiles = (productionController?.getFiles() || []).map((file) => ({ ...file, group: `Production · ${file.group}` }));
   files = [...studioFiles, ...labFiles, ...productionFiles];
   selectedFile = files.some((file) => file.path === selectedFile) ? selectedFile : files[0]?.path || '';
-  updateStats();
-  renderFiles();
-  selectFile(selectedFile);
+  fileBrowser.setFiles(files, selectedFile);
+  selectedFile = fileBrowser.getSelectedPath();
+  fileBrowser.updateStats(assetSeeds.length);
   registryView.renderCatalog();
   registryView.populateInspector();
   const status = byId('buildStatus');
@@ -499,24 +417,13 @@ function resetWorkspace() {
   showToast(t('toast.reset'));
 }
 
-async function copySelected() {
-  if (!previewContent.textContent) return;
-  try {
-    await navigator.clipboard.writeText(previewContent.textContent);
-    showToast(t('toast.copied'));
-  } catch (error) {
-    showToast(t('toast.copyError'));
-  }
-}
-
-function downloadManifest() {
-  const recipe = files.find((file) => file.path === 'Recipes/build_recipe.json');
-  if (!recipe) return;
-  downloadFile('build_recipe.json', recipe.content, 'application/json');
-  showToast(t('toast.manifest'));
-}
+const copySelected = () => fileBrowser.copySelected();
+const downloadManifest = () => fileBrowser.downloadManifest();
 
 async function init() {
+  draftStore = createDraftStore({ defaultDraft: DEFAULT_DRAFT, getDraft, applyDraft });
+  jobTimeline = createJobTimeline({ t, byId });
+  fileBrowser = createFileBrowser({ t, byId, downloadFile, notify: showToast });
   await loadDraft();
   await loadScene();
   executionController = createExecutionController({
@@ -653,6 +560,23 @@ async function init() {
   createPortalCharacter({ t, notify: showToast }).bind();
   createPortalNpcLab({ t, notify: showToast }).bind();
   createTripoWorkspace({ t, notify: showToast }).bind();
+  const dashboardLibrary = createAssetLibrary();
+  const characterDashboard = createCharacterDashboard({ t, notify: showToast, onSaveAsset: (asset) => { void dashboardLibrary.add(asset).then(() => window.dispatchEvent(new Event('sovereign:library-changed'))).catch(() => showToast(t('studioDashboard.saveError'))); } });
+  const meshyDashboard = createMeshyDashboard({ t, notify: showToast, getBridgeUrl: bridgeBase, library: dashboardLibrary, onOpenPage: (page) => workspaceTools.setPage(page) });
+  const studioDashboard = createStudioDashboard({ t, notify: showToast, library: dashboardLibrary, meshyDashboard, onOpenPage: (page) => workspaceTools.setPage(page), onInstall: () => byId('pwaInstallButton')?.click() });
+  await dashboardLibrary.init().catch(() => showToast(t('studioDashboard.libraryError')));
+  await characterDashboard.init();
+  await meshyDashboard.init();
+  characterDashboard.bind();
+  meshyDashboard.bind();
+  await studioDashboard.init();
+  studioDashboard.bind();
+  const realCharacterDashboard = createRealCharacterDashboard({ t, notify: showToast });
+  await realCharacterDashboard.init();
+  realCharacterDashboard.bind();
+  const lifeBuilderDashboard = createLifeBuilderDashboard({ t, notify: showToast, getBridgeUrl: bridgeBase, getProjectPath: () => byId('projectPath').value.trim() });
+  await lifeBuilderDashboard.init();
+  lifeBuilderDashboard.bind();
   buildWorkspace();
   const inspectorAnimator = createInspectorAnimator({ getAsset, getSelectedAsset: () => selectedAsset });
   inspectorAnimator.start();
@@ -667,8 +591,7 @@ async function init() {
   byId('resetButton').addEventListener('click', resetWorkspace);
   byId('copyButton').addEventListener('click', copySelected);
   byId('downloadButton').addEventListener('click', () => {
-    const file = files.find((item) => item.path === selectedFile);
-    if (file) { downloadFile(file.path.split('/').pop(), fileBytes(file), file.mime || 'application/octet-stream'); showToast(t('toast.downloaded')); }
+    fileBrowser.downloadSelected();
   });
   byId('bundleButton').addEventListener('click', () => {
     workspaceTools.downloadBundle();

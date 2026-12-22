@@ -54,7 +54,11 @@ export class SovereignSimulator {
     this.canvas.addEventListener('pointerup', endDrag);
     this.canvas.addEventListener('pointercancel', endDrag);
     if (typeof ResizeObserver === 'function') {
-      this.resizeObserver = new ResizeObserver(() => this.graphics.resize());
+      let resizeFrame = 0;
+      this.resizeObserver = new ResizeObserver(() => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => this.graphics.resize());
+      });
       this.resizeObserver.observe(this.canvas.parentElement || this.canvas);
     } else {
       window.addEventListener('resize', () => this.graphics.resize());

@@ -1,0 +1,73 @@
+<section id="characterPage" class="dashboards-page character-page" data-app-page="character" hidden aria-labelledby="characterTitle">
+  <div class="character-studio">
+    <div id="characterCanvasContainer" class="character-canvas-container">
+      <canvas id="characterCanvas" aria-label="Interactive 3D character preview" data-i18n-aria-label="character.canvasLabel"></canvas>
+    </div>
+
+    <header class="character-brand character-glass">
+      <span class="character-live-dot" aria-hidden="true"></span>
+      <div>
+        <p class="section-kicker" data-i18n="character.kicker">MODULAR CHARACTER / LOCAL 3D</p>
+        <h2 id="characterTitle" data-i18n="character.title">Character Creator 3D</h2>
+        <span data-i18n="character.engine">WebGL / Three.js · OrbitControls</span>
+      </div>
+    </header>
+
+    <div class="character-stage-label character-glass">
+      <strong data-i18n="character.viewport">LIVE VIEWPORT</strong>
+      <small data-i18n="character.orbitHint">Drag to orbit · wheel to zoom</small>
+    </div>
+    <p id="characterCanvasError" class="character-canvas-error character-glass" role="alert" hidden></p>
+
+    <aside class="character-controls character-glass" aria-label="Character controls" data-i18n-aria-label="character.controlsLabel">
+      <div class="character-panel-heading">
+        <div><h3 data-i18n="character.panelTitle">Character studio</h3><p data-i18n="character.lede">Edit proportions, hair, clothing, and presentation physics. Everything runs locally.</p></div>
+        <span id="characterStatus" class="dashboard-status" role="status" aria-live="polite" data-i18n="character.ready">Ready</span>
+      </div>
+
+      <div class="dashboard-tabs" role="tablist" aria-label="Character sections" data-i18n-aria-label="character.tabsLabel">
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="true" aria-controls="characterBodyPanel" data-character-tab="body" data-i18n="character.tabBody">Body</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" aria-controls="characterHairPanel" data-character-tab="hair" tabindex="-1" data-i18n="character.tabHair">Hair</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" aria-controls="characterOutfitPanel" data-character-tab="outfit" tabindex="-1" data-i18n="character.tabOutfit">Clothing</button>
+        <button class="dashboard-tab" type="button" role="tab" aria-selected="false" aria-controls="characterPhysicsPanel" data-character-tab="physics" tabindex="-1" data-i18n="character.tabPhysics">Physics</button>
+      </div>
+
+      <div class="character-control-scroll">
+        <section id="characterBodyPanel" role="tabpanel" data-character-panel="body" class="dashboard-form-stack">
+          <label class="dashboard-color-field" for="characterSkinColor"><span data-i18n="character.skinTone">Skin tone</span><input id="characterSkinColor" type="color" value="#ffdbac"></label>
+          <label class="dashboard-range-field" for="characterHead"><span><span data-i18n="character.headScale">Head scale</span><output id="characterHeadValue">1.00</output></span><input id="characterHead" type="range" min="0.8" max="1.3" step="0.01" value="1"></label>
+          <label class="dashboard-range-field" for="characterChest"><span><span data-i18n="character.torsoBuild">Torso build</span><output id="characterChestValue">1.00</output></span><input id="characterChest" type="range" min="0.75" max="1.35" step="0.01" value="1"></label>
+          <label class="dashboard-range-field" for="characterArms"><span><span data-i18n="character.armThickness">Arm thickness</span><output id="characterArmsValue">1.00</output></span><input id="characterArms" type="range" min="0.7" max="1.4" step="0.01" value="1"></label>
+          <label class="dashboard-range-field" for="characterLegs"><span><span data-i18n="character.legLength">Leg length</span><output id="characterLegsValue">1.00</output></span><input id="characterLegs" type="range" min="0.85" max="1.25" step="0.01" value="1"></label>
+        </section>
+        <section id="characterHairPanel" role="tabpanel" data-character-panel="hair" class="dashboard-form-stack" hidden>
+          <label class="field-label" for="characterHairStyle" data-i18n="character.hairStyle">Hair style</label>
+          <select id="characterHairStyle"><option value="short" data-i18n="character.hairShort">Short crew cut</option><option value="ponytail" data-i18n="character.hairPonytail">High ponytail</option><option value="afro" data-i18n="character.hairAfro">Rounded afro</option><option value="none" data-i18n="character.hairNone">Bald / shaved</option></select>
+          <label class="dashboard-color-field" for="characterHairColor"><span data-i18n="character.hairColor">Hair color</span><input id="characterHairColor" type="color" value="#331e13"></label>
+          <label class="dashboard-color-field" for="characterEyeColor"><span data-i18n="character.eyeColor">Eye color</span><input id="characterEyeColor" type="color" value="#2b6cb0"></label>
+        </section>
+        <section id="characterOutfitPanel" role="tabpanel" data-character-panel="outfit" class="dashboard-form-stack" hidden>
+          <label class="field-label" for="characterTopStyle" data-i18n="character.topGarment">Top garment</label>
+          <select id="characterTopStyle"><option value="tshirt" data-i18n="character.topTshirt">Casual T-shirt</option><option value="jacket" data-i18n="character.topJacket">Zip-up jacket</option><option value="sleeveless" data-i18n="character.topSleeveless">Tank top</option></select>
+          <label class="dashboard-color-field" for="characterTopColor"><span data-i18n="character.topColor">Top color</span><input id="characterTopColor" type="color" value="#2563eb"></label>
+          <label class="field-label" for="characterBottomStyle" data-i18n="character.bottomGarment">Bottom garment</label>
+          <select id="characterBottomStyle"><option value="jeans" data-i18n="character.bottomJeans">Pants / denim</option><option value="shorts" data-i18n="character.bottomShorts">Athletic shorts</option></select>
+          <label class="dashboard-color-field" for="characterBottomColor"><span data-i18n="character.bottomColor">Bottom color</span><input id="characterBottomColor" type="color" value="#1e293b"></label>
+          <label class="dashboard-color-field" for="characterShoeColor"><span data-i18n="character.shoeColor">Shoes color</span><input id="characterShoeColor" type="color" value="#e2e8f0"></label>
+        </section>
+        <section id="characterPhysicsPanel" role="tabpanel" data-character-panel="physics" class="dashboard-form-stack" hidden>
+          <div class="dashboard-info-card"><strong data-i18n="character.swayTitle">Ragdoll / dynamic sway</strong><p data-i18n="character.swayCopy">Preview a soft joint sway. This is a presentation animation, not a physics simulation.</p><button id="characterSwayButton" class="button button-secondary button-wide" type="button" aria-pressed="false" data-i18n="character.enableSway">Enable physics sway</button></div>
+          <label class="dashboard-range-field" for="characterTurntable"><span><span data-i18n="character.turntable">Idle turntable rotation</span><output id="characterTurntableValue">0.20</output></span><input id="characterTurntable" type="range" min="0" max="1" step="0.05" value="0.2"></label>
+        </section>
+      </div>
+
+      <div class="character-actions">
+        <button id="characterRandomizeButton" class="button button-secondary" type="button" data-i18n="character.randomize">Randomize</button>
+        <button id="characterFocusButton" class="button button-secondary" type="button" data-i18n="character.focus">Focus camera</button>
+        <button id="characterSaveButton" class="button button-primary" type="button" data-i18n="character.save">Save JSON</button>
+        <button id="characterLoadButton" class="button button-secondary" type="button" data-i18n="character.load">Load JSON</button>
+        <input id="characterLoadFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </aside>
+  </div>
+</section>

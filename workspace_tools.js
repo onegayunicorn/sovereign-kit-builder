@@ -4,7 +4,7 @@ import { fileBytes } from './project_files.js';
 import { APP_SOURCE_PATHS, fetchAppSources, sourceFilesForZip } from './app_source.js';
 
 const SETTINGS_KEY = 'sovereign-workspace-settings';
-const PAGE_KEYS = new Set(['overview', 'project', 'create', 'lab', 'portal', 'tripo', 'world', 'runtime', 'developer', 'settings']);
+const PAGE_KEYS = new Set(['overview', 'project', 'create', 'character', 'realCharacter', 'lifeBuilder', 'meshy', 'studio', 'lab', 'portal', 'tripo', 'world', 'runtime', 'developer', 'settings']);
 const DEFAULT_SETTINGS = Object.freeze({ startPage: 'overview', engine: 'unity', reduceMotion: false, githubUrl: '', githubBranch: '' });
 const MAX_TERMINAL_LINES = 80;
 const APP_SOURCE_FILES = APP_SOURCE_PATHS;
@@ -159,7 +159,8 @@ export function createWorkspaceTools({ t, getFiles, getDraft, notify }) {
       if (button.dataset.pageTarget === page) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    if (['runtime', 'create', 'project', 'lab'].includes(page)) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    window.dispatchEvent(new CustomEvent('sovereign:page-changed', { detail: { page } }));
+    if (['runtime', 'create', 'character', 'realCharacter', 'lifeBuilder', 'project', 'lab'].includes(page)) requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     return true;
   }
 

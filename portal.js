@@ -3,6 +3,7 @@ import { portalMonorepoFiles, standalonePortalHtml } from './portal_blueprint.js
 
 const CLOUD_MODEL_ID = 'ba695aee-f2ec-497f-9335-1c796cb0c30d';
 const VOICE_ID = 'cartesia:f7295ea7-2895-4d86-bb8d-31cfe9c3e770';
+const PORTAL_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#020b05"/><circle cx="256" cy="256" r="164" fill="none" stroke="#00ff88" stroke-width="42"/><circle cx="256" cy="256" r="92" fill="#00ff88" opacity=".28"/><path d="M256 92v328M92 256h328" stroke="#d4ff00" stroke-width="24"/></svg>';
 const SYSTEM_PROMPT = 'You are Rick Sanchez C-137, a cynical genius scientist trapped in a holographic portal interface inside Sovereign Kit Builder. Answer in character: terse, scientific, darkly funny, occasional *burp* pauses. Keep replies under 90 words unless asked for detail. You can mention dimensions, portals, telemetry, resonance and stability. Never claim to be a language model.';
 const byId = (id) => document.getElementById(id);
 
@@ -38,8 +39,8 @@ function gestureFor(text) {
 function convertToPwa(html, appName) {
   const name = (appName || 'Sovereign App').trim() || 'Sovereign App';
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sovereign-app';
-  const manifest = { name, short_name: name.slice(0, 24), start_url: './index.html', scope: './', display: 'standalone', orientation: 'portrait', theme_color: '#00ff88', background_color: '#020b05', icons: [{ src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
-  const sw = `const CACHE_NAME = '${slug}-v1';\nconst CORE = ['./', './index.html', './manifest.webmanifest'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).catch(() => caches.match('./index.html')))); });\n`;
+  const manifest = { name, short_name: name.slice(0, 24), start_url: './index.html', scope: './', display: 'standalone', orientation: 'portrait', theme_color: '#00ff88', background_color: '#020b05', icons: [{ src: './icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }] };
+  const sw = `const CACHE_NAME = '${slug}-v1';\nconst CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg'];\nself.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE))); self.skipWaiting(); });\nself.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });\nself.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).catch(() => caches.match('./index.html')))); });\n`;
   const tags = `<link rel="manifest" href="./manifest.webmanifest">\n<meta name="theme-color" content="#00ff88">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n`;
   let woven = String(html || '');
   woven = woven.replace(/<link[^>]+rel=["']manifest["'][^>]*>/gi, '').replace(/<meta[^>]+name=["']theme-color["'][^>]*>/gi, '');
@@ -62,6 +63,40 @@ export function createPortal({ t, notify }) {
   let deferredInstall = null;
   let typeTimer = null;
   let videoObjectUrl = '';
+  let activeView = 'live';
+
+  function setView(view, focusButton = false) {
+    if (!['live', 'character', 'tools'].includes(view)) return;
+    activeView = view;
+    root.querySelectorAll('[data-portal-tab]').forEach((button) => {
+      const selected = button.dataset.portalTab === view;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected && focusButton) button.focus();
+    });
+    root.querySelectorAll('[data-portal-view]').forEach((element) => {
+      if (element.id === 'hudContainer') {
+        element.dataset.portalView = view;
+        element.hidden = view !== 'live';
+      } else element.hidden = element.dataset.portalView !== view;
+    });
+    root.querySelectorAll('[data-portal-description]').forEach((description) => {
+      description.hidden = description.dataset.portalDescription !== view;
+    });
+  }
+
+  function bindViews() {
+    const buttons = [...root.querySelectorAll('[data-portal-tab]')];
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => setView(button.dataset.portalTab));
+      button.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const nextIndex = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+        setView(buttons[nextIndex].dataset.portalTab, true);
+      });
+    });
+    setView(activeView);
+  }
 
   function setTerminal(msg) {
     const el = $('portalTerminal'); if (!el) return;
@@ -181,9 +216,12 @@ export function createPortal({ t, notify }) {
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't'), uRes = gl.getUniformLocation(prog, 'res');
     const t0 = performance.now();
-    function resize() { const r = canvas.parentElement.getBoundingClientRect(); canvas.width = Math.max(2, Math.floor(r.width)); canvas.height = Math.max(2, Math.floor(r.height)); gl.viewport(0, 0, canvas.width, canvas.height); }
-    resize(); window.addEventListener('resize', resize);
-    (function loop(now) { gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform1f(uRes, resonance); gl.drawArrays(gl.TRIANGLES, 0, 6); requestAnimationFrame(loop); })(t0);
+    let resizeFrame = 0;
+    function resize() { const r = canvas.parentElement.getBoundingClientRect(); const width = Math.max(2, Math.floor(r.width)); const height = Math.max(2, Math.floor(r.height)); if (canvas.width !== width) canvas.width = width; if (canvas.height !== height) canvas.height = height; gl.viewport(0, 0, canvas.width, canvas.height); }
+    const observer = new ResizeObserver(() => { cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(resize); });
+    observer.observe(canvas.parentElement);
+    resize();
+    (function loop(now) { if (activeView !== 'live') { requestAnimationFrame(loop); return; } resize(); gl.uniform2f(uR, canvas.width, canvas.height); gl.uniform1f(uT, (now - t0) / 1000); gl.uniform1f(uRes, resonance); gl.drawArrays(gl.TRIANGLES, 0, 6); requestAnimationFrame(loop); })(t0);
   }
 
   function startMeter() {
@@ -191,7 +229,8 @@ export function createPortal({ t, notify }) {
     const ctx = canvas.getContext('2d');
     (function draw() {
       requestAnimationFrame(draw);
-      const w = canvas.clientWidth || 360; if (canvas.width !== w) canvas.width = w;
+      if (activeView !== 'live' || !canvas.isConnected) return;
+      const w = canvas.clientWidth || 360; const h = canvas.clientHeight || 26; if (canvas.width !== w) canvas.width = w; if (canvas.height !== h) canvas.height = h;
       ctx.fillStyle = 'rgba(2,20,9,.85)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
       let level = speaking ? 0.55 + Math.random() * 0.4 : 0.08;
       if (analyser && meterData) { analyser.getByteFrequencyData(meterData); const bw = canvas.width / meterData.length; for (let i = 0; i < meterData.length; i += 1) { const h = (meterData[i] / 255) * canvas.height; ctx.fillStyle = i % 2 ? '#d4ff00' : '#00ff88'; ctx.fillRect(i * bw, canvas.height - h, Math.max(1, bw - 1), h); } }
@@ -262,7 +301,7 @@ export function createPortal({ t, notify }) {
   }
 
   function bind() {
-    startVortex(); startMeter(); bindVideo(); void loadChat();
+    bindViews(); startVortex(); startMeter(); bindVideo(); void loadChat();
     const tick = () => { const el = $('portalClock'); if (el) el.textContent = new Date().toTimeString().split(' ')[0]; };
     tick(); setInterval(tick, 1000);
     if (navigator.getBattery) navigator.getBattery().then((b) => { const upd = () => { $('portalBattery').textContent = `PWR: ${Math.round(b.level * 100)}%`; }; upd(); b.addEventListener('levelchange', upd); }).catch(() => {});
@@ -303,7 +342,7 @@ export function createPortal({ t, notify }) {
       if (!html.trim()) { notify(t('portal.convertEmpty')); return; }
       converted = convertToPwa(html, $('portalConvertName').value);
       const out = $('portalConvertOutput'); out.hidden = false;
-      out.textContent = `index.html (${converted.woven.length} bytes)\nmanifest.webmanifest\nsw.js\n\n${JSON.stringify(converted.manifest, null, 2)}`;
+      out.textContent = `${t('portal.convertFiles', { size: converted.woven.length })}\n\n${JSON.stringify(converted.manifest, null, 2)}`;
       $('portalConvertDownloadBtn').disabled = false;
       notify(t('portal.convertDone'));
     });
@@ -313,6 +352,7 @@ export function createPortal({ t, notify }) {
         { path: 'index.html', content: converted.woven },
         { path: 'manifest.webmanifest', content: JSON.stringify(converted.manifest, null, 2) },
         { path: 'sw.js', content: converted.sw },
+        { path: 'icon.svg', content: PORTAL_ICON_SVG },
       ], `${converted.slug}-pwa`);
       downloadBlob(blob, `${converted.slug}-pwa.zip`);
     });

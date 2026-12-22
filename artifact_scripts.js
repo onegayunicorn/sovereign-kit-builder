@@ -37,7 +37,7 @@ const WORKSPACE_ROOT = path.resolve(process.env.SOVEREIGN_WORKSPACE_ROOT || proc
 const ALLOWED_ORIGINS = new Set((process.env.SOVEREIGN_ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173').split(',').map((origin) => origin.trim()).filter(Boolean));
 const resolveWorkspacePath = (candidate) => { const resolved = path.resolve(WORKSPACE_ROOT, String(candidate || '.')); if (resolved !== WORKSPACE_ROOT && !resolved.startsWith(WORKSPACE_ROOT + path.sep)) throw new Error('Project path is outside SOVEREIGN_WORKSPACE_ROOT'); return resolved; };
 const send = (res, code, body) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(body)); };
-const readBody = (req) => new Promise((resolve, reject) => { let raw = ''; let size = 0; req.on('data', (chunk) => { size += chunk.length; if (size > 12 * 1024 * 1024) { reject(new Error('Request exceeds the 12 MB bridge limit')); req.destroy(); return; } raw += chunk; }); req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch (error) { reject(new Error('Invalid JSON body')); } }); req.on('error', reject); });
+const readBody = (req) => new Promise((resolve, reject) => { let raw = ''; let size = 0; req.on('data', (chunk) => { size += chunk.length; if (size > 115 * 1024 * 1024) { reject(new Error('Request exceeds the 115 MB bridge limit')); req.destroy(); return; } raw += chunk; }); req.on('end', () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch (error) { reject(new Error('Invalid JSON body')); } }); req.on('error', reject); });
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin;
   if (origin && ALLOWED_ORIGINS.has(origin)) res.setHeader('Access-Control-Allow-Origin', origin);
@@ -64,10 +64,14 @@ const server = http.createServer(async (req, res) => {
       if (!['image/png', 'image/jpeg', 'image/webp'].includes(input.mimeType) || !/^[a-zA-Z0-9+/=]{1,11000000}$/.test(input.dataBase64 || '')) { send(res, 400, { error: 'A valid PNG, JPEG, or WebP image is required' }); return; }
       const imageBytes = Buffer.from(input.dataBase64, 'base64');
       if (imageBytes.length > 20 * 1024 * 1024) { send(res, 413, { error: 'Image exceeds the 20 MB Meshy limit' }); return; }
-      const body = { image_url: input.imageUrl || ('data:' + input.mimeType + ';base64,' + input.dataBase64), enable_pbr: input.enablePbr !== false, should_texture: input.shouldTexture !== false, target_formats: ['glb'] };
+      const body = { image_url: input.imageUrl || ('data:' + input.mimeType + ';base64,' + input.dataBase64), ai_model: input.aiModel || 'meshy-7.5', enable_pbr: input.enablePbr !== false, should_texture: input.shouldTexture !== false, texture_model: input.textureModel || 'meshy-7', target_formats: ['glb'] };
       if (input.textureModel) body.texture_model = input.textureModel;
-      if (input.quality) body.quality = input.quality;
-      if (input.prompt) body.prompt = String(input.prompt).slice(0, 1200);
+      if (input.geometryResolution && input.geometryResolution !== 'standard') body.geometry_resolution = input.geometryResolution;
+      if (input.textureResolution) body.texture_resolution = input.textureResolution;
+      if (typeof input.imageEnhancement === 'boolean') body.image_enhancement = input.imageEnhancement;
+      if (input.topology) body.topology = input.topology;
+      if (input.targetPolycount) body.target_polycount = input.targetPolycount;
+      if (input.prompt) body.texture_prompt = String(input.prompt).slice(0, 800);
       const { data } = await meshyFetch('/image-to-3d', { method: 'POST', body: JSON.stringify(body) });
       sendTask(res, 202, data, { assetId: input.taskId, type: 'image-to-3d' });
       return;
@@ -79,9 +83,20 @@ const server = http.createServer(async (req, res) => {
       const post = async (path, body) => (await meshyFetch(path, { method: 'POST', body: JSON.stringify(body) })).data;
       let data = null;
       if (workflow === 'text-to-3d') {
-        data = await post('/text-to-3d', { prompt: clean(input.prompt), art_style: input.artStyle || 'realistic', topology: input.topology || 'triangle', target_polycount: input.targetPolycount || 1500, enable_pbr: true, target_formats: ['glb'] });
+        data = await post('/text-to-3d', { prompt: clean(input.prompt, 800), ai_model: input.aiModel || 'meshy-7.5', should_texture: input.shouldTexture !== false, texture_model: input.textureModel || 'meshy-7', ...(input.geometryResolution && input.geometryResolution !== 'standard' ? { geometry_resolution: input.geometryResolution } : {}), ...(input.textureResolution ? { texture_resolution: input.textureResolution } : {}), enable_pbr: input.enablePbr !== false, ...(input.topology ? { topology: input.topology } : {}), ...(input.targetPolycount ? { target_polycount: input.targetPolycount } : {}), target_formats: ['glb'] });
       } else if (workflow === 'image-to-3d') {
-        data = await post('/image-to-3d', { image_url: input.imageUrl, enable_pbr: input.enablePbr !== false, should_texture: true, target_formats: ['glb'], ...(input.textureModel ? { texture_model: input.textureModel } : {}), ...(input.quality ? { quality: input.quality } : {}) });
+        data = await post('/image-to-3d', { image_url: input.imageUrl, ai_model: input.aiModel || 'meshy-7.5', enable_pbr: input.enablePbr !== false, should_texture: input.shouldTexture !== false, texture_model: input.textureModel || 'meshy-7', target_formats: ['glb'], ...(input.geometryResolution && input.geometryResolution !== 'standard' ? { geometry_resolution: input.geometryResolution } : {}), ...(input.textureResolution ? { texture_resolution: input.textureResolution } : {}), ...(typeof input.imageEnhancement === 'boolean' ? { image_enhancement: input.imageEnhancement } : {}), ...(input.topology ? { topology: input.topology } : {}), ...(input.targetPolycount ? { target_polycount: input.targetPolycount } : {}), ...(input.prompt ? { texture_prompt: clean(input.prompt, 800) } : {}) });
+      } else if (workflow === 'multi-image-to-3d') {
+        const images = Array.isArray(input.imageUrls) ? input.imageUrls.slice(0, 5) : [];
+        if (images.length < 1 || images.length > 4) throw new Error('Multi-image reconstruction requires one to four photos');
+        images.forEach((value) => {
+          const image = String(value || '');
+          if (/^https:\/\//i.test(image)) { new URL(image); return; }
+          const match = image.match(/^data:(image\/(?:png|jpeg|webp));base64,([a-zA-Z0-9+/=]+)$/);
+          if (!match || Buffer.from(match[2], 'base64').length > 20 * 1024 * 1024) throw new Error('Each photo must be a PNG, JPEG, or WebP data URI under 20 MB, or an HTTPS URL');
+        });
+        const textureModel = input.textureModel || 'meshy-7';
+        data = await post('/multi-image-to-3d', { image_urls: images, ai_model: input.aiModel || 'meshy-7.5', should_texture: true, texture_model: textureModel, texture_image_urls: images, enable_pbr: textureModel !== 'meshy-n1' && input.enablePbr !== false, texture_resolution: textureModel === 'meshy-n1' ? '2k' : (input.textureResolution || '2k'), target_formats: ['glb'], ...(input.geometryResolution && input.geometryResolution !== 'standard' ? { geometry_resolution: input.geometryResolution } : {}), ...(typeof input.imageEnhancement === 'boolean' ? { image_enhancement: input.imageEnhancement } : {}), origin_at: 'bottom', multi_view_thumbnails: true });
       } else if (workflow === 'design-gift') {
         const concept = await post('/text-to-image', { prompt: clean(input.prompt || ('A high quality, stylized bespoke gift diorama of ' + clean(input.description, 400) + ', theme ' + clean(input.theme, 200) + '. Intricate detailing, single self-contained base, solid neutral studio background, 3D render style.')), aspect_ratio: input.aspectRatio || '1:1' });
         const imageUrl = concept.output?.image_urls?.[0] || concept.image_urls?.[0] || '';
@@ -150,6 +165,24 @@ const server = http.createServer(async (req, res) => {
       if (query.get('sort_by')) params.set('sort_by', query.get('sort_by'));
       const { data } = await meshyFetch('/tasks?' + params.toString());
       send(res, 200, { data: Array.isArray(data.data) ? data.data : [], has_more: Boolean(data.has_more), hasMore: Boolean(data.has_more) });
+      return;
+    }
+    if (req.method === 'GET' && req.url.startsWith('/api/meshy/artifact')) {
+      if (!meshyKey()) { send(res, 503, { error: 'MESHY_API_KEY is not configured in the daemon environment' }); return; }
+      const query = new URL(req.url, 'http://127.0.0.1:' + PORT).searchParams;
+      const taskId = query.get('taskId');
+      if (!taskId || !/^[a-zA-Z0-9_-]{1,160}$/.test(taskId)) { send(res, 400, { error: 'A valid taskId is required' }); return; }
+      const { data } = await meshyFetch('/tasks/' + encodeURIComponent(taskId));
+      const remoteUrl = data.output?.model_urls?.glb;
+      if (data.status !== 'SUCCEEDED' || !remoteUrl) { send(res, 409, { error: 'Meshy task has no completed GLB yet' }); return; }
+      const remote = new URL(remoteUrl);
+      if (remote.protocol !== 'https:' || !/(^|\.)meshy\.ai$/i.test(remote.hostname)) { send(res, 400, { error: 'Unsupported model artifact host' }); return; }
+      const artifact = await fetch(remote.href, { redirect: 'error' });
+      if (!artifact.ok) throw new Error('Model artifact download failed with HTTP ' + artifact.status);
+      const bytes = Buffer.from(await artifact.arrayBuffer());
+      if (bytes.length > 100 * 1024 * 1024) { send(res, 413, { error: 'Model artifact exceeds the 100 MB bridge limit' }); return; }
+      res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Content-Length': bytes.length, 'Content-Disposition': 'attachment; filename="' + taskId + '.glb"', 'Cache-Control': 'private, max-age=300' });
+      res.end(bytes);
       return;
     }
     if (req.method === 'GET' && req.url.startsWith('/api/meshy/status')) {

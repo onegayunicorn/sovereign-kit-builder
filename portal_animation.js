@@ -169,6 +169,7 @@ export function createPortalAnimation({ t, notify }) {
   const root = document.querySelector('[data-app-page="portal"]');
   if (!root) return { bind() {} };
   const $ = (id) => root.querySelector(`#${id}`) || document.getElementById(id);
+  const characterViewVisible = () => root.querySelector('[data-portal-tab="character"]')?.getAttribute('aria-pressed') === 'true';
   let mode = 'idle';
   let raf = 0;
   let beatIndex = 0;
@@ -326,7 +327,7 @@ export function createPortalAnimation({ t, notify }) {
     });
     const canvas = $('portalAnimCanvas');
     if (canvas) {
-      const loop = (now) => { drawMannequin(now); raf = requestAnimationFrame(loop); };
+      const loop = (now) => { if (characterViewVisible()) drawMannequin(now); raf = requestAnimationFrame(loop); };
       raf = requestAnimationFrame(loop);
     }
     $('portalGlbInput')?.addEventListener('change', async (e) => {

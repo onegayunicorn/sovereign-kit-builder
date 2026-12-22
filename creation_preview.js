@@ -297,7 +297,11 @@ export function createContractPreview(t) {
     });
     const parent = canvas?.parentElement;
     if (parent && typeof ResizeObserver === 'function') {
-      resizeObserver = new ResizeObserver(() => render(lastContract, lastTask));
+      let resizeFrame = 0;
+      resizeObserver = new ResizeObserver(() => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => render(lastContract, lastTask));
+      });
       resizeObserver.observe(parent);
     }
     window.addEventListener('resize', () => render(lastContract, lastTask));

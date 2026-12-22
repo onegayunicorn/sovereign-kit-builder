@@ -1,0 +1,108 @@
+<section id="lifeBuilderPage" class="life-builder-page" data-app-page="lifeBuilder" hidden aria-labelledby="lifeBuilderTitle">
+  <header class="life-builder-heading">
+    <div>
+      <p class="section-kicker" data-i18n="lifeBuilder.kicker">PHOTO TO 3D / REAL LIFE BUILDER</p>
+      <h2 id="lifeBuilderTitle" data-i18n="lifeBuilder.title">Real Life Builder</h2>
+      <p data-i18n="lifeBuilder.lede">Turn your own photos into a textured 3D model. Add one clear view or up to four matching angles, then inspect the generated GLB live.</p>
+    </div>
+    <span id="lifeBuilderBridgeBadge" class="life-builder-bridge" data-state="offline">Bridge not connected</span>
+  </header>
+
+  <div class="life-builder-notice" role="note">
+    <strong data-i18n="lifeBuilder.noticeTitle">Real generation, not a webpage import</strong>
+    <p data-i18n="lifeBuilder.noticeCopy">Photos are sent to Meshy only when you select Generate, through your local daemon and API key. Provider credits may apply. Update the downloaded daemon to use multi-image jobs. This page does not import CGTrader or bundle any paid model.</p>
+  </div>
+
+  <div class="life-builder-layout">
+    <div class="life-builder-stage-column">
+      <div id="lifeBuilderViewport" class="life-builder-viewport">
+        <canvas id="lifeBuilderCanvas" tabindex="0" data-i18n-aria-label="lifeBuilder.canvasLabel" aria-label="Interactive generated 3D model viewport"></canvas>
+        <div id="lifeBuilderEmpty" class="life-builder-empty">
+          <span class="life-builder-empty-mark" aria-hidden="true">3D</span>
+          <h3 data-i18n="lifeBuilder.emptyTitle">Your model will appear here</h3>
+          <p data-i18n="lifeBuilder.emptyCopy">Add photos and generate a model, or open a completed job below.</p>
+          <button id="lifeBuilderEmptyAdd" class="button button-primary" type="button" data-i18n="lifeBuilder.addPhotos">Add photos</button>
+        </div>
+        <div id="lifeBuilderLoading" class="life-builder-loading" role="status" aria-live="polite" hidden>
+          <span class="life-builder-spinner" aria-hidden="true"></span>
+          <span id="lifeBuilderLoadingText"></span>
+        </div>
+        <div class="life-builder-stage-toolbar">
+          <span id="lifeBuilderModelBadge">NO MODEL</span>
+          <div>
+            <button id="lifeBuilderFocus" class="button button-small button-secondary" type="button" disabled data-i18n="lifeBuilder.focus">Focus</button>
+            <button id="lifeBuilderScreenshot" class="button button-small button-secondary" type="button" disabled data-i18n="lifeBuilder.screenshot">Screenshot</button>
+          </div>
+        </div>
+        <p id="lifeBuilderViewerError" class="life-builder-viewer-error" role="alert" hidden></p>
+      </div>
+      <div class="life-builder-stage-footer">
+        <span data-i18n="lifeBuilder.orbitHint">Drag to orbit · scroll or pinch to zoom · right-drag to pan</span>
+        <label class="life-builder-turntable"><input id="lifeBuilderTurntable" type="checkbox"> <span data-i18n="lifeBuilder.turntable">Slow turntable</span></label>
+      </div>
+      <dl class="life-builder-stats" aria-label="Generated model statistics" data-i18n-aria-label="lifeBuilder.statsLabel">
+        <div><dt data-i18n="lifeBuilder.meshes">Meshes</dt><dd id="lifeBuilderMeshCount">—</dd></div>
+        <div><dt data-i18n="lifeBuilder.vertices">Vertices</dt><dd id="lifeBuilderVertexCount">—</dd></div>
+        <div><dt data-i18n="lifeBuilder.triangles">Triangles</dt><dd id="lifeBuilderTriangleCount">—</dd></div>
+        <div><dt data-i18n="lifeBuilder.materials">Materials</dt><dd id="lifeBuilderMaterialCount">—</dd></div>
+      </dl>
+    </div>
+
+    <aside class="life-builder-panel" data-i18n-aria-label="lifeBuilder.controlsLabel" aria-label="Real Life Builder controls">
+      <form id="lifeBuilderForm">
+        <div class="life-builder-form-section">
+          <div class="life-builder-section-heading">
+            <div><span class="life-builder-step">01</span><h3 data-i18n="lifeBuilder.photosTitle">Reference photos</h3></div>
+            <span id="lifeBuilderImageCount">0 / 4</span>
+          </div>
+          <label class="life-builder-dropzone" for="lifeBuilderFileInput">
+            <span class="life-builder-upload-mark" aria-hidden="true">+</span>
+            <strong data-i18n="lifeBuilder.dropTitle">Choose JPG, PNG, or WebP photos</strong>
+            <span data-i18n="lifeBuilder.dropHint">Up to 4 images · 20 MB each · front view first</span>
+          </label>
+          <input id="lifeBuilderFileInput" class="life-builder-file-input" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple>
+          <p id="lifeBuilderImagesEmpty" class="life-builder-images-empty" data-i18n="lifeBuilder.imagesEmpty">No photos selected. Use one clear photo or matching views of the same subject.</p>
+          <ul id="lifeBuilderImageList" class="life-builder-image-list"></ul>
+        </div>
+
+        <div class="life-builder-form-section life-builder-settings">
+          <div class="life-builder-section-heading"><div><span class="life-builder-step">02</span><h3 data-i18n="lifeBuilder.settingsTitle">Reconstruction settings</h3></div></div>
+          <label class="field-label" for="lifeBuilderMode" data-i18n="lifeBuilder.mode">Image workflow</label>
+          <select id="lifeBuilderMode">
+            <option value="auto" data-i18n="lifeBuilder.modeAuto">Automatic: single or multi-view</option>
+            <option value="single" data-i18n="lifeBuilder.modeSingle">Single image to 3D</option>
+            <option value="multi" data-i18n="lifeBuilder.modeMulti">Multi-image to 3D (2–4 views)</option>
+          </select>
+          <div class="life-builder-field-grid">
+            <div><label class="field-label" for="lifeBuilderModel" data-i18n="lifeBuilder.model">Mesh model</label><select id="lifeBuilderModel"><option value="meshy-7.5" data-i18n="lifeBuilder.flagship">Meshy 7.5 · Flagship</option><option value="meshy-7.1" data-i18n="lifeBuilder.standard">Meshy 7.1 · Standard</option></select></div>
+            <div><label class="field-label" for="lifeBuilderQuality" data-i18n="lifeBuilder.quality">Geometry detail</label><select id="lifeBuilderQuality"><option value="standard" data-i18n="lifeBuilder.standardQuality">Standard</option><option value="2k" data-i18n="lifeBuilder.ultra2k">Ultra 2K</option><option value="4k" data-i18n="lifeBuilder.ultra4k">Ultra 4K · 7.5 only</option></select></div>
+          </div>
+          <label class="field-label" for="lifeBuilderTextureModel" data-i18n="lifeBuilder.textureModel">Texture model</label>
+          <select id="lifeBuilderTextureModel"><option value="meshy-7" data-i18n="lifeBuilder.pbrTexture">Meshy 7 · PBR textures</option><option value="meshy-n1" data-i18n="lifeBuilder.baseColorTexture">Meshy N1 · photo base color</option></select>
+          <label class="field-label" for="lifeBuilderPrompt" data-i18n="lifeBuilder.prompt">Texture guidance (optional)</label>
+          <textarea id="lifeBuilderPrompt" rows="3" maxlength="800" data-i18n-placeholder="lifeBuilder.promptPlaceholder" placeholder="Preserve natural skin tones, fabric detail, and realistic materials"></textarea>
+          <p id="lifeBuilderPromptHint" class="life-builder-field-hint">For multi-view jobs, photos guide the texture; this text field is disabled.</p>
+          <label class="life-builder-check"><input id="lifeBuilderPbr" type="checkbox" checked><span data-i18n="lifeBuilder.pbr">Generate metallic, roughness, and normal maps</span></label>
+          <label class="life-builder-check"><input id="lifeBuilderEnhance" type="checkbox" checked><span data-i18n="lifeBuilder.enhance">Clean up input images before generation</span></label>
+        </div>
+
+        <div class="life-builder-actions">
+          <button id="lifeBuilderGenerate" class="button button-primary button-wide" type="submit" disabled data-i18n="lifeBuilder.generate">Generate 3D model</button>
+          <button id="lifeBuilderClear" class="button button-secondary button-wide" type="button" data-i18n="lifeBuilder.clearPhotos">Clear photos</button>
+        </div>
+        <p id="lifeBuilderStatus" class="life-builder-status" role="status" aria-live="polite">Add at least one photo to begin.</p>
+        <progress id="lifeBuilderProgress" max="100" value="0" hidden data-i18n-aria-label="lifeBuilder.progressLabel" aria-label="Generation progress"></progress>
+      </form>
+    </aside>
+  </div>
+
+  <section class="life-builder-jobs" aria-labelledby="lifeBuilderJobsTitle">
+    <div class="life-builder-jobs-heading">
+      <div><p class="section-kicker" data-i18n="lifeBuilder.jobsKicker">GENERATION HISTORY</p><h3 id="lifeBuilderJobsTitle" data-i18n="lifeBuilder.jobsTitle">Your 3D jobs</h3></div>
+      <div><button id="lifeBuilderRefresh" class="button button-small button-secondary" type="button" data-i18n="lifeBuilder.refresh">Refresh jobs</button><button id="lifeBuilderClearHistory" class="button button-small button-ghost" type="button" data-i18n="lifeBuilder.clearHistory">Clear history</button></div>
+    </div>
+    <p class="life-builder-expiry-note" data-i18n="lifeBuilder.expiryNote">Job metadata is saved on this device. Provider model links can expire; download the GLB to keep the actual model.</p>
+    <p id="lifeBuilderJobsEmpty" class="life-builder-jobs-empty" data-i18n="lifeBuilder.jobsEmpty">No jobs yet. Your submitted generation jobs will appear here.</p>
+    <ul id="lifeBuilderJobsList" class="life-builder-jobs-list"></ul>
+  </section>
+</section>

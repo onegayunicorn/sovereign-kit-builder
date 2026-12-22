@@ -1,0 +1,101 @@
+<section id="realCharacterPage" class="real-character-page" data-app-page="realCharacter" hidden aria-labelledby="realCharacterTitle">
+  <header class="real-character-heading">
+    <div>
+      <p class="section-kicker" data-i18n="realCharacter.kicker">REAL CHARACTER / LICENSED ASSET STUDIO</p>
+      <h2 id="realCharacterTitle" data-i18n="realCharacter.title">Real Character Studio</h2>
+      <p data-i18n="realCharacter.lede">Open a character you own or are licensed to use, inspect the actual mesh, adjust its presentation, and export a preview.</p>
+    </div>
+    <a class="button button-secondary" href="https://www.cgtrader.com/3d-models/character/woman/blonde-girl-a43420fd-a366-4250-be05-7a46091bed1c" target="_blank" rel="noopener noreferrer" data-i18n="realCharacter.officialListing">Official CGTrader listing</a>
+  </header>
+
+  <div class="real-character-notice" role="note">
+    <strong data-i18n="realCharacter.noticeTitle">Your model stays in this browser</strong>
+    <p data-i18n="realCharacter.noticeCopy">This is an independent viewer, not the CGTrader website. No paid model is bundled. Import a downloaded GLB, glTF, or OBJ file; textures and external dependencies must be included or available to the browser.</p>
+  </div>
+
+  <div class="real-character-layout">
+    <div class="real-character-stage-column">
+      <div id="realCharacterViewport" class="real-character-viewport">
+        <canvas id="realCharacterCanvas" tabindex="0" data-i18n-aria-label="realCharacter.canvasLabel" aria-label="Interactive licensed character model viewport"></canvas>
+        <div id="realCharacterEmpty" class="real-character-empty">
+          <span class="real-character-empty-mark" aria-hidden="true">3D</span>
+          <h3 data-i18n="realCharacter.emptyTitle">Open a real character model</h3>
+          <p data-i18n="realCharacter.emptyCopy">Choose a local GLB, glTF, or OBJ file to begin. Nothing is uploaded.</p>
+          <button id="realCharacterEmptyImport" class="button button-primary" type="button" data-i18n="realCharacter.chooseModel">Choose model</button>
+        </div>
+        <div id="realCharacterLoading" class="real-character-loading" role="status" aria-live="polite" hidden>
+          <span class="real-character-spinner" aria-hidden="true"></span>
+          <span id="realCharacterLoadingText"></span>
+        </div>
+        <div class="real-character-stage-toolbar">
+          <span id="realCharacterFileBadge"></span>
+          <div>
+            <button id="realCharacterFocus" class="button button-small button-secondary" type="button" disabled data-i18n="realCharacter.focus">Focus</button>
+            <button id="realCharacterScreenshot" class="button button-small button-secondary" type="button" disabled data-i18n="realCharacter.screenshot">Screenshot</button>
+          </div>
+        </div>
+        <p id="realCharacterError" class="real-character-error" role="alert" hidden></p>
+      </div>
+      <div class="real-character-stage-footer">
+        <span data-i18n="realCharacter.orbitHint">Drag to orbit · scroll or pinch to zoom · right-drag to pan</span>
+        <span id="realCharacterRenderState" role="status"></span>
+      </div>
+    </div>
+
+    <aside class="real-character-panel" aria-label="Real character controls" data-i18n-aria-label="realCharacter.controlsLabel">
+      <div class="real-character-panel-tabs" role="tablist" data-i18n-aria-label="realCharacter.tabsLabel" aria-label="Real character studio sections">
+        <button class="real-character-tab" type="button" role="tab" id="realCharacterModelTab" aria-selected="true" aria-controls="realCharacterModelPanel" data-real-character-tab="model" data-i18n="realCharacter.modelTab">Model</button>
+        <button class="real-character-tab" type="button" role="tab" id="realCharacterLookTab" aria-selected="false" aria-controls="realCharacterLookPanel" data-real-character-tab="look" tabindex="-1" data-i18n="realCharacter.lookTab">Look</button>
+        <button class="real-character-tab" type="button" role="tab" id="realCharacterMotionTab" aria-selected="false" aria-controls="realCharacterMotionPanel" data-real-character-tab="motion" tabindex="-1" data-i18n="realCharacter.motionTab">Motion</button>
+      </div>
+
+      <div class="real-character-panel-scroll">
+        <section id="realCharacterModelPanel" role="tabpanel" aria-labelledby="realCharacterModelTab" data-real-character-panel="model">
+          <form id="realCharacterImportForm">
+            <label class="field-label" for="realCharacterModelFile" data-i18n="realCharacter.modelFile">Licensed model file</label>
+            <input id="realCharacterModelFile" type="file" accept=".glb,.gltf,.obj,model/gltf-binary,model/gltf+json,text/plain" required>
+            <p class="real-character-field-hint" data-i18n="realCharacter.fileHint">GLB/glTF up to 50 MB or OBJ up to 25 MB. OBJ materials use the embedded MTL when supplied; separate texture files may be needed.</p>
+            <label class="field-label" for="realCharacterDependencies" data-i18n="realCharacter.dependencies">Optional textures / MTL / bin files</label>
+            <input id="realCharacterDependencies" type="file" accept=".bin,.mtl,.png,.jpg,.jpeg,.webp,.ktx2" multiple>
+            <button id="realCharacterImportButton" class="button button-primary button-wide" type="submit" data-i18n="realCharacter.import">Open in live viewport</button>
+          </form>
+          <p id="realCharacterStatus" class="real-character-status" role="status" aria-live="polite"></p>
+          <dl class="real-character-stats">
+            <div><dt data-i18n="realCharacter.meshes">Meshes</dt><dd id="realCharacterMeshCount">—</dd></div>
+            <div><dt data-i18n="realCharacter.vertices">Vertices</dt><dd id="realCharacterVertexCount">—</dd></div>
+            <div><dt data-i18n="realCharacter.triangles">Triangles</dt><dd id="realCharacterTriangleCount">—</dd></div>
+            <div><dt data-i18n="realCharacter.materials">Materials</dt><dd id="realCharacterMaterialCount">—</dd></div>
+            <div><dt data-i18n="realCharacter.animations">Animation clips</dt><dd id="realCharacterAnimationCount">—</dd></div>
+            <div><dt data-i18n="realCharacter.dimensions">Dimensions</dt><dd id="realCharacterDimensions">—</dd></div>
+          </dl>
+          <button id="realCharacterExportSettings" class="button button-secondary button-wide" type="button" disabled data-i18n="realCharacter.exportSettings">Export scene settings JSON</button>
+        </section>
+
+        <section id="realCharacterLookPanel" role="tabpanel" aria-labelledby="realCharacterLookTab" data-real-character-panel="look" hidden>
+          <fieldset id="realCharacterLookFields" disabled>
+            <label class="real-character-range" for="realCharacterExposure"><span><span data-i18n="realCharacter.exposure">Exposure</span><output id="realCharacterExposureValue">1.00</output></span><input id="realCharacterExposure" type="range" min="0.4" max="2" step="0.05" value="1"></label>
+            <label class="real-character-range" for="realCharacterLightIntensity"><span><span data-i18n="realCharacter.lightIntensity">Key light</span><output id="realCharacterLightIntensityValue">2.00</output></span><input id="realCharacterLightIntensity" type="range" min="0" max="5" step="0.1" value="2"></label>
+            <label class="real-character-range" for="realCharacterRoughness"><span><span data-i18n="realCharacter.roughness">Material roughness</span><output id="realCharacterRoughnessValue">0.65</output></span><input id="realCharacterRoughness" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+            <label class="real-character-range" for="realCharacterMetalness"><span><span data-i18n="realCharacter.metalness">Material metalness</span><output id="realCharacterMetalnessValue">0.00</output></span><input id="realCharacterMetalness" type="range" min="0" max="1" step="0.05" value="0"></label>
+            <label class="real-character-check"><input id="realCharacterWireframe" type="checkbox"><span data-i18n="realCharacter.wireframe">Wireframe overlay</span></label>
+            <label class="real-character-check"><input id="realCharacterGrid" type="checkbox" checked><span data-i18n="realCharacter.grid">Ground grid</span></label>
+            <label class="field-label" for="realCharacterBackground" data-i18n="realCharacter.background">Viewport background</label>
+            <select id="realCharacterBackground"><option value="studio" data-i18n="realCharacter.studioBackground">Dark studio</option><option value="light" data-i18n="realCharacter.lightBackground">Light studio</option><option value="transparent" data-i18n="realCharacter.transparentBackground">Transparent grid</option></select>
+          </fieldset>
+          <p class="real-character-field-hint" data-i18n="realCharacter.lookHint">Material sliders override shared PBR values for this preview only; they do not modify your source model.</p>
+        </section>
+
+        <section id="realCharacterMotionPanel" role="tabpanel" aria-labelledby="realCharacterMotionTab" data-real-character-panel="motion" hidden>
+          <div id="realCharacterNoAnimations" class="real-character-no-animations" data-i18n="realCharacter.noAnimations">Load a GLB/glTF with embedded animation clips to use motion controls.</div>
+          <div id="realCharacterAnimationFields" hidden>
+            <label class="field-label" for="realCharacterClip" data-i18n="realCharacter.clip">Animation clip</label>
+            <select id="realCharacterClip"></select>
+            <button id="realCharacterPlay" class="button button-primary button-wide" type="button" aria-pressed="false"></button>
+            <label class="real-character-range" for="realCharacterPlaybackSpeed"><span><span data-i18n="realCharacter.playbackSpeed">Playback speed</span><output id="realCharacterPlaybackSpeedValue">1.00×</output></span><input id="realCharacterPlaybackSpeed" type="range" min="0.25" max="2" step="0.25" value="1"></label>
+          </div>
+          <label class="real-character-check"><input id="realCharacterTurntable" type="checkbox"><span data-i18n="realCharacter.turntable">Slow turntable</span></label>
+        </section>
+      </div>
+    </aside>
+  </div>
+</section>

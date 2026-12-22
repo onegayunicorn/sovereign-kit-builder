@@ -1,5 +1,21 @@
 <section class="app-page portal-page" data-app-page="portal" aria-labelledby="portalTitle">
-  <div class="portal-shell" id="hudContainer">
+  <header class="portal-workspace-head">
+    <div>
+      <p class="portal-eyebrow" data-i18n="portal.workspaceEyebrow">DIMENSIONAL WORKSPACE</p>
+      <h2 data-i18n="portal.workspaceTitle">One portal. Three focused views.</h2>
+      <div class="portal-view-descriptions">
+        <p data-portal-description="live" data-i18n="portal.liveDescription">Run the live twin, react to telemetry, and keep the conversation in one place.</p>
+        <p data-portal-description="character" data-i18n="portal.characterDescription" hidden>Test motion, inspect model metadata, explore recursive routes, and download the NPC kits.</p>
+        <p data-portal-description="tools" data-i18n="portal.toolsDescription" hidden>Convert HTML into an installable PWA or download the standalone Portal and monorepo scaffolds.</p>
+      </div>
+    </div>
+    <div class="portal-view-switch" role="group" data-i18n-aria-label="portal.viewSwitchLabel" aria-label="Portal views">
+      <button type="button" class="portal-view-button" data-portal-tab="live" aria-pressed="true" data-i18n="portal.liveTab">Live Portal</button>
+      <button type="button" class="portal-view-button" data-portal-tab="character" aria-pressed="false" data-i18n="portal.characterTab">Character Lab</button>
+      <button type="button" class="portal-view-button" data-portal-tab="tools" aria-pressed="false" data-i18n="portal.toolsTab">Tools &amp; Exports</button>
+    </div>
+  </header>
+  <div class="portal-shell" id="hudContainer" data-portal-view="live">
     <canvas id="vortexCanvas" aria-hidden="true"></canvas>
     <div class="portal-scanlines" aria-hidden="true"></div>
     <div class="portal-ui">
@@ -32,6 +48,7 @@
         </div>
       </header>
 
+      <div class="portal-live-layout">
       <div class="portal-stage-wrap">
         <div class="portal-video-stage" id="portalVideoStage">
           <video id="portalVideo" playsinline muted loop preload="auto" aria-label="Portal twin video"></video>
@@ -50,6 +67,7 @@
         </div>
       </div>
 
+      <div class="portal-conversation">
       <div class="portal-card" aria-live="polite">
         <div class="portal-card-head">
           <span data-i18n="portal.cardTitle">TWIN PORTAL // TELEMETRY</span>
@@ -75,11 +93,13 @@
         <button type="submit" class="portal-icon-btn" id="portalSendBtn" data-i18n-aria-label="portal.send" aria-label="Send">➤</button>
       </form>
       <p class="portal-note" id="portalNote" data-i18n="portal.note">Cloud uses your signed-in AI credits. Pocket works fully offline with built-in replies. Voice uses platform text-to-speech.</p>
+      </div>
+      </div>
     </div>
   </div>
 
   <div class="portal-grid">
-    <section class="portal-panel" aria-labelledby="portalConvertTitle">
+    <section class="portal-panel" data-portal-view="tools" aria-labelledby="portalConvertTitle" hidden>
       <h3 id="portalConvertTitle" data-i18n="portal.convertTitle">PWA converter</h3>
       <p data-i18n="portal.convertHint">Paste any HTML page to get installable PWA files (manifest + service worker + woven HTML).</p>
       <label class="portal-label" for="portalConvertName"><span data-i18n="portal.convertName">App name</span><input id="portalConvertName" type="text" value="Rick C-137 Portal Interface"></label>
@@ -91,7 +111,7 @@
       <pre class="portal-output" id="portalConvertOutput" hidden></pre>
     </section>
 
-    <section class="portal-panel" aria-labelledby="portalBlueprintTitle">
+    <section class="portal-panel" data-portal-view="tools" aria-labelledby="portalBlueprintTitle" hidden>
       <h3 id="portalBlueprintTitle" data-i18n="portal.blueprintTitle">Monorepo blueprint</h3>
       <p data-i18n="portal.blueprintHint">Download the full sovereign monorepo scaffold: React/Tailwind/TypeScript web PWA, offline AI, Matrix, Prisma + Drizzle, Gist sync, Tauri/Capacitor shells, Docker, Vercel and GitHub Pages workflows.</p>
       <div class="portal-actions">
@@ -101,7 +121,7 @@
       <p class="portal-note" data-i18n="portal.blueprintNote">The live Portal above runs the same vortex, HUD and tri-brain logic in this app. The ZIP is the production scaffold for native/desktop deployment.</p>
     </section>
 
-    <section class="portal-panel portal-panel-wide" aria-labelledby="portalAnimTitle">
+    <section class="portal-panel" data-portal-view="character" aria-labelledby="portalAnimTitle" hidden>
       <h3 id="portalAnimTitle" data-i18n="portal.animTitle">3D character animation test</h3>
       <p data-i18n="portal.animHint">Procedural A-pose mannequin harness. Pick a motion, switch modes, inspect a .glb/.obj, or download the standalone test kit. A downloaded Rick GLB is binary — inspect it here or with inspect_glb.js.</p>
       <div class="portal-anim-stage">
@@ -126,7 +146,7 @@
       </div>
     </section>
 
-    <section class="portal-panel portal-panel-wide" aria-labelledby="portalTimelinePanelTitle">
+    <section class="portal-panel" data-portal-view="character" aria-labelledby="portalTimelinePanelTitle" hidden>
       <h3 id="portalTimelinePanelTitle" data-i18n="portal.tlTitle">Recursive Timeline Portal Visualization</h3>
       <p data-i18n="portal.tlHint">Fictional portal simulation loop — story rules, not established physics. Tap Next to preview both recursive routes.</p>
       <div class="portal-tl-visual" id="portalTimelineVisual" aria-hidden="true"></div>
@@ -146,7 +166,7 @@
       <p class="portal-note" data-i18n="portal.tlContract">C++ owns timeline state; Blueprint drives portal material and transitions. Store route, nesting depth, medium magnitude and target scale separately. Clamp scale 0.1–10, nesting to three levels; sweep before resizing.</p>
     </section>
 
-    <section class="portal-panel portal-panel-wide" aria-labelledby="portalCharTitle">
+    <section class="portal-panel portal-panel-wide" data-portal-view="character" aria-labelledby="portalCharTitle" hidden>
       <h3 id="portalCharTitle" data-i18n="portal.charTitle">Extracted character — Rick Sanchez NPC</h3>
       <p data-i18n="portal.charHint">Everything pulled from your shared Meshy character: clay bust to full-body concept, 3D model, remesh, rig, and both video motions — plus the NPC prompts and JavaScript kit to run him in this app. The GLB itself is binary; download it from your Meshy Canvas cards and drop it beside the kit.</p>
       <pre class="portal-output" id="portalCharSpecs"></pre>
@@ -163,14 +183,14 @@
       </div>
     </section>
 
-    <section class="portal-panel portal-panel-wide" aria-labelledby="portalNpcTitle">
+    <section class="portal-panel portal-panel-wide" data-portal-view="character" aria-labelledby="portalNpcTitle" hidden>
       <h3 id="portalNpcTitle" data-i18n="portal.npcTitle">Rick C-137 AI NPC Live Lab</h3>
-      <p data-i18n="portal.npcHint">Live garage lab: Rick patrols between his workbench, the portal, and you. Talk to him — traits shift, expressions change, and he remembers what matters. Drag the canvas to reposition him, or pick your downloaded rick_animated.glb to register it.</p>
+      <p data-i18n="portal.npcHint">Live procedural garage lab: Rick patrols between his workbench, the portal, and you. Talk to him, change his traits, and inspect a GLB’s mesh and animation metadata. The browser preview remains procedural; the downloaded standalone lab loads your GLB.</p>
       <div class="portal-npc-layout">
         <div class="portal-npc-stage">
           <canvas id="portalNpcCanvas" width="640" height="420" aria-label="Rick NPC lab canvas"></canvas>
           <p class="portal-note" id="portalNpcGlbStatus" hidden></p>
-          <label class="portal-file-label"><span data-i18n="portal.npcGlb">Register rick_animated.glb</span><input type="file" id="portalNpcGlbInput" accept=".glb,model/gltf-binary" hidden></label>
+          <label class="portal-file-label"><span data-i18n="portal.npcGlb">Inspect rick_animated.glb</span><input type="file" id="portalNpcGlbInput" accept=".glb,model/gltf-binary" hidden></label>
         </div>
         <div class="portal-npc-side">
           <div class="portal-npc-head"><span class="portal-npc-dot" aria-hidden="true"></span><b>Rick Sanchez (C-137)</b></div>
@@ -206,9 +226,9 @@
       <p class="portal-note" data-i18n="portal.npcRunNote">Standalone files: save index.html, style.css and app.js together, serve the folder, and drop your downloaded rick_animated.glb beside app.js — the lab auto-loads it.</p>
     </section>
 
-    <section class="portal-panel" aria-labelledby="portalMatrixTitle">
+    <section class="portal-panel" data-portal-view="live" aria-labelledby="portalMatrixTitle">
       <h3 id="portalMatrixTitle" data-i18n="portal.matrixTitle">AI answer → gesture matrix</h3>
-      <ul class="portal-matrix">
+      <ul class="portal-matrix portal-matrix-grid">
         <li><b data-i18n="portal.mGreet">Greeting</b><span data-i18n="portal.mGreetCopy">Wave, warm smile, gaze to user</span></li>
         <li><b data-i18n="portal.mExplain">Explaining</b><span data-i18n="portal.mExplainCopy">Point at telemetry card via IK</span></li>
         <li><b data-i18n="portal.mAlert">Alert</b><span data-i18n="portal.mAlertCopy">Fist, stability flash, palm sweep</span></li>

@@ -127,6 +127,9 @@ export class MeshyWorkflowClient {
   /** 1. Image to 3D: image_url (URL or data URI) -> textured GLB task. */
   imageTo3D(payload) { return this.dispatchWorkflow('image-to-3d', payload); }
 
+  /** Multi-view reconstruction: 1–4 matching images -> one textured GLB task. */
+  multiImageTo3D(payload) { return this.dispatchWorkflow('multi-image-to-3d', payload); }
+
   /** 2. Design a Gift: text-to-image concept, then image-to-3d. */
   designGift(payload) { return this.dispatchWorkflow('design-gift', payload); }
 

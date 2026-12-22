@@ -1,6 +1,11 @@
 const PAGE_FRAGMENTS = [
   { path: './page_overview.html', page: 'overview' },
   { path: './page_create.html', page: 'create' },
+  { path: './page_character.html', page: 'character' },
+  { path: './page_real_character.html', page: 'realCharacter' },
+  { path: './page_life_builder.html', page: 'lifeBuilder' },
+  { path: './page_meshy.html', page: 'meshy' },
+  { path: './page_studio.html', page: 'studio' },
   { path: './page_lab.html', page: 'lab' },
   { path: './page_portal.html', page: 'portal' },
   { path: './page_tripo.html', page: 'tripo' },

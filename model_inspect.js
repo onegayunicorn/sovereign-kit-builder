@@ -9,7 +9,7 @@ export function isModelPath(path) {
 
 export function inspectModel(path, bytes) {
   const extension = path.split('.').pop().toLowerCase();
-  const result = { triangles: 0, vertices: 0, dimensions: null, inspected: false, note: 'engine_review' };
+  const result = { triangles: 0, vertices: 0, meshes: 0, animations: 0, dimensions: null, inspected: false, note: 'engine_review' };
   try {
     if (extension === 'glb') {
       const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -19,6 +19,8 @@ export function inspectModel(path, bytes) {
       const gltf = JSON.parse(decoder.decode(bytes.subarray(20, 20 + jsonLength)));
       const accessors = Array.isArray(gltf.accessors) ? gltf.accessors : [];
       const primitives = (gltf.meshes || []).flatMap((mesh) => Array.isArray(mesh.primitives) ? mesh.primitives : []);
+      result.meshes = Array.isArray(gltf.meshes) ? gltf.meshes.length : 0;
+      result.animations = Array.isArray(gltf.animations) ? gltf.animations.length : 0;
       result.vertices = primitives.reduce((sum, primitive) => sum + (accessors[primitive.attributes?.POSITION]?.count || 0), 0);
       result.triangles = primitives.reduce((sum, primitive) => {
         const count = primitive.indices !== undefined ? accessors[primitive.indices]?.count : accessors[primitive.attributes?.POSITION]?.count;
@@ -32,6 +34,8 @@ export function inspectModel(path, bytes) {
       if (gltf.asset?.version !== '2.0') return { ...result, note: 'invalid_model' };
       const accessors = Array.isArray(gltf.accessors) ? gltf.accessors : [];
       const primitives = (gltf.meshes || []).flatMap((mesh) => Array.isArray(mesh.primitives) ? mesh.primitives : []);
+      result.meshes = Array.isArray(gltf.meshes) ? gltf.meshes.length : 0;
+      result.animations = Array.isArray(gltf.animations) ? gltf.animations.length : 0;
       result.vertices = primitives.reduce((sum, primitive) => sum + (accessors[primitive.attributes?.POSITION]?.count || 0), 0);
       result.triangles = primitives.reduce((sum, primitive) => sum + Math.floor((accessors[primitive.indices]?.count || accessors[primitive.attributes?.POSITION]?.count || 0) / 3), 0);
       result.inspected = true; result.note = 'inspected';

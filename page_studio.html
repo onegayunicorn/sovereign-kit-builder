@@ -1,0 +1,67 @@
+<section id="studioDashboardPage" class="dashboards-page studio-dashboard-page" data-app-page="studio" hidden aria-labelledby="studioDashboardTitle">
+  <header class="studio-mobile-bar"><div><strong data-i18n="studioDashboard.brand">STUDIO 3D</strong><span data-i18n="studioDashboard.version">LOCAL WORKSPACE</span></div><span id="studioAssetCount" class="studio-count-badge">0</span></header>
+  <div class="page-heading dashboards-heading"><div><p class="section-kicker" data-i18n="studioDashboard.kicker">MOBILE CREATION / PROJECT LIBRARY</p><h2 id="studioDashboardTitle" data-i18n="studioDashboard.title">3D Creation Studio</h2><p data-i18n="studioDashboard.lede">A compact dashboard for discovering presets, preparing jobs, checking print settings, and managing your saved project assets.</p></div></div>
+  <nav class="studio-mobile-tabs" aria-label="Studio dashboard views" data-i18n-aria-label="studioDashboard.tabsLabel">
+    <button class="studio-mobile-tab" type="button" data-studio-view="discover" aria-current="page" data-i18n="studioDashboard.discover">Discover</button>
+    <button class="studio-mobile-tab" type="button" data-studio-view="create" data-i18n="studioDashboard.create">Create</button>
+    <button class="studio-mobile-tab" type="button" data-studio-view="animate" data-i18n="studioDashboard.animate">Animate</button>
+    <button class="studio-mobile-tab" type="button" data-studio-view="print" data-i18n="studioDashboard.print">Print</button>
+    <button class="studio-mobile-tab" type="button" data-studio-view="assets" data-i18n="studioDashboard.assets">Assets</button>
+    <button class="studio-mobile-tab" type="button" data-studio-view="profile" data-i18n="studioDashboard.profile">Studio</button>
+  </nav>
+  <p id="studioDashboardStatus" class="dashboard-inline-status" role="status" aria-live="polite"></p>
+  <div class="studio-dashboard-content">
+    <section id="studioViewDiscover" class="studio-dashboard-view" data-studio-panel="discover">
+      <div class="studio-section-heading"><h3 data-i18n="studioDashboard.discoverTitle">Community presets</h3><button id="studioShuffleButton" class="button button-small button-ghost" type="button" data-i18n="studioDashboard.shuffle">Shuffle</button></div>
+      <p data-i18n="studioDashboard.discoverCopy">Starter concepts are local prompts, not claims of remote community downloads. Choose one to load its prompt into Create.</p>
+      <div id="studioDiscoverGrid" class="studio-card-grid"></div>
+    </section>
+    <section id="studioViewCreate" class="studio-dashboard-view" data-studio-panel="create" hidden>
+      <h3 data-i18n="studioDashboard.createTitle">Create in 3D</h3>
+      <form id="studioCreateForm" class="dashboard-form-stack panel studio-mobile-form">
+        <label class="field-label" for="studioCreatePrompt" data-i18n="studioDashboard.prompt">Prompt / description</label>
+        <textarea id="studioCreatePrompt" rows="4" maxlength="1600" data-i18n-placeholder="studioDashboard.promptPlaceholder" placeholder="A modular research outpost airlock"></textarea>
+        <label class="field-label" for="studioCreatePipeline" data-i18n="studioDashboard.pipeline">Pipeline</label>
+        <select id="studioCreatePipeline"><option value="text-to-3d" data-i18n="studioDashboard.pipelineText">Text to 3D</option><option value="image-to-3d" data-i18n="studioDashboard.pipelineImage">Image to 3D</option><option value="smart-topology" data-i18n="studioDashboard.pipelineTopology">Smart topology</option><option value="relief" data-i18n="studioDashboard.pipelineRelief">Relief</option></select>
+        <label class="field-label" for="studioCreateImage" data-i18n="studioDashboard.reference">Reference image</label><input id="studioCreateImage" type="file" accept="image/png,image/jpeg,image/webp">
+        <button id="studioCreateSubmit" class="button button-primary button-wide" type="submit" data-i18n="studioDashboard.sendJob">Send job to Meshy dashboard</button>
+        <p class="dashboard-field-hint" data-i18n="studioDashboard.handoffHint">This prepares the job in the Meshy dashboard. Review it there before provider dispatch.</p>
+      </form>
+    </section>
+    <section id="studioViewAnimate" class="studio-dashboard-view" data-studio-panel="animate" hidden>
+      <h3 data-i18n="studioDashboard.animateTitle">Animate &amp; rig</h3>
+      <form id="studioAnimateForm" class="dashboard-form-stack panel studio-mobile-form">
+        <label class="field-label" for="studioAnimateSource" data-i18n="studioDashboard.source">Model ID or URL</label><input id="studioAnimateSource" type="text" required spellcheck="false">
+        <label class="field-label" for="studioAnimateMotion" data-i18n="studioDashboard.motion">Motion</label><select id="studioAnimateMotion"><option value="walking" data-i18n="studioDashboard.walk">Walk</option><option value="running" data-i18n="studioDashboard.run">Run</option><option value="combat" data-i18n="studioDashboard.strike">Action combat</option></select>
+        <label class="dashboard-check-field"><input id="studioAnimateRig" type="checkbox" checked><span data-i18n="studioDashboard.autoRig">Auto-rig before animation</span></label>
+        <button class="button button-primary button-wide" type="submit" data-i18n="studioDashboard.prepareAnimation">Prepare animation job</button>
+      </form>
+    </section>
+    <section id="studioViewPrint" class="studio-dashboard-view" data-studio-panel="print" hidden>
+      <h3 data-i18n="studioDashboard.printTitle">3D print readiness</h3>
+      <form id="studioPrintForm" class="dashboard-form-stack panel studio-mobile-form">
+        <label class="field-label" for="studioPrintSource" data-i18n="studioDashboard.source">Model URL</label><input id="studioPrintSource" type="url" required placeholder="https://…glb">
+        <label class="field-label" for="studioPrintHeight" data-i18n="studioDashboard.height">Target height (mm)</label><input id="studioPrintHeight" type="number" min="10" max="1000" value="150" required>
+        <label class="field-label" for="studioPrintType" data-i18n="studioDashboard.printer">Printer process</label><select id="studioPrintType"><option value="fdm">FDM</option><option value="sla">SLA / resin</option><option value="full_color">Full-color 3MF</option></select>
+        <button class="button button-primary button-wide" type="submit" data-i18n="studioDashboard.preparePrint">Prepare print analysis</button>
+      </form>
+      <div id="studioPrintGuide" class="panel studio-print-guide" hidden></div>
+    </section>
+    <section id="studioViewAssets" class="studio-dashboard-view" data-studio-panel="assets" hidden>
+      <div class="studio-section-heading"><h3 data-i18n="studioDashboard.assetsTitle">My assets</h3><button id="studioExportAssets" class="button button-small button-ghost" type="button" data-i18n="studioDashboard.exportAssets">Export library</button></div>
+      <p id="studioAssetsEmpty" class="dashboard-empty" data-i18n="studioDashboard.assetsEmpty">No saved assets yet. Save a character preset or add a completed Meshy output.</p>
+      <div id="studioAssetsGrid" class="studio-card-grid"></div>
+    </section>
+    <section id="studioViewProfile" class="studio-dashboard-view" data-studio-panel="profile" hidden>
+      <h3 data-i18n="studioDashboard.settingsTitle">Settings &amp; studio</h3>
+      <div class="panel studio-mobile-form dashboard-form-stack">
+        <div class="studio-profile-card"><strong data-i18n="studioDashboard.localProfile">Local creator workspace</strong><span data-i18n="studioDashboard.localProfileCopy">Settings and asset metadata stay in this miniapp’s storage.</span></div>
+        <button id="studioInstallButton" class="button button-secondary button-wide" type="button" data-i18n="studioDashboard.install">Install workspace app</button>
+        <button id="studioOpenSettings" class="button button-secondary button-wide" type="button" data-i18n="studioDashboard.openSettings">Open workspace settings</button>
+        <button id="studioExportLibrary" class="button button-secondary button-wide" type="button" data-i18n="studioDashboard.exportLibrary">Export asset library JSON</button>
+        <label class="field-label" for="studioImportLibrary" data-i18n="studioDashboard.importLibrary">Import asset library JSON</label><input id="studioImportLibrary" type="file" accept=".json,application/json">
+        <button id="studioClearLibrary" class="button button-danger button-wide" type="button" data-i18n="studioDashboard.clearLibrary">Clear saved asset library</button>
+      </div>
+    </section>
+  </div>
+</section>
