@@ -1,0 +1,23 @@
+{
+  "asset": "humanoid_researcher",
+  "config": {
+    "layerHeight": 0.2,
+    "initialLayerHeight": 0.28,
+    "extrusionWidth": 0.45,
+    "printSpeed": 60,
+    "travelSpeed": 150,
+    "infillDensity": 0.2,
+    "bedTemp": 60,
+    "hotendTemp": 215,
+    "filamentDiameter": 1.75,
+    "scaleToHeightMm": 150
+  },
+  "metrics": {
+    "layers": 749,
+    "heightMm": 150,
+    "filamentMm": 13071.2,
+    "triangles": 844,
+    "sourceHeightMm": 150
+  },
+  "note": "Planning G-code from the in-browser slicer. No supports, brim, or retraction tuning; re-slice in a dedicated slicer before printing."
+}

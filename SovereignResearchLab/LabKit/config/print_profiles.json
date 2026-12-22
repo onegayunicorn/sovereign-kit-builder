@@ -1,0 +1,16 @@
+{
+  "fdm": {
+    "layerHeightMm": 0.2,
+    "firstLayerHeightMm": 0.28,
+    "perimeters": 3,
+    "infillPercent": 20,
+    "infillPattern": "gyroid",
+    "nozzleTemperatureC": 215,
+    "bedTemperatureC": 60,
+    "supports": "tree"
+  },
+  "sla": {
+    "layerHeightMm": 0.05,
+    "note": "Tune resin exposure in your slicer."
+  }
+}

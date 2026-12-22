@@ -1,0 +1,64 @@
+<section id="labPage" class="lab-page" data-app-page="lab" hidden aria-labelledby="labTitle">
+  <div class="page-heading lab-heading">
+    <div><p class="section-kicker" data-i18n="lab.kicker">RESEARCH LAB / ASSET FOUNDRY</p><h2 id="labTitle" data-i18n="lab.title">Build the lab, researcher, and animation kit</h2><p data-i18n="lab.lede">Create real local 3D files, inspect a rigid-part animation rig, run print preflight, and download an engine-ready folder structure.</p></div>
+    <span id="labStatus" class="lab-status" role="status" aria-live="polite">Lab studio ready</span>
+  </div>
+  <div class="lab-notice" data-i18n="lab.notice">These are procedural low-poly assets, not the unavailable reference-image model. Counts and costs are measured or estimated from the files you generate.</div>
+  <div class="lab-workspace">
+    <section class="panel lab-viewport-panel" aria-labelledby="labPreviewTitle">
+      <div class="panel-heading"><div><p class="section-kicker" data-i18n="lab.previewKicker">LIVE 3D PREVIEW</p><h3 id="labPreviewTitle" data-i18n="lab.previewTitle">Scene and skeleton inspector</h3></div><span id="labMeshStats" class="job-count">0</span></div>
+      <canvas id="labCanvas" class="lab-canvas" width="900" height="520" tabindex="0" role="img" aria-label="Interactive research lab preview. Drag or use arrow keys to rotate." data-i18n-aria-label="lab.canvasLabel"></canvas>
+      <div class="lab-view-controls">
+        <label><span data-i18n="lab.view">View</span><select id="labView"><option value="combined" data-i18n="lab.views.combined">Combined scene</option><option value="researcher" data-i18n="lab.views.researcher">Researcher</option><option value="lab" data-i18n="lab.views.lab">Research lab</option></select></label>
+        <label><span data-i18n="lab.clip">Animation</span><select id="labClip"><option value="Idle">Idle</option><option value="Walk">Walk</option><option value="Inspect">Inspect</option></select></label>
+        <button id="labPlayButton" class="button button-primary" type="button">Pause</button>
+        <button id="labSkeletonButton" class="button button-ghost" type="button" aria-pressed="false">Show skeleton</button>
+        <button id="labResetViewButton" class="button button-ghost" type="button" data-i18n="lab.resetView">Reset view</button>
+      </div>
+      <p class="lab-hint" data-i18n="lab.previewHint">Drag or use arrow keys to orbit. Scroll to zoom. Animation is a rigid-part procedural rig, not smooth character skinning.</p>
+    </section>
+    <aside class="panel lab-settings-panel" aria-labelledby="labSettingsTitle">
+      <h3 id="labSettingsTitle" data-i18n="lab.settingsTitle">Generation settings</h3>
+      <form id="labSettingsForm">
+        <label class="field-label" for="labResearcherName" data-i18n="lab.researcherName">Researcher asset name</label><input id="labResearcherName" type="text" value="Humanoid Researcher" maxlength="80" required>
+        <label class="field-label" for="labEnvironmentName" data-i18n="lab.environmentName">Laboratory asset name</label><input id="labEnvironmentName" type="text" value="Cyberpunk Research Lab" maxlength="80" required>
+        <label class="field-label" for="labExperiments" data-i18n="lab.experiments">Experiment stations (1–6)</label><input id="labExperiments" type="number" min="1" max="6" step="1" value="3">
+        <label class="field-label" for="labHeight" data-i18n="lab.height">Print target height (mm)</label><input id="labHeight" type="number" min="20" max="400" step="10" value="150">
+        <label class="field-label" for="labEngine" data-i18n="lab.engine">Engine handoff</label><select id="labEngine"><option value="web" data-i18n="lab.engines.web">Pure JavaScript / WebGL</option><option value="unity" data-i18n="lab.engines.unity">Unity URP / HDRP</option><option value="godot" data-i18n="lab.engines.godot">Godot 4</option></select>
+        <button id="labRebuildButton" class="button button-primary button-wide" type="submit" data-i18n="lab.rebuild">Rebuild lab assets</button>
+      </form>
+      <div class="lab-print-summary"><h4 data-i18n="lab.printTitle">Print preflight</h4><p id="labPrintStatus">Run a report for the selected asset.</p><button id="labPrintButton" class="button button-small button-ghost" type="button" data-i18n="lab.printRun">Run topology check</button></div>
+    </aside>
+  </div>
+  <section class="panel lab-prompt-panel" aria-labelledby="labPromptTitle">
+    <div class="panel-heading"><div><p class="section-kicker" data-i18n="lab.promptKicker">EDITABLE GENERATION BRIEFS</p><h3 id="labPromptTitle" data-i18n="lab.promptTitle">Prompts and production contract</h3></div><button id="labCopyPromptButton" class="button button-small button-ghost" type="button" data-i18n="lab.copyPrompt">Copy selected prompt</button></div>
+    <div class="lab-prompt-tabs" role="tablist" aria-label="Asset prompts" data-i18n-aria-label="lab.promptTabs">
+      <button id="labResearcherPromptTab" class="settings-tab" type="button" role="tab" aria-selected="true" data-lab-prompt="researcher" data-i18n="lab.researcherPromptTab">Researcher prompt</button>
+      <button id="labEnvironmentPromptTab" class="settings-tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-lab-prompt="lab" data-i18n="lab.environmentPromptTab">Laboratory prompt</button>
+    </div>
+    <label class="sr-only" for="labPrompt" data-i18n="lab.promptLabel">Editable asset generation prompt</label><textarea id="labPrompt" rows="9" spellcheck="true"></textarea>
+    <p class="lab-hint" data-i18n="lab.promptNote">Prompt edits are included in the downloaded kit. They do not call an external image or model provider.</p>
+  </section>
+  <section class="lab-card-grid" aria-label="Generated asset cards" data-i18n-aria-label="lab.cardsLabel">
+    <article class="panel lab-asset-card"><div><span class="lab-card-type" data-i18n="lab.card.rigged">RIGGED CHARACTER</span><h3 id="labResearcherCardTitle">Humanoid Researcher</h3></div><dl><div><dt data-i18n="lab.triangles">Triangles</dt><dd id="labResearcherTris">—</dd></div><div><dt data-i18n="lab.vertices">Vertices</dt><dd id="labResearcherVerts">—</dd></div><div><dt data-i18n="lab.clips">Clips</dt><dd>Idle · Walk · Inspect</dd></div></dl><div class="lab-card-actions"><button class="button button-primary" type="button" data-lab-download="researcher" data-format="glb" data-i18n="lab.downloadGlb">Download GLB</button><button class="button button-ghost" type="button" data-lab-download="researcher" data-format="obj" data-i18n="lab.downloadObj">OBJ + MTL</button><button class="button button-ghost" type="button" data-lab-download="researcher" data-format="stl" data-i18n="lab.downloadStl">STL (mm)</button><button class="button button-ghost" type="button" data-lab-download="researcher" data-format="gcode" data-i18n="lab.downloadGcode">G-code</button></div></article>
+    <article class="panel lab-asset-card"><div><span class="lab-card-type" data-i18n="lab.card.modular">MODULAR ENVIRONMENT</span><h3 id="labEnvironmentCardTitle">Cyberpunk Research Lab</h3></div><dl><div><dt data-i18n="lab.triangles">Triangles</dt><dd id="labEnvironmentTris">—</dd></div><div><dt data-i18n="lab.vertices">Vertices</dt><dd id="labEnvironmentVerts">—</dd></div><div><dt data-i18n="lab.experimentCount">Experiments</dt><dd id="labExperimentCount">3</dd></div></dl><div class="lab-card-actions"><button class="button button-primary" type="button" data-lab-download="lab" data-format="glb" data-i18n="lab.downloadGlb">Download GLB</button><button class="button button-ghost" type="button" data-lab-download="lab" data-format="obj" data-i18n="lab.downloadObj">OBJ + MTL</button><button class="button button-ghost" type="button" data-lab-download="lab" data-format="stl" data-i18n="lab.downloadStl">STL (mm)</button><button class="button button-ghost" type="button" data-lab-download="lab" data-format="gcode" data-i18n="lab.downloadGcode">G-code</button></div></article>
+  </section>
+  <section class="panel lab-export-panel" aria-labelledby="labExportTitle"><div><p class="section-kicker" data-i18n="lab.exportKicker">END-TO-END HANDOFF</p><h3 id="labExportTitle" data-i18n="lab.exportTitle">Download the complete folder kit</h3><p id="labExportSummary" data-i18n="lab.exportCopy">Includes models, prompts, rig JSON, Web viewer, Unity/Godot scripts, Blender FBX conversion, print tools, Docker, CI, and an estimate-only ledger.</p></div><button id="labDownloadKitButton" class="button button-primary" type="button" data-i18n="lab.downloadKit">Download complete kit ZIP</button></section>
+  <section class="panel lab-production-panel" aria-labelledby="labProductionTitle">
+    <div class="panel-heading"><div><p class="section-kicker" data-i18n="lab.productionKicker">INDEPENDENT BUILD PACKAGES</p><h3 id="labProductionTitle" data-i18n="lab.productionTitle">WebGL, printing, and runtime source</h3><p data-i18n="lab.productionCopy">Download separate projects with their own folders and build instructions. External engines and slicers are required only for their stated build steps.</p></div></div>
+    <div class="lab-production-actions">
+      <button class="button button-ghost" type="button" data-lab-package="unity" data-i18n="lab.downloadUnityProject">Unity project ZIP</button>
+      <button class="button button-ghost" type="button" data-lab-package="godot" data-i18n="lab.downloadGodotProject">Godot project ZIP</button>
+      <button class="button button-ghost" type="button" data-lab-package="three" data-i18n="lab.downloadThreeProject">Three.js project ZIP</button>
+      <button class="button button-ghost" type="button" data-lab-package="allEngines" data-i18n="lab.downloadAllProjects">All three projects ZIP</button>
+      <button class="button button-ghost" type="button" data-lab-package="print" data-i18n="lab.downloadPrintPipeline">Print pipeline ZIP</button>
+      <button class="button button-ghost" type="button" data-lab-package="wasm" data-i18n="lab.downloadWasm">WebAssembly source ZIP</button>
+    </div>
+    <p class="lab-hint" data-i18n="lab.productionNote">FBX requires Blender. G-code requires PrusaSlicer. WebAssembly requires a WAT compiler; none is represented as already built.</p>
+  </section>
+  <section class="panel lab-ledger-panel" aria-labelledby="labLedgerTitle">
+    <div class="panel-heading"><div><h3 id="labLedgerTitle" data-i18n="lab.ledgerTitle">Measured asset cost ledger</h3><p data-i18n="lab.ledgerCopy">Arithmetic estimates from actual file sizes, triangle counts, source lines, and document pages using your rates. No charge is made.</p></div><button id="labDownloadLedgerButton" class="button button-small button-ghost" type="button" data-i18n="lab.downloadLedger">Download ledger JSON</button></div>
+    <div class="lab-ledger-scroll"><table><thead><tr><th data-i18n="lab.ledgerAsset">Asset</th><th data-i18n="lab.ledgerType">Type</th><th data-i18n="lab.ledgerSize">Size MB</th><th data-i18n="lab.ledgerMetric">Metric</th><th data-i18n="lab.ledgerCost">Cost USD</th></tr></thead><tbody id="labLedgerRows"></tbody><tfoot><tr><th colspan="4" data-i18n="lab.ledgerTotal">Total</th><th id="labLedgerTotal">0.0000</th></tr></tfoot></table></div>
+  </section>
+  <section class="panel lab-file-panel" aria-labelledby="labFilesTitle"><div class="panel-heading"><div><h3 id="labFilesTitle" data-i18n="lab.filesTitle">Kit files and folders</h3><p data-i18n="lab.filesHint">Select a text file to inspect it before downloading.</p></div><span id="labFileCount" class="job-count">0</span></div><div class="lab-file-browser"><nav id="labFileList" aria-label="Generated kit files" data-i18n-aria-label="lab.fileListLabel"></nav><pre id="labFilePreview" tabindex="0"></pre></div></section>
+</section>

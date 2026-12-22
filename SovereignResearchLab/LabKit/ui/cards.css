@@ -1,0 +1,11 @@
+:root{--neon-cyan:#00f3ff;--panel-bg:rgba(10,16,26,.88);--border-cyan:rgba(0,243,255,.35)}
+.asset-card{width:min(340px,100%);background:var(--panel-bg);border:1px solid var(--border-cyan);border-radius:8px;box-shadow:0 0 15px rgba(0,243,255,.15);font-family:system-ui,sans-serif;color:#e0f0ff;padding:14px;margin:12px}
+.card-title{margin:8px 0;font-size:16px;letter-spacing:.5px}
+.card-badge{background:rgba(0,243,255,.15);color:var(--neon-cyan);padding:3px 8px;font-size:11px;border-radius:3px;font-weight:700}
+.card-stats{display:flex;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.stat-item{display:flex;flex-direction:column}
+.stat-item .lbl{font-size:10px;color:#658098}
+.stat-item .val{font-size:14px;font-weight:700;color:var(--neon-cyan)}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-action{background:transparent;border:1px solid var(--neon-cyan);color:var(--neon-cyan);padding:8px 10px;cursor:pointer;font-size:12px;border-radius:6px}
+.btn-action:hover{background:var(--neon-cyan);color:#000}

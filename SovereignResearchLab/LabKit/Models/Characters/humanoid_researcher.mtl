@@ -1,0 +1,30 @@
+# Sovereign Lab materials
+newmtl burgundy
+Kd 0.3490 0.1098 0.1686
+Ks 0.120 0.120 0.120
+Ns 378
+
+newmtl skin
+Kd 0.8471 0.7059 0.6510
+Ks 0.000 0.000 0.000
+Ns 252
+
+newmtl dark
+Kd 0.1255 0.1451 0.1765
+Ks 0.620 0.620 0.620
+Ns 594
+
+newmtl brass
+Kd 1.0000 0.6157 0.3843
+Ks 0.780 0.780 0.780
+Ns 648
+
+newmtl coat
+Kd 0.5569 0.7255 0.9098
+Ks 0.280 0.280 0.280
+Ns 684
+
+newmtl glass
+Kd 0.8353 0.9490 0.4863
+Ks 0.050 0.050 0.050
+Ns 792

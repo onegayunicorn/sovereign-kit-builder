@@ -1,0 +1,41 @@
+{
+  "grid_unit_meters": 2,
+  "sockets": {
+    "V": "Void",
+    "F": "FloorOpen",
+    "W": "WallSolid",
+    "D": "Doorway"
+  },
+  "tiles": [
+    {
+      "id": "floor_grate_2x2m",
+      "sockets": {
+        "north": "F",
+        "east": "F",
+        "south": "F",
+        "west": "F"
+      },
+      "weight": 5
+    },
+    {
+      "id": "wall_panel_solid_4m",
+      "sockets": {
+        "north": "W",
+        "east": "F",
+        "south": "W",
+        "west": "V"
+      },
+      "weight": 2
+    },
+    {
+      "id": "airlock_bulkhead_door",
+      "sockets": {
+        "north": "D",
+        "east": "F",
+        "south": "D",
+        "west": "V"
+      },
+      "weight": 1
+    }
+  ]
+}

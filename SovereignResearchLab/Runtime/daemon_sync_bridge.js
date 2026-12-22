@@ -1,0 +1,1 @@
+export async function syncRuntime(baseUrl, scene, player) { const response = await fetch(baseUrl + '/api/runtime/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scene, player }) }); if (!response.ok) throw new Error('Runtime sync failed'); return response.json(); }

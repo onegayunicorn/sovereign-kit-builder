@@ -1,0 +1,98 @@
+      <section id="settingsPage" class="settings-page" data-app-page="settings" hidden aria-labelledby="settingsTitle">
+        <div class="page-heading">
+          <div>
+            <p class="section-kicker" data-i18n="shell.settingsKicker">WORKSPACE PREFERENCES</p>
+            <h2 id="settingsTitle" data-i18n="shell.settingsTitle">Settings</h2>
+            <p data-i18n="shell.settingsCopy">Choose how the workspace opens and behaves on this device.</p>
+          </div>
+        </div>
+        <div class="settings-tabs" role="tablist" aria-label="Settings sections" data-i18n-aria-label="publish.tabsLabel">
+          <button id="preferencesTab" class="settings-tab" type="button" role="tab" aria-selected="true" aria-controls="preferencesPanel" data-settings-tab="preferences" data-i18n="publish.preferencesTab">Preferences</button>
+          <button id="publishTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="publishPanel" tabindex="-1" data-settings-tab="publish" data-i18n="publish.tab">GitHub &amp; Pages</button>
+        </div>
+        <div id="preferencesPanel" role="tabpanel" aria-labelledby="preferencesTab" data-settings-panel="preferences">
+          <form id="settingsForm">
+            <div class="settings-grid">
+              <article class="settings-card">
+                <h3 class="tool-card-heading" data-i18n="shell.preferencesTitle">Workspace preferences</h3>
+                <label class="field-label" for="startupPage" data-i18n="shell.startPageLabel">Open on startup</label>
+                <select id="startupPage">
+                  <option value="overview" data-i18n="navigation.overview">Overview</option>
+                  <option value="project" data-i18n="navigation.project">Project</option>
+                  <option value="create" data-i18n="navigation.create">AI Create</option>
+                  <option value="lab" data-i18n="navigation.lab">Lab Studio</option>
+                  <option value="portal" data-i18n="navigation.portal">Portal</option>
+                  <option value="tripo" data-i18n="navigation.tripo">Tripo Bridge</option>
+                  <option value="world" data-i18n="navigation.world">World builder</option>
+                  <option value="runtime" data-i18n="navigation.runtime">Runtime</option>
+                  <option value="developer" data-i18n="navigation.developer">Developer tools</option>
+                  <option value="settings" data-i18n="navigation.settings">Settings</option>
+                </select>
+                <label class="field-label" for="defaultEngineSelect" data-i18n="shell.engineLabel">Default engine target</label>
+                <select id="defaultEngineSelect">
+                  <option value="unity" data-i18n="shell.engineUnity">Unity 2022.3 LTS</option>
+                  <option value="godot" data-i18n="shell.engineGodot">Godot 4.2+</option>
+                </select>
+                <label class="settings-toggle">
+                  <input id="reduceMotionToggle" type="checkbox">
+                  <span><strong data-i18n="shell.reduceMotion">Reduce motion</strong><small data-i18n="shell.reduceMotionCopy">Tone down transitions and animated effects.</small></span>
+                </label>
+                <div class="settings-actions">
+                  <button id="settingsSaveButton" class="button button-primary" type="submit" data-i18n="shell.saveSettings">Save settings</button>
+                  <button id="settingsResetButton" class="button button-small button-ghost" type="button" data-i18n="shell.resetSettings">Restore defaults</button>
+                </div>
+                <p id="settingsStatus" class="settings-status" role="status" aria-live="polite">Checking preference storage…</p>
+              </article>
+              <article class="settings-card">
+                <h3 class="tool-card-heading" data-i18n="shell.pwaTitle">Installable web app</h3>
+                <p class="tool-card-copy" data-i18n="shell.pwaCopy">On supported browsers, install this workspace like an app and reopen its cached shell offline.</p>
+                <p id="pwaStatus" class="pwa-status" role="status" aria-live="polite">Checking install and offline support…</p>
+                <button id="pwaInstallButton" class="button button-primary" type="button" data-i18n="shell.installButton">Install app</button>
+                <p class="settings-note" data-i18n="shell.pwaNote">Install and offline caching depend on secure hosting and browser support. Embedded previews may block installation.</p>
+                <p class="settings-note" data-i18n="shell.nativeNote">This is an installable web app; it does not install a native desktop executable.</p>
+              </article>
+            </div>
+          </form>
+        </div>
+        <div id="publishPanel" class="publish-panel" role="tabpanel" aria-labelledby="publishTab" data-settings-panel="publish" hidden>
+          <article class="settings-card publish-card">
+            <div class="publish-heading">
+              <div><p class="section-kicker" data-i18n="publish.kicker">SOURCE UPLOAD / STATIC DEPLOYMENT</p><h3 class="tool-card-heading" data-i18n="publish.title">Publish this app to GitHub Pages</h3></div>
+              <span class="publish-badge" data-i18n="publish.badge">GITHUB ACTIONS</span>
+            </div>
+            <p class="tool-card-copy" data-i18n="publish.copy">Upload this app’s source files and folders, preserve unrelated repository files, add a Pages workflow, and start deployment.</p>
+            <div class="publish-notice" data-i18n="publish.security">Your token is used only for requests you start. It is never saved, logged, or uploaded. Use a fine-grained token limited to this repository.</div>
+            <form id="publishForm" class="publish-form">
+              <div class="publish-field wide"><label class="field-label" for="publishRepoUrl" data-i18n="publish.repoLabel">Repository URL</label><input id="publishRepoUrl" type="url" required value="https://github.com/onegayunicorn/sovereign-kit-builder.git" autocomplete="url" spellcheck="false"></div>
+              <div class="publish-field"><label class="field-label" for="publishBranch" data-i18n="publish.branchLabel">Branch</label><input id="publishBranch" type="text" required value="main" autocomplete="off" spellcheck="false"></div>
+              <div class="publish-field"><label class="field-label" for="publishFolder" data-i18n="publish.folderLabel">Destination folder</label><input id="publishFolder" type="text" value="" autocomplete="off" spellcheck="false" data-i18n-placeholder="publish.folderPlaceholder" placeholder="Repository root (leave empty)"><small data-i18n="publish.folderHint">Empty publishes the main index.html at the Pages root. A folder keeps existing root files untouched.</small></div>
+              <div class="publish-field"><label class="field-label" for="publishProjectFolder" data-i18n="publish.projectFolderLabel">Generated kit folder</label><input id="publishProjectFolder" type="text" value="SovereignResearchLab" autocomplete="off" spellcheck="false"><small data-i18n="publish.projectFolderHint">Optional generated models, animations, code, and print files. Leave empty to upload app source only.</small></div>
+              <div class="publish-field wide"><label class="field-label" for="publishToken" data-i18n="publish.tokenLabel">GitHub personal access token</label><input id="publishToken" type="password" required autocomplete="off" spellcheck="false" data-i18n-placeholder="publish.tokenPlaceholder" placeholder="Paste a fine-grained token"><small data-i18n="publish.tokenHint">Required: Contents read/write, Workflows write, and Actions read. For automatic Pages setup, also grant Pages read/write and Administration read/write.</small></div>
+              <label class="settings-toggle publish-confirm wide"><input id="publishIncludeProject" type="checkbox"><span><strong data-i18n="publish.includeProject">Include the current generated lab &amp; project kit</strong><small data-i18n="publish.includeProjectCopy">Adds GLB, OBJ, STL, prompts, animation, Unity/Godot, and other current project files with binary-safe uploads.</small></span></label>
+              <label class="settings-toggle publish-confirm wide"><input id="publishConfirm" type="checkbox" required><span><strong data-i18n="publish.confirmLabel">I understand this writes to GitHub</strong><small data-i18n="publish.confirmCopy">Matching paths in the destination folder will be replaced. Other files stay unchanged. Deployment may require approval in GitHub Actions.</small></span></label>
+              <div class="publish-actions wide">
+                <button id="publishUploadButton" class="button button-primary" type="submit"><span data-publish-button-label hidden></span><span data-publish-static-label data-i18n="publish.upload">Upload app &amp; deploy to Pages</span></button>
+                <button id="publishClearTokenButton" class="button button-small button-ghost" type="button" data-i18n="publish.clearToken">Clear token</button>
+                <button id="publishRefreshButton" class="button button-small button-ghost" type="button" data-i18n="publish.refresh" hidden>Refresh deployment status</button>
+                <button id="publishAuditButton" class="button button-small button-ghost" type="button" data-i18n="publish.auditButton">Audit package &amp; repository</button>
+                <a id="publishTokenHelp" class="button button-small button-dark" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" data-i18n="publish.tokenHelp">Create a token</a>
+              </div>
+            </form>
+            <div class="publish-progress" aria-label="Publishing progress" data-i18n-aria-label="publish.progressLabel">
+              <ol id="publishSteps" class="publish-steps">
+                <li data-publish-step="access"><span aria-hidden="true"></span><div><strong data-i18n="publish.stepAccess">Verify repository access</strong><small data-publish-step-status></small></div></li>
+                <li data-publish-step="files"><span aria-hidden="true"></span><div><strong data-i18n="publish.stepFiles">Read app source</strong><small data-publish-step-status></small></div></li>
+                <li data-publish-step="commit"><span aria-hidden="true"></span><div><strong data-i18n="publish.stepCommit">Commit files &amp; workflow</strong><small data-publish-step-status></small></div></li>
+                <li data-publish-step="pages"><span aria-hidden="true"></span><div><strong data-i18n="publish.stepPages">Enable Pages &amp; check deployment</strong><small data-publish-step-status></small></div></li>
+              </ol>
+            </div>
+            <p id="publishStatus" class="github-status" role="status" aria-live="polite">Ready. Review the destination and token permissions before uploading.</p>
+            <pre id="publishAuditReport" class="publish-audit-report" tabindex="0" hidden></pre>
+            <div id="publishResult" class="publish-result" hidden>
+              <dl class="github-summary"><div><dt data-i18n="publish.resultRepository">Repository</dt><dd id="publishResultRepo"></dd></div><div><dt data-i18n="publish.resultFiles">Files uploaded</dt><dd id="publishResultFiles"></dd></div><div class="wide"><dt data-i18n="publish.resultCommit">Commit</dt><dd id="publishResultCommit"></dd></div></dl>
+              <div class="github-actions"><a id="publishOpenCommit" class="button button-small button-dark" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="publish.openCommit">Open commit</a><a id="publishOpenActions" class="button button-small button-dark" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="publish.openActions">Open Actions</a><a id="publishOpenSite" class="button button-small button-primary" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="publish.openSite">Open published app</a></div>
+              <p id="publishSiteNote" class="settings-note" hidden></p>
+            </div>
+          </article>
+        </div>
+      </section>

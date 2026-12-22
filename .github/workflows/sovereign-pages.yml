@@ -3,9 +3,7 @@ name: Deploy Sovereign Kit Builder to GitHub Pages
 on:
   push:
     branches: ["main"]
-    paths:
-      - "sovereign-kit-builder/**"
-      - ".github/workflows/sovereign-pages.yml"
+
   workflow_dispatch:
 
 permissions:
@@ -25,13 +23,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+      - name: Verify app entrypoint
+        run: test -f "./index.html" && test -f "./main.js"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload app artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: "sovereign-kit-builder"
+          path: "."
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

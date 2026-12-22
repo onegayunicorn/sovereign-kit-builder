@@ -1,0 +1,40 @@
+# Sovereign Lab materials
+newmtl floor
+Kd 0.1882 0.2157 0.2549
+Ks 0.720 0.720 0.720
+Ns 540
+
+newmtl dark
+Kd 0.1255 0.1451 0.1765
+Ks 0.620 0.620 0.620
+Ns 594
+
+newmtl cyan
+Kd 0.5569 0.7255 0.9098
+Ks 0.350 0.350 0.350
+Ns 720
+
+newmtl lime
+Kd 0.8353 0.9490 0.4863
+Ks 0.200 0.200 0.200
+Ns 630
+
+newmtl brass
+Kd 1.0000 0.6157 0.3843
+Ks 0.780 0.780 0.780
+Ns 648
+
+newmtl coat
+Kd 0.5569 0.7255 0.9098
+Ks 0.280 0.280 0.280
+Ns 684
+
+newmtl glass
+Kd 0.8353 0.9490 0.4863
+Ks 0.050 0.050 0.050
+Ns 792
+
+newmtl burgundy
+Kd 0.3490 0.1098 0.1686
+Ks 0.120 0.120 0.120
+Ns 378

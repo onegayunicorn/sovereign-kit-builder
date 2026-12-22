@@ -1,0 +1,71 @@
+      <section class="phase7-panel panel" data-app-page="runtime" hidden aria-labelledby="phase7Title">
+        <div class="panel-heading phase7-heading">
+          <div>
+            <p class="section-kicker" data-i18n="phase7.kicker">09 / SOVEREIGN RUNTIME WORKSPACE</p>
+            <h2 id="phase7Title" data-i18n="phase7.title">Playtest the world before export</h2>
+            <p class="panel-lede" data-i18n="phase7.lede">Run the active scene in a lightweight WebGL simulator, validate movement and collisions, then stream or export the same recipe.</p>
+          </div>
+          <span class="phase7-badge"><i></i><span data-i18n="phase7.badge">PHASE 7 ACTIVE</span></span>
+        </div>
+        <div class="runtime-layout">
+          <aside class="runtime-controls" aria-label="Runtime controls" data-i18n-aria-label="phase7.runtimeControlsLabel">
+            <h3 data-i18n="phase7.controlsTitle">Generative control</h3>
+            <p data-i18n="phase7.controlsCopy">The simulator uses the current scene layout and registry physics profiles. Drag inside the viewport to rotate the view.</p>
+            <div class="runtime-actions">
+              <button id="runtimePlayButton" class="button button-primary" type="button"><span id="runtimePlayLabel">Run playtest</span></button>
+              <button id="runtimeResetButton" class="button button-small button-ghost" type="button" data-i18n="phase7.reset">Reset player</button>
+              <button id="runtimeSyncButton" class="button button-small button-ghost" type="button" data-i18n="phase7.sync">Broadcast runtime state</button>
+            </div>
+            <div id="runtimeStatus" class="runtime-status"><i></i><span>Runtime ready</span></div>
+            <div class="runtime-options">
+              <label><input id="runtimeNoclip" type="checkbox"><span data-i18n="phase7.noclipToggle">Noclip movement</span></label>
+              <label><input id="runtimeColliders" type="checkbox"><span data-i18n="phase7.colliderToggle">Show collision bounds</span></label>
+            </div>
+            <section class="graphics-panel" aria-labelledby="graphicsTitle">
+              <div class="graphics-panel-head">
+                <div><p class="section-kicker graphics-kicker" data-i18n="phase8.kicker">10 / SOVEREIGN GRAPHICS ENGINE</p><h4 id="graphicsTitle" class="graphics-panel-title" data-i18n="phase8.title">Sovereign graphics</h4></div>
+                <span id="graphicsPipelineBadge" class="graphics-pipeline-badge" aria-live="polite"></span>
+              </div>
+              <label class="graphics-select-label" for="graphicsAAMode">
+                <span data-i18n="phase8.aaLabel">Anti-aliasing</span>
+                <select id="graphicsAAMode">
+                  <option value="off" data-i18n="phase8.mode.off">Off</option>
+                  <option value="msaa" data-i18n="phase8.mode.msaa">MSAA 4×</option>
+                  <option value="fxaa" selected data-i18n="phase8.mode.fxaa">FXAA</option>
+                  <option value="taa" data-i18n="phase8.mode.taa">TAA</option>
+                </select>
+              </label>
+              <div class="graphics-feature-list">
+                <label><input id="graphicsSsaoToggle" type="checkbox" checked><span data-i18n="phase8.ssao">SSAO</span><strong id="graphicsSsaoState"></strong></label>
+                <label><input id="graphicsBloomToggle" type="checkbox" checked><span data-i18n="phase8.bloom">Bloom & ACES</span><strong id="graphicsBloomState"></strong></label>
+              </div>
+              <div class="graphics-readout" aria-live="polite">
+                <div class="graphics-readout-row"><span data-i18n="phase8.rendererLabel">Renderer</span><strong id="graphicsRenderer"></strong></div>
+                <div class="graphics-readout-row"><span data-i18n="phase8.aaModeLabel">AA mode</span><strong id="graphicsAaState"></strong></div>
+                <div class="graphics-readout-row"><span data-i18n="phase8.resolutionLabel">Render size</span><strong id="graphicsResolution">—</strong></div>
+                <div class="graphics-readout-row"><span data-i18n="phase8.frameTimeLabel">Frame time</span><strong id="graphicsFrameTime">—</strong></div>
+                <span id="graphicsStatus" role="status" aria-live="polite"></span>
+              </div>
+              <button id="graphicsResetHistoryButton" class="button button-small button-ghost graphics-reset" type="button" data-i18n="phase8.resetHistory">Reset TAA history</button>
+            </section>
+            <div class="runtime-export">
+              <button id="runtimeExportButton" class="button button-small button-dark" type="button" data-i18n="phase7.export">Export Web runtime</button>
+            </div>
+            <div id="runtimeLog" class="runtime-log" aria-live="polite">No runtime action yet.</div>
+          </aside>
+          <section class="runtime-viewport" aria-labelledby="runtimeViewportTitle">
+            <div class="runtime-tabs" role="tablist" aria-label="Runtime views" data-i18n-aria-label="phase7.tabListLabel">
+              <button id="runtimeAssetTab" class="runtime-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="runtimePreviewCanvas" data-tab="asset" data-i18n="phase7.assetTab">Asset preview</button>
+              <button id="runtimeWfcTab" class="runtime-tab" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="runtimePreviewCanvas" data-tab="wfc" data-i18n="phase7.wfcTab">WFC blockout</button>
+              <button id="runtimeLiveTab" class="runtime-tab active" type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="runtimeCanvas" data-tab="runtime" data-i18n="phase7.liveTab">Live game simulator</button>
+            </div>
+            <div class="runtime-stage">
+              <canvas id="runtimeCanvas" class="runtime-canvas" aria-label="Interactive WebGL runtime viewport" data-i18n-aria-label="phase7.runtimeCanvas"></canvas>
+              <canvas id="runtimePreviewCanvas" class="runtime-preview-canvas" hidden aria-label="Scene preview" data-i18n-aria-label="phase7.previewTab"></canvas>
+              <div id="runtimeHud" class="runtime-hud" aria-live="polite"><span id="runtimeFps">FPS 60</span><span id="runtimeDraws">Draws 0</span><span id="runtimeTris">Tris 0</span></div>
+              <div id="runtimeHelp" class="runtime-help" data-i18n="phase7.controls">WASD move · drag to look · Space sprint</div>
+            </div>
+            <div class="runtime-foot"><span id="runtimeTabState">Live game simulator</span><strong><span class="runtime-mode-label" data-i18n="phase7.modeLabel">Mode</span> <span id="runtimeMode">Collision mode</span></strong></div>
+          </section>
+        </div>
+      </section>

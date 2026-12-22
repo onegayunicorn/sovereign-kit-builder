@@ -1,0 +1,1 @@
+export function exportRuntime(recipe) { return '<!doctype html><canvas id="world"></canvas><script>const recipe=' + JSON.stringify(recipe).replace(/<\//g, '<\\/') + '; console.log(recipe.scene_name);<\/script>'; }

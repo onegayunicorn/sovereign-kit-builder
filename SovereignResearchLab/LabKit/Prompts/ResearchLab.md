@@ -1,0 +1,4 @@
+Create a modular cyberpunk research laboratory diorama for real-time WebGL, Unity URP/HDRP, and Godot 4.
+Six by five metre raised floor, back and side wall panels, central workbench, two holographic readouts, articulated robotic arm, centrifuge, 3 labeled experiment vial stations, containment bay with cyan glass, supply crate, and ceiling strip lights.
+Low-poly hard-surface style with burgundy, dark steel, muted cyan, and lime accents. PBR materials, no baked lighting or text baked into textures.
+Separate modular environment pieces, metric Y-up scale, ground-contact pivots, box/cylinder colliders, and a LevelAssemblyRecipe.json. Keep the complete scene below 60k triangles.

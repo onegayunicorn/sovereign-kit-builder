@@ -1,0 +1,41 @@
+      <section class="phase6-panel panel" data-app-page="world" hidden aria-labelledby="phase6Title">
+        <div class="panel-heading phase6-heading">
+          <div>
+            <p class="section-kicker" data-i18n="phase6.kicker">08 / WORLD SYNTHESIZER</p>
+            <h2 id="phase6Title" data-i18n="phase6.title">Generate, dispatch, and stream a world</h2>
+            <p class="panel-lede" data-i18n="phase6.lede">Collapse a constrained floorplan, queue missing Meshy assets through the local bridge, and hot-sync the result into an open engine.</p>
+          </div>
+          <span class="phase6-badge"><i></i><span data-i18n="phase6.badge">PHASE 6 ACTIVE</span></span>
+        </div>
+        <div class="phase6-layout">
+          <article class="phase6-card">
+            <h3 data-i18n="phase6.wfcTitle">WFC floorplan solver</h3>
+            <p data-i18n="phase6.wfcCopy">Use socket-compatible tiles to synthesize a coherent outpost blockout with a repeatable seed.</p>
+            <div class="phase6-fields">
+              <div><label class="field-label" for="wfcWidth" data-i18n="phase6.width">Width</label><input id="wfcWidth" type="number" min="4" max="12" value="8"></div>
+              <div><label class="field-label" for="wfcHeight" data-i18n="phase6.height">Height</label><input id="wfcHeight" type="number" min="4" max="8" value="6"></div>
+              <div><label class="field-label" for="wfcSeed" data-i18n="phase6.seed">Seed</label><input id="wfcSeed" type="number" value="24017"></div>
+            </div>
+            <div class="phase6-actions"><button id="wfcGenerateButton" class="button button-primary" type="button" data-i18n="phase6.generate">Synthesize layout</button><button id="wfcRulesButton" class="button button-small button-ghost" type="button" data-i18n="phase6.downloadRules">Download rules</button><span id="wfcNodeCount" class="job-count">0 nodes</span></div>
+            <div id="wfcPreview" class="wfc-preview" aria-label="WFC layout preview"></div>
+            <div class="wfc-legend"><span><i class="floor"></i><span data-i18n="phase6.floor">Floor</span></span><span><i class="wall"></i><span data-i18n="phase6.wall">Wall</span></span><span><i class="door"></i><span data-i18n="phase6.door">Door</span></span></div>
+          </article>
+          <div class="dispatch-stack">
+            <article class="phase6-card">
+              <h3 data-i18n="phase6.meshyTitle">Meshy generation dispatch</h3>
+              <p data-i18n="phase6.meshyCopy">Queue a missing asset through the local proxy. Keep credentials in the daemon environment, never in the browser.</p>
+              <label class="field-label" for="meshyAssetSelect" data-i18n="phase6.asset">Asset target</label>
+              <select id="meshyAssetSelect" class="phase6-prompt"></select>
+              <label class="field-label" for="meshyPrompt" data-i18n="phase6.prompt">Generation prompt</label>
+              <textarea id="meshyPrompt" class="phase6-prompt" rows="3" data-i18n-placeholder="phase6.promptPlaceholder" placeholder="Describe the missing asset"></textarea>
+              <div class="phase6-actions"><button id="dispatchMeshyButton" class="button button-primary" type="button" data-i18n="phase6.dispatch">Queue Meshy task</button><span id="meshyTaskState" class="toolbar-hint">No task queued</span></div>
+            </article>
+            <article class="phase6-card">
+              <div class="dispatch-meta"><div><span data-i18n="phase6.transport">Transport</span><strong id="liveSyncState">Bridge staged</strong></div><div><span data-i18n="phase6.lod">LOD tiers</span><strong>100 / 40 / 15%</strong></div></div>
+              <div class="sync-list"><div class="sync-row"><div><strong data-i18n="phase6.hotSync">Engine hot-sync</strong><small data-i18n="phase6.hotSyncCopy">Send the current recipe to Unity or Godot.</small></div><span class="sync-dot ready"></span></div><div class="sync-row"><div><strong data-i18n="phase6.optimizer">Geometry optimizer</strong><small data-i18n="phase6.optimizerCopy">Run Draco-ready decimation through the bridge.</small></div><span class="sync-dot pending"></span></div></div>
+              <div class="phase6-actions"><button id="phase6SyncButton" class="button button-small button-ghost" type="button" data-i18n="phase6.sync">Hot-sync scene</button><button id="phase6LodButton" class="button button-small button-ghost" type="button" data-i18n="phase6.runLod">Run LOD pass</button></div>
+            </article>
+          </div>
+        </div>
+        <div id="phase6Status" class="phase6-status"><i></i><span>Synthesizer ready</span></div>
+      </section>

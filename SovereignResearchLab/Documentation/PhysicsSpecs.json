@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 2,
+  "units": {
+    "mass": "kg",
+    "friction": "unitless",
+    "restitution": "unitless"
+  },
+  "frictionModel": "Coulomb",
+  "assets": [
+    {
+      "id": "floor_grate_2x2m",
+      "category": "Environment",
+      "mass": 0,
+      "is_static": true,
+      "static_friction": 0.8,
+      "dynamic_friction": 0.7,
+      "friction": 0.7,
+      "restitution": 0,
+      "collider": "Box",
+      "tags": []
+    },
+    {
+      "id": "wall_panel_solid_4m",
+      "category": "Environment",
+      "mass": 0,
+      "is_static": true,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.5,
+      "friction": 0.5,
+      "restitution": 0,
+      "collider": "Box",
+      "tags": []
+    },
+    {
+      "id": "wall_panel_window_4m",
+      "category": "Environment",
+      "mass": 0,
+      "is_static": true,
+      "static_friction": 0.4,
+      "dynamic_friction": 0.3,
+      "friction": 0.3,
+      "restitution": 0,
+      "collider": "Convex Mesh",
+      "tags": []
+    },
+    {
+      "id": "airlock_bulkhead_door",
+      "category": "Environment",
+      "mass": 0,
+      "is_static": true,
+      "static_friction": 0.65,
+      "dynamic_friction": 0.55,
+      "friction": 0.55,
+      "restitution": 0,
+      "collider": "Box x2",
+      "tags": []
+    },
+    {
+      "id": "ceiling_truss_modular",
+      "category": "Environment",
+      "mass": 0,
+      "is_static": true,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4,
+      "friction": 0.4,
+      "restitution": 0,
+      "collider": "Box",
+      "tags": []
+    },
+    {
+      "id": "crate_cargo_heavy",
+      "category": "Props",
+      "mass": 45,
+      "is_static": false,
+      "static_friction": 0.65,
+      "dynamic_friction": 0.6,
+      "friction": 0.6,
+      "restitution": 0.1,
+      "collider": "Box",
+      "tags": []
+    },
+    {
+      "id": "drum_volatile_liquid",
+      "category": "Props",
+      "mass": 25,
+      "is_static": false,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.45,
+      "friction": 0.45,
+      "restitution": 0.1,
+      "collider": "Cylinder",
+      "tags": []
+    },
+    {
+      "id": "console_control_desk",
+      "category": "Props",
+      "mass": 80,
+      "is_static": false,
+      "static_friction": 0.7,
+      "dynamic_friction": 0.6,
+      "friction": 0.6,
+      "restitution": 0.1,
+      "collider": "Box Compound",
+      "tags": []
+    },
+    {
+      "id": "server_rack_column",
+      "category": "Props",
+      "mass": 120,
+      "is_static": false,
+      "static_friction": 0.8,
+      "dynamic_friction": 0.75,
+      "friction": 0.75,
+      "restitution": 0.1,
+      "collider": "Box",
+      "tags": []
+    },
+    {
+      "id": "pioneer_avatar_suit",
+      "category": "Characters",
+      "mass": 78,
+      "is_static": false,
+      "static_friction": 0.6,
+      "dynamic_friction": 0.5,
+      "friction": 0.5,
+      "restitution": 0.1,
+      "collider": "Capsule",
+      "tags": []
+    },
+    {
+      "id": "patrol_drone_sentry",
+      "category": "Characters",
+      "mass": 18,
+      "is_static": false,
+      "static_friction": 0.3,
+      "dynamic_friction": 0.25,
+      "friction": 0.25,
+      "restitution": 0.1,
+      "collider": "Sphere",
+      "tags": []
+    },
+    {
+      "id": "battery_cell_pickup",
+      "category": "Pickups/UI",
+      "mass": 2.5,
+      "is_static": false,
+      "static_friction": 0.4,
+      "dynamic_friction": 0.35,
+      "friction": 0.35,
+      "restitution": 0.1,
+      "collider": "Box",
+      "tags": []
+    },
+    {
+      "id": "datapad_keycard_item",
+      "category": "Pickups/UI",
+      "mass": 0.4,
+      "is_static": false,
+      "static_friction": 0.35,
+      "dynamic_friction": 0.3,
+      "friction": 0.3,
+      "restitution": 0.1,
+      "collider": "Box",
+      "tags": []
+    },
+    {
+      "id": "holo_sign_waypoint",
+      "category": "Pickups/UI",
+      "mass": 0,
+      "is_static": true,
+      "static_friction": 0,
+      "dynamic_friction": 0,
+      "friction": 0,
+      "restitution": 0,
+      "collider": "Trigger",
+      "tags": []
+    }
+  ]
+}

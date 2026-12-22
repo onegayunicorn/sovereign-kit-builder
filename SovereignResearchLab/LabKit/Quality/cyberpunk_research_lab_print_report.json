@@ -1,0 +1,19 @@
+{
+  "status": "review",
+  "openEdges": 32,
+  "nonManifoldEdges": 0,
+  "meshParts": 17,
+  "connectedComponents": 34,
+  "targetHeightMm": 150,
+  "dimensionsMm": [
+    334.57,
+    150,
+    278.81
+  ],
+  "issues": [
+    "open_edges",
+    "disconnected_parts"
+  ],
+  "sliced": false,
+  "note": "Topology preflight only. Supports, wall thickness, slicing, and printer validation still require a slicer."
+}

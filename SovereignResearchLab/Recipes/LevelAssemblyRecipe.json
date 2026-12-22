@@ -1,0 +1,1840 @@
+{
+  "schemaVersion": 2,
+  "schema_version": "1.0",
+  "level_id": "sector_04_maintenance_bay",
+  "scene_name": "Sector_04_Maintenance_Bay",
+  "grid_size_meters": 2,
+  "coordinate_system": "Y-up right-handed metric",
+  "engine_targets": [
+    "Unity_2022_3_LTS",
+    "Godot_4"
+  ],
+  "layout": [
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        -3
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        -2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        -1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        0
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        1
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        2
+      ],
+      "rotation_y": 0
+    }
+  ],
+  "nodes": [
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        -8,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        -6,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        -4,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        -2,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        0,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        2,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        4,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        -3
+      ],
+      "rotation_y": 0,
+      "position": [
+        6,
+        0,
+        -6
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -8,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -6,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -4,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -2,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        0,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        2,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        4,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        -2
+      ],
+      "rotation_y": 0,
+      "position": [
+        6,
+        0,
+        -4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -8,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -6,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -4,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -2,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        0,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        2,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        4,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        -1
+      ],
+      "rotation_y": 0,
+      "position": [
+        6,
+        0,
+        -2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        -8,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        -6,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        -4,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        -2,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        4,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        0
+      ],
+      "rotation_y": 0,
+      "position": [
+        6,
+        0,
+        0
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -8,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -6,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -4,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        -2,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        0,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        2,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        4,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        1
+      ],
+      "rotation_y": 0,
+      "position": [
+        6,
+        0,
+        2
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "wall_panel_solid_4m",
+      "grid_pos": [
+        -4,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -8,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -3,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -6,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -2,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -4,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        -1,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        -2,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        0,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        0,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        1,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        2,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        2,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        4,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    },
+    {
+      "asset_id": "floor_grate_2x2m",
+      "grid_pos": [
+        3,
+        0,
+        2
+      ],
+      "rotation_y": 0,
+      "position": [
+        6,
+        0,
+        4
+      ],
+      "rotation_deg": 0,
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "dimensions": null,
+      "collider_type": "Box",
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "review",
+  "openEdges": 169,
+  "nonManifoldEdges": 102,
+  "meshParts": 19,
+  "connectedComponents": 22,
+  "targetHeightMm": 150,
+  "dimensionsMm": [
+    72.208,
+    150,
+    30.833
+  ],
+  "issues": [
+    "open_edges",
+    "non_manifold_edges",
+    "disconnected_parts"
+  ],
+  "sliced": false,
+  "note": "Topology preflight only. Supports, wall thickness, slicing, and printer validation still require a slicer.",
+  "sourceAsset": "humanoid_researcher",
+  "stlScaleFromMeters": 75.75757575757575,
+  "gcodeGenerated": false
+}

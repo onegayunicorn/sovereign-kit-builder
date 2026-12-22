@@ -1,0 +1,16 @@
+{
+  "printer": "Generic FDM 220x220x250",
+  "units": "millimetres",
+  "layerHeightMm": 0.2,
+  "firstLayerHeightMm": 0.25,
+  "nozzleDiameterMm": 0.4,
+  "filamentDiameterMm": 1.75,
+  "perimeters": 3,
+  "infillPercent": 20,
+  "infillPattern": "gyroid",
+  "nozzleTemperatureC": 215,
+  "bedTemperatureC": 60,
+  "supports": true,
+  "supportStyle": "tree-or-organic-in-slicer",
+  "targetHeightMm": 150
+}

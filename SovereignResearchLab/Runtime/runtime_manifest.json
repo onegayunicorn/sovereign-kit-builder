@@ -1,0 +1,12 @@
+{
+  "phase": 7,
+  "renderer": "WebGL",
+  "physics": "swept kinematic AABB",
+  "audio": "Web Audio synthesized HRTF-ready bus",
+  "controls": "WASD + pointer look",
+  "exports": [
+    "Standalone HTML5 runtime",
+    "Unity live sync",
+    "Godot live sync"
+  ]
+}

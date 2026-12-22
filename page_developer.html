@@ -1,0 +1,62 @@
+      <section id="developerPage" class="developer-page" data-app-page="developer" hidden aria-labelledby="developerTitle">
+        <div class="page-heading">
+          <div>
+            <p class="section-kicker" data-i18n="tools.kicker">DEVELOPER TOOLING</p>
+            <h2 id="developerTitle" data-i18n="tools.title">Integrations and workspace terminal</h2>
+            <p data-i18n="tools.lede">Inspect a public GitHub repository, review its workflows, and run safe project commands without leaving the builder.</p>
+          </div>
+        </div>
+        <div class="developer-grid">
+          <article class="panel integration-panel" aria-labelledby="githubTitle">
+            <h3 id="githubTitle" class="tool-card-heading" data-i18n="tools.githubTitle">GitHub pipeline integration</h3>
+            <p class="tool-card-copy" data-i18n="tools.githubCopy">Inspect public repository metadata and Actions workflows. No credentials are stored or sent.</p>
+            <form id="githubForm" class="github-form">
+              <label class="field-label" for="githubRepoUrl" data-i18n="tools.githubUrlLabel">Repository URL</label>
+              <input id="githubRepoUrl" type="url" autocomplete="url" spellcheck="false" data-i18n-placeholder="tools.githubUrlPlaceholder" placeholder="https://github.com/owner/repository">
+              <label class="field-label" for="githubBranch" data-i18n="tools.githubBranchLabel">Branch (optional)</label>
+              <input id="githubBranch" type="text" autocomplete="off" data-i18n-placeholder="tools.githubBranchPlaceholder" placeholder="Use repository default">
+              <button id="githubInspectButton" class="button button-primary" type="submit" data-i18n="tools.githubInspect">Inspect repository</button>
+            </form>
+            <div class="github-actions">
+              <button id="githubUseButton" class="button button-small button-ghost" type="button" disabled data-i18n="tools.githubUse">Save integration</button>
+              <a id="githubOpenActions" class="button button-small button-dark" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="tools.githubOpenActions">View repository Actions</a>
+            </div>
+            <p id="githubStatus" class="github-status" role="status" aria-live="polite">No repository inspected yet.</p>
+            <div id="githubResults" class="github-results" hidden>
+              <dl class="github-summary">
+                <div><dt data-i18n="tools.githubRepository">Repository</dt><dd id="githubRepoName"></dd></div>
+                <div><dt data-i18n="tools.githubBranch">Branch</dt><dd id="githubRepoBranch"></dd></div>
+                <div><dt data-i18n="tools.githubFilesCount">Files</dt><dd id="githubFileCount"></dd></div>
+                <div><dt data-i18n="tools.githubWorkflowsCount">Workflows</dt><dd id="githubWorkflowCount"></dd></div>
+                <div class="wide"><dt data-i18n="tools.githubDescription">Description</dt><dd id="githubDescription"></dd></div>
+              </dl>
+              <div class="github-detail-columns">
+                <div><h4 data-i18n="tools.githubFilesTitle">Repository files</h4><ol id="githubFileList" class="github-list"></ol></div>
+                <div><h4 data-i18n="tools.githubWorkflowsTitle">Actions workflows</h4><ol id="githubWorkflowList" class="github-list"></ol></div>
+              </div>
+              <p class="github-notice" data-i18n="tools.githubReadOnly">Public, read-only inspection. Committing code or dispatching workflows requires separate GitHub authorization.</p>
+            </div>
+          </article>
+
+          <article class="panel terminal-panel" aria-labelledby="terminalTitle">
+            <div class="terminal-topline">
+              <div><h3 id="terminalTitle" class="tool-card-heading" data-i18n="tools.terminalTitle">Workspace terminal</h3><p class="tool-card-copy" data-i18n="tools.terminalCopy">Run safe commands against this project and its generated files.</p></div>
+              <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="terminal-shortcuts" aria-label="Quick terminal commands" data-i18n-aria-label="tools.terminalShortcuts">
+              <button class="button button-small button-ghost" type="button" data-terminal-command="help" data-i18n="tools.terminalHelpButton">Help</button>
+              <button class="button button-small button-ghost" type="button" data-terminal-command="tree" data-i18n="tools.terminalTreeButton">Tree</button>
+              <button class="button button-small button-ghost" type="button" data-terminal-command="validate" data-i18n="tools.terminalValidateButton">Validate</button>
+              <button class="button button-small button-ghost" type="button" data-terminal-command="zip" data-i18n="tools.terminalZipButton">Download ZIP</button>
+            </div>
+            <p id="terminalWelcome" class="terminal-welcome" data-i18n="tools.terminalReady">Workspace console ready. Type help to list commands.</p>
+            <ol id="terminalOutput" class="terminal-output" aria-live="polite" aria-relevant="additions text"></ol>
+            <form id="terminalForm" class="terminal-form">
+              <label class="sr-only" for="terminalInput" data-i18n="tools.terminalInputLabel">Workspace command</label>
+              <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="tools.terminalPlaceholder" placeholder="Type a command, for example help">
+              <button id="terminalRunButton" class="button button-primary" type="submit" data-i18n="tools.terminalRun">Run</button>
+            </form>
+            <p class="terminal-safety" data-i18n="tools.terminalSafety">Commands are limited to this app. This browser console does not access your computer's shell.</p>
+          </article>
+        </div>
+      </section>

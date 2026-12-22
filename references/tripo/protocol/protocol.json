@@ -1,0 +1,49 @@
+{
+  "name": "Tripo3D DCC Bridge reference protocol",
+  "protocolVersion": "1.0.0",
+  "transport": "WebSocket",
+  "textMessages": "UTF-8 JSON",
+  "binaryMessages": "JSON header immediately followed by raw chunk bytes",
+  "defaultChunkSize": 5242880,
+  "maximumBrowserUploadBytes": 104857600,
+  "messages": {
+    "handshake": {
+      "direction": "client-to-server",
+      "payload": { "clientName": "string", "protocolVersion": "1.0.0" }
+    },
+    "handshake_ack": {
+      "direction": "server-to-client",
+      "payload": { "success": true, "clientName": "string", "dccVersion": "string", "pluginVersion": "string", "protocolVersion": "1.0.0" }
+    },
+    "ping": { "direction": "client-to-server", "payload": {} },
+    "pong": { "direction": "server-to-client", "payload": {} },
+    "file_transfer": {
+      "direction": "client-to-server binary",
+      "payload": {
+        "fileId": "string",
+        "fileName": "string",
+        "fileType": "glb|gltf|fbx|obj|zip",
+        "chunkIndex": "zero-based integer",
+        "chunkTotal": "positive integer",
+        "chunkSize": "bytes in this chunk"
+      }
+    },
+    "file_transfer_ack": {
+      "direction": "server-to-client",
+      "payload": { "success": "boolean", "fileId": "string", "fileIndex": "chunk index", "code": "optional error code" }
+    },
+    "file_transfer_complete": {
+      "direction": "server-to-client",
+      "payload": { "fileId": "string", "status": "importing", "message": "string" }
+    },
+    "import_complete": {
+      "direction": "server-to-client",
+      "payload": { "fileId": "string", "success": "boolean", "message": "string" }
+    }
+  },
+  "notes": [
+    "Wait for the ACK matching fileId and fileIndex before sending the next chunk.",
+    "file_transfer_complete means bytes were received; import_complete reports the engine import result.",
+    "Confirm the host, port, message names, and chunk size against the exact official plugin version before deployment."
+  ]
+}

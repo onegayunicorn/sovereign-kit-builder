@@ -1,0 +1,28 @@
+{
+  "phase": 8,
+  "renderer": "WebGL 2 deferred PBR",
+  "gbuffer": [
+    "albedo-roughness",
+    "normal-metallic",
+    "world-position-depth",
+    "motion-vectors"
+  ],
+  "passes": [
+    "SSAO",
+    "bilateral blur",
+    "Cook-Torrance GGX",
+    "bloom",
+    "ACES",
+    "FXAA/TAA/MSAA"
+  ],
+  "orm": {
+    "r": "ambient occlusion",
+    "g": "roughness",
+    "b": "metallic"
+  },
+  "taa": {
+    "jitter": "Halton(2,3)",
+    "samples": 8,
+    "historyClamp": "3x3 neighborhood"
+  }
+}

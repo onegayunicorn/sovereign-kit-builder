@@ -1,0 +1,399 @@
+{
+  "currency": "USD",
+  "disclaimer": "Arithmetic estimates using the requested rates; not charges or provider quotes.",
+  "entries": [
+    {
+      "asset_name": "Models/Characters/humanoid_researcher.glb",
+      "asset_type": "GLB",
+      "size_MB": 0.128235,
+      "additional_metric": "844 triangles",
+      "cost_USD": 0.0908,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Models/Characters/humanoid_researcher.obj",
+      "asset_type": "OBJ",
+      "size_MB": 0.155379,
+      "additional_metric": "6058 lines",
+      "cost_USD": 6.0658,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Models/Characters/humanoid_researcher.mtl",
+      "asset_type": "MTL",
+      "size_MB": 0.000401,
+      "additional_metric": "31 lines",
+      "cost_USD": 0.031,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Printing/humanoid_researcher.stl",
+      "asset_type": "STL",
+      "size_MB": 0.040325,
+      "additional_metric": "42284 bytes",
+      "cost_USD": 0.002,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Quality/humanoid_researcher_print_report.json",
+      "asset_type": "JSON",
+      "size_MB": 0.000406,
+      "additional_metric": "20 lines",
+      "cost_USD": 0.02,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Printing/humanoid_researcher.gcode",
+      "asset_type": "GCODE",
+      "size_MB": 1.701837,
+      "additional_metric": "53988 lines",
+      "cost_USD": 53.988,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Printing/humanoid_researcher_slice_report.json",
+      "asset_type": "JSON",
+      "size_MB": 0.000564,
+      "additional_metric": "23 lines",
+      "cost_USD": 0.023,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Models/Environment/cyberpunk_research_lab.glb",
+      "asset_type": "GLB",
+      "size_MB": 0.104382,
+      "additional_metric": "724 triangles",
+      "cost_USD": 0.0776,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Models/Environment/cyberpunk_research_lab.obj",
+      "asset_type": "OBJ",
+      "size_MB": 0.144069,
+      "additional_metric": "5658 lines",
+      "cost_USD": 5.6652,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Models/Environment/cyberpunk_research_lab.mtl",
+      "asset_type": "MTL",
+      "size_MB": 0.000526,
+      "additional_metric": "41 lines",
+      "cost_USD": 0.041,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Printing/cyberpunk_research_lab.stl",
+      "asset_type": "STL",
+      "size_MB": 0.034603,
+      "additional_metric": "36284 bytes",
+      "cost_USD": 0.0017,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Quality/cyberpunk_research_lab_print_report.json",
+      "asset_type": "JSON",
+      "size_MB": 0.000381,
+      "additional_metric": "19 lines",
+      "cost_USD": 0.019,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Printing/cyberpunk_research_lab.gcode",
+      "asset_type": "GCODE",
+      "size_MB": 9.451149,
+      "additional_metric": "279920 lines",
+      "cost_USD": 279.92,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Printing/cyberpunk_research_lab_slice_report.json",
+      "asset_type": "JSON",
+      "size_MB": 0.000568,
+      "additional_metric": "23 lines",
+      "cost_USD": 0.023,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Prompts/HumanoidResearcher.md",
+      "asset_type": "MD",
+      "size_MB": 0.000873,
+      "additional_metric": "6 lines",
+      "cost_USD": 0.01,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Prompts/ResearchLab.md",
+      "asset_type": "MD",
+      "size_MB": 0.000649,
+      "additional_metric": "4 lines",
+      "cost_USD": 0.01,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Rigging_Animation/researcher_rig.json",
+      "asset_type": "JSON",
+      "size_MB": 0.00256,
+      "additional_metric": "191 lines",
+      "cost_USD": 0.191,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "web/index.html",
+      "asset_type": "HTML",
+      "size_MB": 0.002771,
+      "additional_metric": "13 lines",
+      "cost_USD": 0.013,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "web/README.md",
+      "asset_type": "MD",
+      "size_MB": 0.000106,
+      "additional_metric": "2 lines",
+      "cost_USD": 0.01,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Unity/Assets/Editor/SovereignLabImporter.cs",
+      "asset_type": "CS",
+      "size_MB": 0.001228,
+      "additional_metric": "20 lines",
+      "cost_USD": 0.02,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Unity/README.md",
+      "asset_type": "MD",
+      "size_MB": 0.000168,
+      "additional_metric": "2 lines",
+      "cost_USD": 0.01,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Godot/addons/sovereign/scene_assembler.gd",
+      "asset_type": "GD",
+      "size_MB": 0.000629,
+      "additional_metric": "18 lines",
+      "cost_USD": 0.018,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Godot/project.godot",
+      "asset_type": "GODOT",
+      "size_MB": 0.000147,
+      "additional_metric": "7 lines",
+      "cost_USD": 0.007,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "tools/blender_convert.py",
+      "asset_type": "PY",
+      "size_MB": 0.000515,
+      "additional_metric": "11 lines",
+      "cost_USD": 0.011,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "tools/print_preflight.py",
+      "asset_type": "PY",
+      "size_MB": 0.000482,
+      "additional_metric": "8 lines",
+      "cost_USD": 0.008,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "web/src/LabSceneSandbox.js",
+      "asset_type": "JS",
+      "size_MB": 0.004533,
+      "additional_metric": "127 lines",
+      "cost_USD": 0.127,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "web/src/HumanoidResearcher.js",
+      "asset_type": "JS",
+      "size_MB": 0.002918,
+      "additional_metric": "77 lines",
+      "cost_USD": 0.077,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "web/src/CharacterAnimationController.js",
+      "asset_type": "JS",
+      "size_MB": 0.00176,
+      "additional_metric": "59 lines",
+      "cost_USD": 0.059,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "web/src/ThirdPersonCameraController.js",
+      "asset_type": "JS",
+      "size_MB": 0.002538,
+      "additional_metric": "72 lines",
+      "cost_USD": 0.072,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline/animation/SkeletonRigEngine.js",
+      "asset_type": "JS",
+      "size_MB": 0.003653,
+      "additional_metric": "97 lines",
+      "cost_USD": 0.097,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline/animation/SkeletalRetargeter.js",
+      "asset_type": "JS",
+      "size_MB": 0.001418,
+      "additional_metric": "36 lines",
+      "cost_USD": 0.036,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/format_converter.py",
+      "asset_type": "PY",
+      "size_MB": 0.0021,
+      "additional_metric": "54 lines",
+      "cost_USD": 0.054,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/print_analyzer.py",
+      "asset_type": "PY",
+      "size_MB": 0.001932,
+      "additional_metric": "49 lines",
+      "cost_USD": 0.049,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/slicer_export_bridge.py",
+      "asset_type": "PY",
+      "size_MB": 0.001045,
+      "additional_metric": "31 lines",
+      "cost_USD": 0.031,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/asset_importer.py",
+      "asset_type": "PY",
+      "size_MB": 0.001056,
+      "additional_metric": "39 lines",
+      "cost_USD": 0.039,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/generate_embedded_assets.py",
+      "asset_type": "PY",
+      "size_MB": 0.002485,
+      "additional_metric": "51 lines",
+      "cost_USD": 0.051,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/interactive_viewer.html",
+      "asset_type": "HTML",
+      "size_MB": 0.003342,
+      "additional_metric": "45 lines",
+      "cost_USD": 0.045,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline/printing/SlicerEngine.js",
+      "asset_type": "JS",
+      "size_MB": 0.003021,
+      "additional_metric": "64 lines",
+      "cost_USD": 0.064,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline/printing/PrintabilityAnalyzer.py",
+      "asset_type": "PY",
+      "size_MB": 0.001932,
+      "additional_metric": "49 lines",
+      "cost_USD": 0.049,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "ui/AssetCardSystem.js",
+      "asset_type": "JS",
+      "size_MB": 0.001999,
+      "additional_metric": "50 lines",
+      "cost_USD": 0.05,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "ui/cards.css",
+      "asset_type": "CSS",
+      "size_MB": 0.001002,
+      "additional_metric": "12 lines",
+      "cost_USD": 0.012,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/meshy-workflows.ts",
+      "asset_type": "TS",
+      "size_MB": 0.004138,
+      "additional_metric": "74 lines",
+      "cost_USD": 0.074,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "pipeline_3d/meshy_prompts.md",
+      "asset_type": "MD",
+      "size_MB": 0.001471,
+      "additional_metric": "20 lines",
+      "cost_USD": 0.01,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "config/print_profiles.json",
+      "asset_type": "JSON",
+      "size_MB": 0.000312,
+      "additional_metric": "16 lines",
+      "cost_USD": 0.016,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Printing/slicer_config.json",
+      "asset_type": "JSON",
+      "size_MB": 0.000451,
+      "additional_metric": "14 lines",
+      "cost_USD": 0.014,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "config/LevelAssemblyRecipe.json",
+      "asset_type": "JSON",
+      "size_MB": 0.000398,
+      "additional_metric": "28 lines",
+      "cost_USD": 0.028,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "Dockerfile",
+      "asset_type": "DOCKERFILE",
+      "size_MB": 0.00015,
+      "additional_metric": "6 lines",
+      "cost_USD": 0.006,
+      "estimate_only": true
+    },
+    {
+      "asset_name": ".github/workflows/validate.yml",
+      "asset_type": "YML",
+      "size_MB": 0.000327,
+      "additional_metric": "13 lines",
+      "cost_USD": 0.013,
+      "estimate_only": true
+    },
+    {
+      "asset_name": "README.md",
+      "asset_type": "MD",
+      "size_MB": 0.000972,
+      "additional_metric": "24 lines",
+      "cost_USD": 0.01,
+      "estimate_only": true
+    }
+  ],
+  "total_USD": 347.3591
+}

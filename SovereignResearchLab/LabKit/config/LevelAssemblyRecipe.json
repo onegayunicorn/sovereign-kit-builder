@@ -1,0 +1,28 @@
+{
+  "level_id": "research_lab",
+  "gridSizeMeters": 1,
+  "nodes": [
+    {
+      "asset_id": "cyberpunk_research_lab",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_deg": 0
+    },
+    {
+      "asset_id": "humanoid_researcher",
+      "position": [
+        0,
+        0.12,
+        0.4
+      ],
+      "rotation_deg": 180
+    }
+  ],
+  "physics": {
+    "units": "metres",
+    "up": "Y"
+  }
+}

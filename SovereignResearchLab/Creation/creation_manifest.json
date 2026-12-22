@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "manifestVersion": "1.9.0",
+  "providers": [
+    "offline",
+    "meshy"
+  ],
+  "taskStates": [
+    "draft",
+    "staged",
+    "queued",
+    "running",
+    "processing",
+    "complete",
+    "needs_review",
+    "failed",
+    "cancelled",
+    "offline_staged"
+  ],
+  "coordinateSystem": "Y-up right-handed metric",
+  "contractSchemaVersion": 2,
+  "taskIndexSchemaVersion": 2,
+  "contractDirectory": "Creation/AssetContracts",
+  "taskIndex": "Creation/tasks.json",
+  "bridgeRoutes": [
+    "/api/meshy/dispatch",
+    "/api/meshy/status",
+    "/api/meshy/download"
+  ]
+}

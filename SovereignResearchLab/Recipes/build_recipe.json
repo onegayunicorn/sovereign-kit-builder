@@ -1,0 +1,1228 @@
+{
+  "schemaVersion": 2,
+  "version": "1.9.0",
+  "theme": "Cyberpunk_City",
+  "runtime": "Godot 4",
+  "projectRoot": "GameAssets_Cyberpunk_City",
+  "project": {
+    "name": "The research lab",
+    "version": "1.9.0",
+    "engine_targets": [
+      "Unity_2022_3_LTS",
+      "Godot_4"
+    ],
+    "coordinate_system": "Y-up right-handed metric",
+    "license": "CC-BY-4.0"
+  },
+  "pipeline": {
+    "generator": "Sovereign Kit Builder",
+    "provider_route": "secure local bridge or deterministic offline staging",
+    "mesh_compression": "Draco metadata; generated only when the optimizer is run",
+    "pbr_workflow": "Metallic/Roughness ORM packed"
+  },
+  "assets": [
+    {
+      "id": "floor_grate_2x2m",
+      "category": "Environment",
+      "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+      "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+      "collider_type": "Box",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 620,
+        "vertices": 412
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.7,
+        "friction": 0.7,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "wall_panel_solid_4m",
+      "category": "Environment",
+      "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+      "collider_type": "Box",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 480,
+        "vertices": 320
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "wall_panel_window_4m",
+      "category": "Environment",
+      "model_rel_path": "Models/Environment/wall_panel_window_4m.glb",
+      "prefab_rel_path": "Prefabs/wall_panel_window_4m.prefab",
+      "collider_type": "Convex Mesh",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 840,
+        "vertices": 610
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.4,
+        "dynamic_friction": 0.3,
+        "friction": 0.3,
+        "restitution": 0,
+        "collider": "Convex Mesh",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "airlock_bulkhead_door",
+      "category": "Environment",
+      "model_rel_path": "Models/Environment/airlock_bulkhead_door.glb",
+      "prefab_rel_path": "Prefabs/airlock_bulkhead_door.prefab",
+      "collider_type": "Box x2",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 1420,
+        "vertices": 980
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.65,
+        "dynamic_friction": 0.55,
+        "friction": 0.55,
+        "restitution": 0,
+        "collider": "Box x2",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "ceiling_truss_modular",
+      "category": "Environment",
+      "model_rel_path": "Models/Environment/ceiling_truss_modular.glb",
+      "prefab_rel_path": "Prefabs/ceiling_truss_modular.prefab",
+      "collider_type": "Box",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 760,
+        "vertices": 512
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0.5,
+        "dynamic_friction": 0.4,
+        "friction": 0.4,
+        "restitution": 0,
+        "collider": "Box",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "crate_cargo_heavy",
+      "category": "Props",
+      "model_rel_path": "Models/Props/crate_cargo_heavy.glb",
+      "prefab_rel_path": "Prefabs/crate_cargo_heavy.prefab",
+      "collider_type": "Box",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 480,
+        "vertices": 340
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 45,
+        "is_static": false,
+        "static_friction": 0.65,
+        "dynamic_friction": 0.6,
+        "friction": 0.6,
+        "restitution": 0.1,
+        "collider": "Box",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "drum_volatile_liquid",
+      "category": "Props",
+      "model_rel_path": "Models/Props/drum_volatile_liquid.glb",
+      "prefab_rel_path": "Prefabs/drum_volatile_liquid.prefab",
+      "collider_type": "Cylinder",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 520,
+        "vertices": 380
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 25,
+        "is_static": false,
+        "static_friction": 0.5,
+        "dynamic_friction": 0.45,
+        "friction": 0.45,
+        "restitution": 0.1,
+        "collider": "Cylinder",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "console_control_desk",
+      "category": "Props",
+      "model_rel_path": "Models/Props/console_control_desk.glb",
+      "prefab_rel_path": "Prefabs/console_control_desk.prefab",
+      "collider_type": "Box Compound",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 1150,
+        "vertices": 820
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 80,
+        "is_static": false,
+        "static_friction": 0.7,
+        "dynamic_friction": 0.6,
+        "friction": 0.6,
+        "restitution": 0.1,
+        "collider": "Box Compound",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "server_rack_column",
+      "category": "Props",
+      "model_rel_path": "Models/Props/server_rack_column.glb",
+      "prefab_rel_path": "Prefabs/server_rack_column.prefab",
+      "collider_type": "Box",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 920,
+        "vertices": 680
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 120,
+        "is_static": false,
+        "static_friction": 0.8,
+        "dynamic_friction": 0.75,
+        "friction": 0.75,
+        "restitution": 0.1,
+        "collider": "Box",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "pioneer_avatar_suit",
+      "category": "Characters",
+      "model_rel_path": "Models/Characters/pioneer_avatar_suit.glb",
+      "prefab_rel_path": "Prefabs/pioneer_avatar_suit.prefab",
+      "collider_type": "Capsule",
+      "rig_type": "Humanoid",
+      "geometry": {
+        "triangles": 7200,
+        "vertices": 4800
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 78,
+        "is_static": false,
+        "static_friction": 0.6,
+        "dynamic_friction": 0.5,
+        "friction": 0.5,
+        "restitution": 0.1,
+        "collider": "Capsule",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "patrol_drone_sentry",
+      "category": "Characters",
+      "model_rel_path": "Models/Characters/patrol_drone_sentry.glb",
+      "prefab_rel_path": "Prefabs/patrol_drone_sentry.prefab",
+      "collider_type": "Sphere",
+      "rig_type": "Generic",
+      "geometry": {
+        "triangles": 3400,
+        "vertices": 2400
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 18,
+        "is_static": false,
+        "static_friction": 0.3,
+        "dynamic_friction": 0.25,
+        "friction": 0.25,
+        "restitution": 0.1,
+        "collider": "Sphere",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "battery_cell_pickup",
+      "category": "Pickups/UI",
+      "model_rel_path": "Models/Pickups_UI/battery_cell_pickup.glb",
+      "prefab_rel_path": "Prefabs/battery_cell_pickup.prefab",
+      "collider_type": "Box",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 320,
+        "vertices": 210
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 2.5,
+        "is_static": false,
+        "static_friction": 0.4,
+        "dynamic_friction": 0.35,
+        "friction": 0.35,
+        "restitution": 0.1,
+        "collider": "Box",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "datapad_keycard_item",
+      "category": "Pickups/UI",
+      "model_rel_path": "Models/Pickups_UI/datapad_keycard_item.glb",
+      "prefab_rel_path": "Prefabs/datapad_keycard_item.prefab",
+      "collider_type": "Box",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 260,
+        "vertices": 180
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 0.4,
+        "is_static": false,
+        "static_friction": 0.35,
+        "dynamic_friction": 0.3,
+        "friction": 0.3,
+        "restitution": 0.1,
+        "collider": "Box",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    },
+    {
+      "id": "holo_sign_waypoint",
+      "category": "Pickups/UI",
+      "model_rel_path": "Models/Pickups_UI/holo_sign_waypoint.glb",
+      "prefab_rel_path": "Prefabs/holo_sign_waypoint.prefab",
+      "collider_type": "Trigger",
+      "rig_type": "None",
+      "geometry": {
+        "triangles": 410,
+        "vertices": 290
+      },
+      "dimensions": null,
+      "pivot": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "coordinate_system": "Y-up right-handed metric",
+      "pbr": {
+        "albedo": "pending",
+        "orm": "pending",
+        "normal": "pending"
+      },
+      "lod": {
+        "lod0_ratio": 1,
+        "lod1_ratio": 0.4,
+        "lod2_ratio": 0.15,
+        "draco": true
+      },
+      "physics": {
+        "mass": 0,
+        "is_static": true,
+        "static_friction": 0,
+        "dynamic_friction": 0,
+        "friction": 0,
+        "restitution": 0,
+        "collider": "Trigger",
+        "tags": []
+      },
+      "placement_rules": null,
+      "contract_schema_version": null
+    }
+  ],
+  "asset_catalog": {
+    "total_count": 14,
+    "categories": {
+      "Environment": 5,
+      "Props": 4,
+      "Characters": 2,
+      "Pickups_UI": 3
+    },
+    "total_triangle_budget": 18780,
+    "assets": [
+      {
+        "id": "floor_grate_2x2m",
+        "category": "Environment",
+        "model_rel_path": "Models/Environment/floor_grate_2x2m.glb",
+        "prefab_rel_path": "Prefabs/floor_grate_2x2m.prefab",
+        "collider_type": "Box",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 620,
+          "vertices": 412
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 0,
+          "is_static": true,
+          "static_friction": 0.8,
+          "dynamic_friction": 0.7,
+          "friction": 0.7,
+          "restitution": 0,
+          "collider": "Box",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "wall_panel_solid_4m",
+        "category": "Environment",
+        "model_rel_path": "Models/Environment/wall_panel_solid_4m.glb",
+        "prefab_rel_path": "Prefabs/wall_panel_solid_4m.prefab",
+        "collider_type": "Box",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 480,
+          "vertices": 320
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 0,
+          "is_static": true,
+          "static_friction": 0.6,
+          "dynamic_friction": 0.5,
+          "friction": 0.5,
+          "restitution": 0,
+          "collider": "Box",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "wall_panel_window_4m",
+        "category": "Environment",
+        "model_rel_path": "Models/Environment/wall_panel_window_4m.glb",
+        "prefab_rel_path": "Prefabs/wall_panel_window_4m.prefab",
+        "collider_type": "Convex Mesh",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 840,
+          "vertices": 610
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 0,
+          "is_static": true,
+          "static_friction": 0.4,
+          "dynamic_friction": 0.3,
+          "friction": 0.3,
+          "restitution": 0,
+          "collider": "Convex Mesh",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "airlock_bulkhead_door",
+        "category": "Environment",
+        "model_rel_path": "Models/Environment/airlock_bulkhead_door.glb",
+        "prefab_rel_path": "Prefabs/airlock_bulkhead_door.prefab",
+        "collider_type": "Box x2",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 1420,
+          "vertices": 980
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 0,
+          "is_static": true,
+          "static_friction": 0.65,
+          "dynamic_friction": 0.55,
+          "friction": 0.55,
+          "restitution": 0,
+          "collider": "Box x2",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "ceiling_truss_modular",
+        "category": "Environment",
+        "model_rel_path": "Models/Environment/ceiling_truss_modular.glb",
+        "prefab_rel_path": "Prefabs/ceiling_truss_modular.prefab",
+        "collider_type": "Box",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 760,
+          "vertices": 512
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 0,
+          "is_static": true,
+          "static_friction": 0.5,
+          "dynamic_friction": 0.4,
+          "friction": 0.4,
+          "restitution": 0,
+          "collider": "Box",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "crate_cargo_heavy",
+        "category": "Props",
+        "model_rel_path": "Models/Props/crate_cargo_heavy.glb",
+        "prefab_rel_path": "Prefabs/crate_cargo_heavy.prefab",
+        "collider_type": "Box",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 480,
+          "vertices": 340
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 45,
+          "is_static": false,
+          "static_friction": 0.65,
+          "dynamic_friction": 0.6,
+          "friction": 0.6,
+          "restitution": 0.1,
+          "collider": "Box",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "drum_volatile_liquid",
+        "category": "Props",
+        "model_rel_path": "Models/Props/drum_volatile_liquid.glb",
+        "prefab_rel_path": "Prefabs/drum_volatile_liquid.prefab",
+        "collider_type": "Cylinder",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 520,
+          "vertices": 380
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 25,
+          "is_static": false,
+          "static_friction": 0.5,
+          "dynamic_friction": 0.45,
+          "friction": 0.45,
+          "restitution": 0.1,
+          "collider": "Cylinder",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "console_control_desk",
+        "category": "Props",
+        "model_rel_path": "Models/Props/console_control_desk.glb",
+        "prefab_rel_path": "Prefabs/console_control_desk.prefab",
+        "collider_type": "Box Compound",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 1150,
+          "vertices": 820
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 80,
+          "is_static": false,
+          "static_friction": 0.7,
+          "dynamic_friction": 0.6,
+          "friction": 0.6,
+          "restitution": 0.1,
+          "collider": "Box Compound",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "server_rack_column",
+        "category": "Props",
+        "model_rel_path": "Models/Props/server_rack_column.glb",
+        "prefab_rel_path": "Prefabs/server_rack_column.prefab",
+        "collider_type": "Box",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 920,
+          "vertices": 680
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 120,
+          "is_static": false,
+          "static_friction": 0.8,
+          "dynamic_friction": 0.75,
+          "friction": 0.75,
+          "restitution": 0.1,
+          "collider": "Box",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "pioneer_avatar_suit",
+        "category": "Characters",
+        "model_rel_path": "Models/Characters/pioneer_avatar_suit.glb",
+        "prefab_rel_path": "Prefabs/pioneer_avatar_suit.prefab",
+        "collider_type": "Capsule",
+        "rig_type": "Humanoid",
+        "geometry": {
+          "triangles": 7200,
+          "vertices": 4800
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 78,
+          "is_static": false,
+          "static_friction": 0.6,
+          "dynamic_friction": 0.5,
+          "friction": 0.5,
+          "restitution": 0.1,
+          "collider": "Capsule",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "patrol_drone_sentry",
+        "category": "Characters",
+        "model_rel_path": "Models/Characters/patrol_drone_sentry.glb",
+        "prefab_rel_path": "Prefabs/patrol_drone_sentry.prefab",
+        "collider_type": "Sphere",
+        "rig_type": "Generic",
+        "geometry": {
+          "triangles": 3400,
+          "vertices": 2400
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 18,
+          "is_static": false,
+          "static_friction": 0.3,
+          "dynamic_friction": 0.25,
+          "friction": 0.25,
+          "restitution": 0.1,
+          "collider": "Sphere",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "battery_cell_pickup",
+        "category": "Pickups/UI",
+        "model_rel_path": "Models/Pickups_UI/battery_cell_pickup.glb",
+        "prefab_rel_path": "Prefabs/battery_cell_pickup.prefab",
+        "collider_type": "Box",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 320,
+          "vertices": 210
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 2.5,
+          "is_static": false,
+          "static_friction": 0.4,
+          "dynamic_friction": 0.35,
+          "friction": 0.35,
+          "restitution": 0.1,
+          "collider": "Box",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "datapad_keycard_item",
+        "category": "Pickups/UI",
+        "model_rel_path": "Models/Pickups_UI/datapad_keycard_item.glb",
+        "prefab_rel_path": "Prefabs/datapad_keycard_item.prefab",
+        "collider_type": "Box",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 260,
+          "vertices": 180
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 0.4,
+          "is_static": false,
+          "static_friction": 0.35,
+          "dynamic_friction": 0.3,
+          "friction": 0.3,
+          "restitution": 0.1,
+          "collider": "Box",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      },
+      {
+        "id": "holo_sign_waypoint",
+        "category": "Pickups/UI",
+        "model_rel_path": "Models/Pickups_UI/holo_sign_waypoint.glb",
+        "prefab_rel_path": "Prefabs/holo_sign_waypoint.prefab",
+        "collider_type": "Trigger",
+        "rig_type": "None",
+        "geometry": {
+          "triangles": 410,
+          "vertices": 290
+        },
+        "dimensions": null,
+        "pivot": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "coordinate_system": "Y-up right-handed metric",
+        "pbr": {
+          "albedo": "pending",
+          "orm": "pending",
+          "normal": "pending"
+        },
+        "lod": {
+          "lod0_ratio": 1,
+          "lod1_ratio": 0.4,
+          "lod2_ratio": 0.15,
+          "draco": true
+        },
+        "physics": {
+          "mass": 0,
+          "is_static": true,
+          "static_friction": 0,
+          "dynamic_friction": 0,
+          "friction": 0,
+          "restitution": 0,
+          "collider": "Trigger",
+          "tags": []
+        },
+        "placement_rules": null,
+        "contract_schema_version": null
+      }
+    ]
+  },
+  "artifacts": {
+    "recipes": "Recipes/build_recipe.json",
+    "level_recipe": "Recipes/LevelAssemblyRecipe.json",
+    "physics_specs": "Documentation/PhysicsSpecs.json",
+    "unity_importer": "Assets/Editor/SovereignSceneAssembler.cs",
+    "unity_exporter": "Assets/Editor/UnityPackageExporter.cs",
+    "godot_importer": "addons/sovereign_importer/scene_assembler.gd",
+    "lod_optimizer": "tools/lod_optimizer.py",
+    "creation_manifest": "Creation/creation_manifest.json"
+  },
+  "generated_for": {
+    "root": "GameAssets_Cyberpunk_City",
+    "runtime": "Godot 4",
+    "platform": "WebGL"
+  }
+}

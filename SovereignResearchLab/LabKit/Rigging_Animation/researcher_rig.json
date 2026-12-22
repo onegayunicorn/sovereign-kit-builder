@@ -1,0 +1,191 @@
+{
+  "type": "rigid-part humanoid",
+  "heightMetres": 1.8,
+  "clips": [
+    "Idle",
+    "Walk",
+    "Inspect"
+  ],
+  "parts": [
+    {
+      "name": "Root",
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hips",
+      "parent": "Root",
+      "pivot": [
+        0,
+        0.92,
+        0
+      ]
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "pivot": [
+        0,
+        1.08,
+        0
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Spine",
+      "pivot": [
+        0,
+        1.5,
+        0
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "pivot": [
+        0,
+        1.62,
+        0
+      ]
+    },
+    {
+      "name": "UpperArm_L",
+      "parent": "Spine",
+      "pivot": [
+        -0.25,
+        1.4,
+        0
+      ]
+    },
+    {
+      "name": "LowerArm_L",
+      "parent": "UpperArm_L",
+      "pivot": [
+        -0.35,
+        1.12,
+        0
+      ]
+    },
+    {
+      "name": "Hand_L",
+      "parent": "LowerArm_L",
+      "pivot": [
+        -0.41,
+        0.87,
+        0
+      ]
+    },
+    {
+      "name": "UpperArm_R",
+      "parent": "Spine",
+      "pivot": [
+        0.25,
+        1.4,
+        0
+      ]
+    },
+    {
+      "name": "LowerArm_R",
+      "parent": "UpperArm_R",
+      "pivot": [
+        0.35,
+        1.12,
+        0
+      ]
+    },
+    {
+      "name": "Hand_R",
+      "parent": "LowerArm_R",
+      "pivot": [
+        0.41,
+        0.87,
+        0
+      ]
+    },
+    {
+      "name": "UpperLeg_L",
+      "parent": "Hips",
+      "pivot": [
+        -0.12,
+        0.88,
+        0
+      ]
+    },
+    {
+      "name": "LowerLeg_L",
+      "parent": "UpperLeg_L",
+      "pivot": [
+        -0.12,
+        0.48,
+        0
+      ]
+    },
+    {
+      "name": "Foot_L",
+      "parent": "LowerLeg_L",
+      "pivot": [
+        -0.12,
+        0.12,
+        0
+      ]
+    },
+    {
+      "name": "UpperLeg_R",
+      "parent": "Hips",
+      "pivot": [
+        0.12,
+        0.88,
+        0
+      ]
+    },
+    {
+      "name": "LowerLeg_R",
+      "parent": "UpperLeg_R",
+      "pivot": [
+        0.12,
+        0.48,
+        0
+      ]
+    },
+    {
+      "name": "Foot_R",
+      "parent": "LowerLeg_R",
+      "pivot": [
+        0.12,
+        0.12,
+        0
+      ]
+    },
+    {
+      "name": "Coat_L",
+      "parent": "Hips",
+      "pivot": [
+        -0.2,
+        1.02,
+        -0.08
+      ]
+    },
+    {
+      "name": "Coat_R",
+      "parent": "Hips",
+      "pivot": [
+        0.2,
+        1.02,
+        -0.08
+      ]
+    },
+    {
+      "name": "SampleVial",
+      "parent": "Hand_R",
+      "pivot": [
+        0.41,
+        0.82,
+        0.08
+      ]
+    }
+  ]
+}

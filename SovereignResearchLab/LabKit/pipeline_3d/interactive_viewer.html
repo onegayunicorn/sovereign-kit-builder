@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Cyberpunk Lab 3D Asset Inspector</title>
+<style>
+body{margin:0;overflow:hidden;background:#0a0d14;font-family:monospace;color:#7ef0d4}
+#canvas3d{width:100vw;height:100vh;display:block}
+#ui{position:absolute;top:15px;left:15px;background:rgba(10,15,25,.88);border:1px solid #2dd4bf;padding:12px;border-radius:6px;min-width:210px}
+button,select{display:block;width:100%;background:#112233;color:#7ef0d4;border:1px solid #2dd4bf;padding:8px 10px;margin:6px 0;cursor:pointer}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div id="ui"><strong>Asset Inspector</strong>
+<select id="model"><option value="humanoid">Humanoid Researcher</option><option value="lab">Cyberpunk Lab Diorama</option><option value="both">Both</option></select>
+<button id="wire">Toggle wireframe</button><button id="reset">Reset view</button>
+<div id="stats">Loading...</div></div>
+<canvas id="canvas3d"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const canvas = document.getElementById('canvas3d');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0c1017);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(0,2,5);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.target.set(0,1,0);
+scene.add(new THREE.AmbientLight(0xddeeff, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(5,10,7); scene.add(sun);
+const loader = new GLTFLoader();
+const groups = { humanoid: new THREE.Group(), lab: new THREE.Group() };
+scene.add(groups.humanoid, groups.lab);
+function countFaces(root){ let f=0; root.traverse(c=>{ if(c.isMesh){ const g=c.geometry; f += (g.index ? g.index.count : g.attributes.position.count)/3; }}); return Math.round(f); }
+function load(key, url, pos){ loader.load(url, g=>{ g.scene.position.set(...pos); groups[key].add(g.scene); document.getElementById('stats').textContent = 'Faces: ' + countFaces(groups[key]).toLocaleString(); }, undefined, e=>{ document.getElementById('stats').textContent = 'Failed to load ' + url; console.error(e); }); }
+load('humanoid', '../Models/Characters/humanoid_researcher.glb', [0,0,0.6]);
+load('lab', '../Models/Environment/cyberpunk_research_lab.glb', [0,0,0]);
+let wire=false;
+document.getElementById('model').onchange = e => { const v=e.target.value; groups.humanoid.visible = v!=='lab'; groups.lab.visible = v!=='humanoid'; };
+document.getElementById('wire').onclick = () => { wire=!wire; scene.traverse(c=>{ if(c.isMesh) c.material.wireframe = wire; }); };
+document.getElementById('reset').onclick = () => { camera.position.set(0,2,5); controls.target.set(0,1,0); };
+addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(()=>{ controls.update(); renderer.render(scene, camera); });
+</script></body></html>

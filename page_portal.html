@@ -1,0 +1,221 @@
+<section class="app-page portal-page" data-app-page="portal" aria-labelledby="portalTitle">
+  <div class="portal-shell" id="hudContainer">
+    <canvas id="vortexCanvas" aria-hidden="true"></canvas>
+    <div class="portal-scanlines" aria-hidden="true"></div>
+    <div class="portal-ui">
+      <header class="portal-telemetry">
+        <div class="portal-topbar">
+          <span id="portalCarrier" data-i18n="portal.mesh">MESH: SYNCED</span>
+          <span id="portalClock">00:00:00</span>
+          <span id="portalBattery" data-i18n="portal.power">PWR: —</span>
+        </div>
+        <div class="portal-title-row">
+          <h2 id="portalTitle" data-i18n="portal.title">Rick C-137 Portal</h2>
+          <span class="portal-badge" id="portalBadge" data-i18n="portal.online">ORCHESTRATOR ONLINE</span>
+        </div>
+        <div class="portal-coords">
+          <span><span data-i18n="portal.dim">DIM</span>: <b id="portalDim">C-137</b></span>
+          <span><span data-i18n="portal.resonance">RESONANCE</span>: <b id="portalResonance">1207</b> Hz</span>
+          <span><span data-i18n="portal.stability">STABILITY</span>: <b id="portalStability">99.8%</b></span>
+        </div>
+        <div class="portal-controls-row">
+          <label class="portal-label" for="portalBrain"><span data-i18n="portal.brain">Brain</span>
+            <select id="portalBrain">
+              <option value="auto" data-i18n="portal.brainAuto">Auto (Cloud → Pocket)</option>
+              <option value="cloud" data-i18n="portal.brainCloud">Cloud AI</option>
+              <option value="pocket" data-i18n="portal.brainPocket">Pocket (offline)</option>
+            </select>
+          </label>
+          <label class="portal-check"><input type="checkbox" id="portalVoiceToggle" checked> <span data-i18n="portal.voice">Voice</span></label>
+          <label class="portal-check"><input type="checkbox" id="portalSoundToggle" checked> <span data-i18n="portal.sound">Sound FX</span></label>
+          <button type="button" class="portal-btn portal-btn-ghost" id="portalInstallBtn" hidden data-i18n="portal.install">Install app</button>
+        </div>
+      </header>
+
+      <div class="portal-stage-wrap">
+        <div class="portal-video-stage" id="portalVideoStage">
+          <video id="portalVideo" playsinline muted loop preload="auto" aria-label="Portal twin video"></video>
+          <canvas id="portalHotspotCanvas" aria-hidden="true"></canvas>
+          <div id="portalOverlay" class="portal-overlay"></div>
+          <div class="portal-stage-empty" id="portalStageEmpty">
+            <p data-i18n="portal.stageHint">Load a short portrait video to drive the twin stage, or just chat — the vortex reacts to voice either way.</p>
+            <label class="portal-file-label"><span data-i18n="portal.loadVideo">Load video</span><input type="file" id="portalVideoInput" accept="video/*" hidden></label>
+          </div>
+          <div class="portal-stage-bar" id="portalStageBar" hidden>
+            <span id="portalTime">T: 0.00s</span>
+            <button type="button" id="portalPlayBtn" class="portal-btn portal-btn-small" data-i18n="portal.pause">Pause</button>
+            <button type="button" id="portalSpeedBtn" class="portal-btn portal-btn-small">1×</button>
+            <button type="button" id="portalCuesBtn" class="portal-btn portal-btn-small" data-i18n="portal.cues">Cues</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="portal-card" aria-live="polite">
+        <div class="portal-card-head">
+          <span data-i18n="portal.cardTitle">TWIN PORTAL // TELEMETRY</span>
+          <span id="portalStateTag" data-i18n="portal.active">ACTIVE</span>
+        </div>
+        <div class="portal-terminal" id="portalTerminal" data-i18n="portal.welcome">Portal test complete. Structure stable. You're clear to proceed.</div>
+        <div class="portal-pinned" id="portalPinned" hidden></div>
+        <canvas id="portalMeter" aria-hidden="true"></canvas>
+        <div class="portal-actions">
+          <button type="button" class="portal-btn" id="portalFireBtn" data-i18n="portal.fire">Fire portal</button>
+          <button type="button" class="portal-btn" id="portalPinBtn" data-i18n="portal.pin">Pin</button>
+          <button type="button" class="portal-btn" id="portalExportBtn" data-i18n="portal.export">Export</button>
+          <button type="button" class="portal-btn portal-btn-danger" id="portalCollapseBtn" data-i18n="portal.collapse">Collapse</button>
+        </div>
+      </div>
+
+      <div class="portal-log" id="portalLog" aria-label="Conversation"></div>
+
+      <form class="portal-capsule" id="portalForm">
+        <label class="sr-only" for="portalInput" data-i18n="portal.inputLabel">Message your twin</label>
+        <input id="portalInput" type="text" autocomplete="off" data-i18n-placeholder="portal.placeholder" placeholder="Type or speak to your twin…">
+        <button type="button" class="portal-icon-btn" id="portalMicBtn" data-i18n-aria-label="portal.mic" aria-label="Voice input">MIC</button>
+        <button type="submit" class="portal-icon-btn" id="portalSendBtn" data-i18n-aria-label="portal.send" aria-label="Send">➤</button>
+      </form>
+      <p class="portal-note" id="portalNote" data-i18n="portal.note">Cloud uses your signed-in AI credits. Pocket works fully offline with built-in replies. Voice uses platform text-to-speech.</p>
+    </div>
+  </div>
+
+  <div class="portal-grid">
+    <section class="portal-panel" aria-labelledby="portalConvertTitle">
+      <h3 id="portalConvertTitle" data-i18n="portal.convertTitle">PWA converter</h3>
+      <p data-i18n="portal.convertHint">Paste any HTML page to get installable PWA files (manifest + service worker + woven HTML).</p>
+      <label class="portal-label" for="portalConvertName"><span data-i18n="portal.convertName">App name</span><input id="portalConvertName" type="text" value="Rick C-137 Portal Interface"></label>
+      <label class="portal-label" for="portalConvertHtml"><span data-i18n="portal.convertHtml">HTML source</span><textarea id="portalConvertHtml" rows="6" spellcheck="false"></textarea></label>
+      <div class="portal-actions">
+        <button type="button" class="portal-btn" id="portalConvertBtn" data-i18n="portal.convertBtn">Convert to PWA</button>
+        <button type="button" class="portal-btn" id="portalConvertDownloadBtn" data-i18n="portal.convertDownload" disabled>Download PWA ZIP</button>
+      </div>
+      <pre class="portal-output" id="portalConvertOutput" hidden></pre>
+    </section>
+
+    <section class="portal-panel" aria-labelledby="portalBlueprintTitle">
+      <h3 id="portalBlueprintTitle" data-i18n="portal.blueprintTitle">Monorepo blueprint</h3>
+      <p data-i18n="portal.blueprintHint">Download the full sovereign monorepo scaffold: React/Tailwind/TypeScript web PWA, offline AI, Matrix, Prisma + Drizzle, Gist sync, Tauri/Capacitor shells, Docker, Vercel and GitHub Pages workflows.</p>
+      <div class="portal-actions">
+        <button type="button" class="portal-btn" id="portalBlueprintBtn" data-i18n="portal.blueprintBtn">Download monorepo ZIP</button>
+        <button type="button" class="portal-btn" id="portalStandaloneBtn" data-i18n="portal.standaloneBtn">Download standalone HTML</button>
+      </div>
+      <p class="portal-note" data-i18n="portal.blueprintNote">The live Portal above runs the same vortex, HUD and tri-brain logic in this app. The ZIP is the production scaffold for native/desktop deployment.</p>
+    </section>
+
+    <section class="portal-panel portal-panel-wide" aria-labelledby="portalAnimTitle">
+      <h3 id="portalAnimTitle" data-i18n="portal.animTitle">3D character animation test</h3>
+      <p data-i18n="portal.animHint">Procedural A-pose mannequin harness. Pick a motion, switch modes, inspect a .glb/.obj, or download the standalone test kit. A downloaded Rick GLB is binary — inspect it here or with inspect_glb.js.</p>
+      <div class="portal-anim-stage">
+        <canvas id="portalAnimCanvas" width="360" height="260" aria-label="Animated mannequin preview"></canvas>
+        <div class="portal-anim-side">
+          <label class="portal-label" for="portalMotionSelect"><span data-i18n="portal.animMotion">Motion</span>
+            <select id="portalMotionSelect"></select>
+          </label>
+          <button type="button" class="portal-btn" id="portalMotionModeBtn" data-i18n="portal.animSwitch">Switch Motion Mode</button>
+          <p class="portal-note" id="portalAnimStatus" data-i18n="portal.animProcedural">Active: Procedural Rig Test</p>
+          <label class="portal-file-label"><span data-i18n="portal.animInspect">Inspect .glb / .obj</span><input type="file" id="portalGlbInput" accept=".glb,.obj,model/gltf-binary" hidden></label>
+          <pre class="portal-output" id="portalAnimStats" hidden></pre>
+        </div>
+      </div>
+      <div class="portal-actions">
+        <button type="button" class="portal-btn" id="portalDownloadHarnessBtn" data-i18n="portal.animHarness">Download animated_test.html</button>
+        <button type="button" class="portal-btn" id="portalDownloadObjBtn" data-i18n="portal.animObj">Download test_placeholder.obj</button>
+        <button type="button" class="portal-btn" id="portalDownloadLoaderBtn" data-i18n="portal.animLoader">Download test_loader.js</button>
+        <button type="button" class="portal-btn" id="portalDownloadInspectBtn" data-i18n="portal.animInspectBtn">Download inspect_glb.js</button>
+        <button type="button" class="portal-btn" id="portalDownloadPromptsBtn" data-i18n="portal.animPrompts">Download Rick prompts</button>
+        <button type="button" class="portal-btn portal-btn-ghost" id="portalDownloadAllAnimBtn" data-i18n="portal.animKit">Download animation test kit ZIP</button>
+      </div>
+    </section>
+
+    <section class="portal-panel portal-panel-wide" aria-labelledby="portalTimelinePanelTitle">
+      <h3 id="portalTimelinePanelTitle" data-i18n="portal.tlTitle">Recursive Timeline Portal Visualization</h3>
+      <p data-i18n="portal.tlHint">Fictional portal simulation loop — story rules, not established physics. Tap Next to preview both recursive routes.</p>
+      <div class="portal-tl-visual" id="portalTimelineVisual" aria-hidden="true"></div>
+      <h4 id="portalTimelineTitle">Beat 1/7 · Root — Now</h4>
+      <p id="portalTimelineDesc"></p>
+      <p class="portal-note" id="portalTimelineScale"></p>
+      <div class="portal-actions">
+        <button type="button" class="portal-btn" id="portalTimelinePrev" data-i18n="portal.tlBack">Back</button>
+        <button type="button" class="portal-btn" id="portalTimelineNext" data-i18n="portal.tlNext">Next</button>
+        <button type="button" class="portal-btn portal-btn-small" id="portalScale01">0.1×</button>
+        <button type="button" class="portal-btn portal-btn-small" id="portalScale1">1×</button>
+        <button type="button" class="portal-btn portal-btn-small" id="portalScale10">10×</button>
+        <label class="portal-check"><input type="checkbox" id="portalTimelineBlocked"> <span data-i18n="portal.tlBlocked">Blocked transition</span></label>
+      </div>
+      <p class="portal-note"><span data-i18n="portal.tlAcceptance">Acceptance checks</span>: <b id="portalTimelineProgress">0/4</b></p>
+      <ul class="portal-tl-checks" id="portalTimelineChecks"></ul>
+      <p class="portal-note" data-i18n="portal.tlContract">C++ owns timeline state; Blueprint drives portal material and transitions. Store route, nesting depth, medium magnitude and target scale separately. Clamp scale 0.1–10, nesting to three levels; sweep before resizing.</p>
+    </section>
+
+    <section class="portal-panel portal-panel-wide" aria-labelledby="portalCharTitle">
+      <h3 id="portalCharTitle" data-i18n="portal.charTitle">Extracted character — Rick Sanchez NPC</h3>
+      <p data-i18n="portal.charHint">Everything pulled from your shared Meshy character: clay bust to full-body concept, 3D model, remesh, rig, and both video motions — plus the NPC prompts and JavaScript kit to run him in this app. The GLB itself is binary; download it from your Meshy Canvas cards and drop it beside the kit.</p>
+      <pre class="portal-output" id="portalCharSpecs"></pre>
+      <p class="portal-note"><span data-i18n="portal.charSource">Source session</span>: <a id="portalCharSourceLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="portal.charSourceLink">Open shared Meshy character</a></p>
+      <div class="portal-actions">
+        <button type="button" class="portal-btn" id="portalCharNpcBtn" data-i18n="portal.charNpc">Download RickNPC.js</button>
+        <button type="button" class="portal-btn" id="portalCharDialogueBtn" data-i18n="portal.charDialogue">Download RickDialogueService.js</button>
+        <button type="button" class="portal-btn" id="portalCharCanvasBtn" data-i18n="portal.charCanvas">Download VisualCanvas.js</button>
+        <button type="button" class="portal-btn" id="portalCharViewerBtn" data-i18n="portal.charViewer">Download RickAssetViewer.js</button>
+        <button type="button" class="portal-btn" id="portalCharMainBtn" data-i18n="portal.charMain">Download npc_main.js</button>
+        <button type="button" class="portal-btn" id="portalCharPromptsBtn" data-i18n="portal.charPrompts">Download prompts</button>
+        <button type="button" class="portal-btn" id="portalCharProfileBtn" data-i18n="portal.charProfile">Download character.json</button>
+        <button type="button" class="portal-btn portal-btn-ghost" id="portalCharKitBtn" data-i18n="portal.charKit">Download full NPC kit ZIP</button>
+      </div>
+    </section>
+
+    <section class="portal-panel portal-panel-wide" aria-labelledby="portalNpcTitle">
+      <h3 id="portalNpcTitle" data-i18n="portal.npcTitle">Rick C-137 AI NPC Live Lab</h3>
+      <p data-i18n="portal.npcHint">Live garage lab: Rick patrols between his workbench, the portal, and you. Talk to him — traits shift, expressions change, and he remembers what matters. Drag the canvas to reposition him, or pick your downloaded rick_animated.glb to register it.</p>
+      <div class="portal-npc-layout">
+        <div class="portal-npc-stage">
+          <canvas id="portalNpcCanvas" width="640" height="420" aria-label="Rick NPC lab canvas"></canvas>
+          <p class="portal-note" id="portalNpcGlbStatus" hidden></p>
+          <label class="portal-file-label"><span data-i18n="portal.npcGlb">Register rick_animated.glb</span><input type="file" id="portalNpcGlbInput" accept=".glb,model/gltf-binary" hidden></label>
+        </div>
+        <div class="portal-npc-side">
+          <div class="portal-npc-head"><span class="portal-npc-dot" aria-hidden="true"></span><b>Rick Sanchez (C-137)</b></div>
+          <p class="portal-note"><span data-i18n="portal.npcStatus">Status</span>: <span id="portalNpcTask" data-i18n="portal.npcIdling">Idling</span></p>
+          <div class="portal-npc-traits">
+            <div class="portal-npc-trait"><span data-i18n="portal.npcImpatience">Impatience</span><span class="portal-npc-bar"><span id="portalNpcImpatience" style="width:75%"></span></span></div>
+            <div class="portal-npc-trait"><span data-i18n="portal.npcNihilism">Nihilism</span><span class="portal-npc-bar"><span id="portalNpcNihilism" style="width:90%"></span></span></div>
+            <div class="portal-npc-trait"><span data-i18n="portal.npcInebriation">Inebriation</span><span class="portal-npc-bar"><span id="portalNpcInebriation" style="width:60%"></span></span></div>
+            <div class="portal-npc-trait"><span data-i18n="portal.npcExpression">Expression</span><span class="portal-tag" id="portalNpcExpression">Cynical Smirk</span></div>
+          </div>
+          <p class="portal-label" data-i18n="portal.npcNav">Path navigation</p>
+          <div class="portal-actions">
+            <button type="button" class="portal-btn portal-btn-small" data-npc-wp="workbench" data-i18n="portal.npcWpBench">Workbench</button>
+            <button type="button" class="portal-btn portal-btn-small" data-npc-wp="portal" data-i18n="portal.npcWpPortal">Portal</button>
+            <button type="button" class="portal-btn portal-btn-small" data-npc-wp="player" data-i18n="portal.npcWpPlayer">Center Focus</button>
+          </div>
+          <p class="portal-label"><span data-i18n="portal.npcMemory">Memory Bank</span> (<span id="portalNpcMemoryCount">0</span>)</p>
+          <ul class="portal-npc-memory" id="portalNpcMemoryList"></ul>
+          <div class="portal-npc-chatlog" id="portalNpcChatLog" aria-live="polite"></div>
+          <form class="portal-capsule" id="portalNpcForm">
+            <label class="sr-only" for="portalNpcInput" data-i18n="portal.npcInputLabel">Talk to Rick</label>
+            <input id="portalNpcInput" type="text" autocomplete="off" data-i18n-placeholder="portal.npcPlaceholder" placeholder="Talk to Rick (e.g. My name is Morty, Teach me science)">
+            <button type="submit" class="portal-icon-btn" data-i18n-aria-label="portal.send" aria-label="Send">➤</button>
+          </form>
+        </div>
+      </div>
+      <div class="portal-actions">
+        <button type="button" class="portal-btn" id="portalNpcDownloadHtmlBtn" data-i18n="portal.npcDlHtml">Download index.html</button>
+        <button type="button" class="portal-btn" id="portalNpcDownloadCssBtn" data-i18n="portal.npcDlCss">Download style.css</button>
+        <button type="button" class="portal-btn" id="portalNpcDownloadJsBtn" data-i18n="portal.npcDlJs">Download app.js</button>
+        <button type="button" class="portal-btn portal-btn-ghost" id="portalNpcDownloadZipBtn" data-i18n="portal.npcDlZip">Download Live Lab ZIP</button>
+      </div>
+      <p class="portal-note" data-i18n="portal.npcRunNote">Standalone files: save index.html, style.css and app.js together, serve the folder, and drop your downloaded rick_animated.glb beside app.js — the lab auto-loads it.</p>
+    </section>
+
+    <section class="portal-panel" aria-labelledby="portalMatrixTitle">
+      <h3 id="portalMatrixTitle" data-i18n="portal.matrixTitle">AI answer → gesture matrix</h3>
+      <ul class="portal-matrix">
+        <li><b data-i18n="portal.mGreet">Greeting</b><span data-i18n="portal.mGreetCopy">Wave, warm smile, gaze to user</span></li>
+        <li><b data-i18n="portal.mExplain">Explaining</b><span data-i18n="portal.mExplainCopy">Point at telemetry card via IK</span></li>
+        <li><b data-i18n="portal.mAlert">Alert</b><span data-i18n="portal.mAlertCopy">Fist, stability flash, palm sweep</span></li>
+        <li><b data-i18n="portal.mThink">Deliberating</b><span data-i18n="portal.mThinkCopy">Finger to temple, upward gaze</span></li>
+        <li><b data-i18n="portal.mChoice">Choice</b><span data-i18n="portal.mChoiceCopy">Both palms up, branch buttons</span></li>
+        <li><b data-i18n="portal.mFire">Discharge</b><span data-i18n="portal.mFireCopy">Grip pose, vortex surge</span></li>
+      </ul>
+    </section>
+  </div>
+</section>

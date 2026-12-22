@@ -1,0 +1,132 @@
+<section id="tripoPage" class="tripo-page" data-app-page="tripo" hidden aria-labelledby="tripoTitle">
+  <div class="page-heading tripo-heading">
+    <div>
+      <p class="section-kicker" data-i18n="tripo.kicker">DCC BRIDGE / LOCAL PROTOCOL LAB</p>
+      <h2 id="tripoTitle" data-i18n="tripo.title">Tripo3D engine bridge workspace</h2>
+      <p data-i18n="tripo.lede">Connect to a running Maya, Blender, Godot, Unity, or Unreal bridge, inspect the chunked protocol, and download clearly marked integration scaffolds.</p>
+    </div>
+    <span id="tripoConnectionBadge" class="tripo-connection-badge" data-state="offline"><i></i><span data-i18n="tripo.offline">Offline</span></span>
+  </div>
+
+  <div class="tripo-notice" role="note">
+    <strong data-i18n="tripo.noticeTitle">Browser lab, not an engine installer</strong>
+    <p data-i18n="tripo.noticeCopy">Engine plugins must run inside their DCC. Downloads here are editable scaffolds and guides, not official Tripo binaries. A hosted HTTPS page may block local ws:// connections; use a local server or a secure wss:// endpoint.</p>
+  </div>
+
+  <div class="tripo-primary-grid">
+    <article class="panel tripo-panel tripo-connection-panel" aria-labelledby="tripoConnectTitle">
+      <div class="tripo-panel-heading">
+        <div><p class="section-kicker" data-i18n="tripo.connectKicker">01 / LIVE CONNECTION</p><h3 id="tripoConnectTitle" data-i18n="tripo.connectTitle">Bridge connection</h3></div>
+        <span id="tripoProtocolBadge" class="tripo-mini-badge">WS · JSON + BINARY</span>
+      </div>
+      <form id="tripoConnectionForm" class="tripo-connection-form">
+        <div class="tripo-endpoint-field">
+          <label class="field-label" for="tripoEndpoint" data-i18n="tripo.endpointLabel">WebSocket endpoint</label>
+          <input id="tripoEndpoint" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="ws://127.0.0.1:PORT" data-i18n-placeholder="tripo.endpointPlaceholder" required>
+          <small data-i18n="tripo.endpointHint">Use the port from your plugin’s constants. The port is not guessed by this app.</small>
+        </div>
+        <div class="tripo-connection-actions">
+          <button id="tripoConnectButton" class="button button-primary" type="submit" data-i18n="tripo.connect">Connect &amp; handshake</button>
+          <button id="tripoDisconnectButton" class="button button-ghost" type="button" disabled data-i18n="tripo.disconnect">Disconnect</button>
+          <button id="tripoPingButton" class="button button-ghost" type="button" disabled data-i18n="tripo.ping">Send ping</button>
+        </div>
+      </form>
+      <p id="tripoConnectionStatus" class="tripo-status" role="status" aria-live="polite" data-i18n="tripo.idle">Not connected. Start the engine bridge, enter its endpoint, then connect.</p>
+      <dl class="tripo-telemetry">
+        <div><dt data-i18n="tripo.telemetryState">State</dt><dd id="tripoStateValue" data-i18n="tripo.offline">Offline</dd></div>
+        <div><dt data-i18n="tripo.telemetryClient">Client</dt><dd id="tripoClientValue">—</dd></div>
+        <div><dt data-i18n="tripo.telemetryLatency">Last ping</dt><dd id="tripoLatencyValue">—</dd></div>
+        <div><dt data-i18n="tripo.telemetryProtocol">Protocol</dt><dd id="tripoProtocolValue">1.0.0</dd></div>
+      </dl>
+    </article>
+
+    <article class="panel tripo-panel" aria-labelledby="tripoTransferTitle">
+      <div class="tripo-panel-heading">
+        <div><p class="section-kicker" data-i18n="tripo.transferKicker">02 / CHUNKED TRANSFER</p><h3 id="tripoTransferTitle" data-i18n="tripo.transferTitle">Send a model</h3></div>
+        <span id="tripoTransferCount" class="tripo-mini-badge">0 / 0</span>
+      </div>
+      <form id="tripoTransferForm" class="tripo-transfer-form">
+        <label class="field-label" for="tripoModelFile" data-i18n="tripo.fileLabel">Model or archive</label>
+        <input id="tripoModelFile" type="file" accept=".glb,.gltf,.fbx,.obj,.zip" disabled>
+        <div class="tripo-transfer-options">
+          <div><label class="field-label" for="tripoChunkSize" data-i18n="tripo.chunkLabel">Chunk size</label><select id="tripoChunkSize" disabled><option value="1048576">1 MB</option><option value="5242880" selected>5 MB</option></select></div>
+          <button id="tripoSendButton" class="button button-primary" type="submit" disabled data-i18n="tripo.send">Send file</button>
+        </div>
+      </form>
+      <div class="tripo-progress-block">
+        <div><span id="tripoFileName" data-i18n="tripo.noFile">No file selected</span><strong id="tripoProgressText">0%</strong></div>
+        <progress id="tripoTransferProgress" max="100" value="0" aria-label="File transfer progress" data-i18n-aria-label="tripo.progressLabel"></progress>
+      </div>
+      <p id="tripoTransferStatus" class="tripo-status" role="status" aria-live="polite" data-i18n="tripo.transferIdle">Connect and choose a file to begin.</p>
+      <p class="tripo-field-hint" data-i18n="tripo.transferHint">Each binary frame contains a JSON header followed by one chunk. The client waits for every ACK and reports import results separately.</p>
+    </article>
+  </div>
+
+  <div class="tripo-secondary-grid">
+    <article class="panel tripo-panel tripo-engine-panel" aria-labelledby="tripoEngineTitle">
+      <div class="tripo-panel-heading"><div><p class="section-kicker" data-i18n="tripo.engineKicker">03 / ENGINE GUIDES</p><h3 id="tripoEngineTitle" data-i18n="tripo.engineTitle">Choose your DCC</h3></div></div>
+      <div id="tripoEngineList" class="tripo-engine-list" role="group" aria-label="Engine guides" data-i18n-aria-label="tripo.engineListLabel"></div>
+      <div class="tripo-guide">
+        <div class="tripo-guide-title"><div><span id="tripoEngineVersion" class="tripo-mini-badge"></span><h4 id="tripoEngineName"></h4></div><a id="tripoTutorialLink" class="button button-small button-ghost" href="https://www.tripo3d.ai/blog/tripo-dcc-bridge-guide-hub" target="_blank" rel="noopener noreferrer" data-i18n="tripo.tutorial">Official tutorial</a></div>
+        <p id="tripoEngineDescription"></p>
+        <ol id="tripoInstallSteps" class="tripo-install-steps"></ol>
+        <div class="tripo-import-path"><span data-i18n="tripo.importPath">Imported asset structure</span><pre id="tripoImportPath"></pre></div>
+        <div class="tripo-guide-actions">
+          <button id="tripoDownloadEngineButton" class="button button-primary" type="button" data-i18n="tripo.downloadEngine">Download engine scaffold</button>
+          <button id="tripoCopyCommandButton" class="button button-ghost" type="button" data-i18n="tripo.copyCommand">Copy install command</button>
+        </div>
+        <p id="tripoGuideStatus" class="tripo-status" role="status" aria-live="polite"></p>
+      </div>
+    </article>
+
+    <article class="panel tripo-panel" aria-labelledby="tripoUiTitle">
+      <div class="tripo-panel-heading"><div><p class="section-kicker" data-i18n="tripo.uiKicker">04 / PANEL PREVIEW</p><h3 id="tripoUiTitle" data-i18n="tripo.uiTitle">DCC interface map</h3></div></div>
+      <div class="tripo-dcc-window">
+        <div class="tripo-dcc-titlebar"><span id="tripoPanelEngine">Maya</span><i></i></div>
+        <div class="tripo-dcc-body">
+          <div class="tripo-dcc-status"><span class="tripo-status-dot"></span><strong id="tripoPanelStatus">Disconnected</strong></div>
+          <label data-i18n="tripo.panelEndpoint">Bridge endpoint</label>
+          <div id="tripoPanelEndpoint" class="tripo-dcc-input">ws://127.0.0.1:PORT</div>
+          <div class="tripo-dcc-buttons"><span data-i18n="tripo.panelStart">Start server</span><span data-i18n="tripo.panelStop">Stop</span></div>
+          <progress id="tripoPanelProgress" max="100" value="0" aria-label="DCC panel progress" data-i18n-aria-label="tripo.panelProgressLabel"></progress>
+          <p id="tripoPanelMessage" data-i18n="tripo.panelIdle">Waiting for a client connection.</p>
+        </div>
+      </div>
+      <p class="tripo-field-hint" data-i18n="tripo.uiHint">This is a visual map of the supplied panel workflow. Use the downloaded engine source to build the real DCC UI.</p>
+    </article>
+  </div>
+
+  <div class="tripo-tertiary-grid">
+    <article class="panel tripo-panel" aria-labelledby="tripoLogTitle">
+      <div class="tripo-panel-heading"><div><p class="section-kicker" data-i18n="tripo.logKicker">05 / PROTOCOL MONITOR</p><h3 id="tripoLogTitle" data-i18n="tripo.logTitle">Message log</h3></div><button id="tripoClearLogButton" class="button button-small button-ghost" type="button" data-i18n="tripo.clearLog">Clear</button></div>
+      <ol id="tripoLog" class="tripo-log" aria-live="polite" aria-relevant="additions"></ol>
+      <p id="tripoLogEmpty" class="tripo-empty" data-i18n="tripo.logEmpty">No messages yet. Connection and transfer events will appear here.</p>
+    </article>
+
+    <article class="panel tripo-panel" aria-labelledby="tripoSourceTitle">
+      <div class="tripo-panel-heading"><div><p class="section-kicker" data-i18n="tripo.sourceKicker">06 / SOURCE &amp; CONTENT</p><h3 id="tripoSourceTitle" data-i18n="tripo.sourceTitle">Exportable reference files</h3></div></div>
+      <label class="field-label" for="tripoSourceSelect" data-i18n="tripo.sourceLabel">Reference file</label>
+      <select id="tripoSourceSelect"></select>
+      <pre id="tripoSourcePreview" class="tripo-source-preview" tabindex="0"></pre>
+      <div class="tripo-source-actions"><button id="tripoDownloadSourceButton" class="button button-ghost" type="button" data-i18n="tripo.downloadSource">Download selected file</button><button id="tripoDownloadBundleButton" class="button button-ghost" type="button" data-i18n="tripo.downloadBundle">Download full reference ZIP</button></div>
+    </article>
+  </div>
+
+  <article class="panel tripo-panel tripo-content-panel" aria-labelledby="tripoContentTitle">
+    <div class="tripo-panel-heading"><div><p class="section-kicker" data-i18n="tripo.contentKicker">07 / CONTENT MANIFEST</p><h3 id="tripoContentTitle" data-i18n="tripo.contentTitle">Supplied community asset record</h3></div><button id="tripoDownloadContentButton" class="button button-small button-ghost" type="button" data-i18n="tripo.downloadContent">Download metadata JSON</button></div>
+    <div class="tripo-content-grid">
+      <dl class="tripo-content-facts">
+        <div><dt data-i18n="tripo.contentTitleLabel">Title</dt><dd id="tripoContentName"></dd></div>
+        <div><dt data-i18n="tripo.contentCollection">Collection</dt><dd id="tripoContentCollection"></dd></div>
+        <div><dt data-i18n="tripo.contentDimensions">Dimensions</dt><dd id="tripoContentDimensions"></dd></div>
+        <div><dt data-i18n="tripo.contentFormat">Format / size</dt><dd id="tripoContentFormat"></dd></div>
+        <div><dt data-i18n="tripo.contentColor">Average color</dt><dd id="tripoContentColor"></dd></div>
+        <div><dt data-i18n="tripo.contentDuplicates">Duplicates</dt><dd id="tripoContentDuplicates"></dd></div>
+      </dl>
+      <div class="tripo-content-paths"><span data-i18n="tripo.contentPaths">Recorded source paths</span><pre id="tripoContentPaths"></pre><small data-i18n="tripo.contentNote">Metadata only: the referenced image bytes were not supplied, so this panel does not claim to display or export the image.</small></div>
+    </div>
+    <div class="tripo-history-heading"><h4 data-i18n="tripo.historyTitle">Transfer history</h4><button id="tripoClearHistoryButton" class="button button-small button-ghost" type="button" data-i18n="tripo.clearHistory">Clear history</button></div>
+    <ul id="tripoHistoryList" class="tripo-history-list"></ul>
+    <p id="tripoHistoryEmpty" class="tripo-empty" data-i18n="tripo.historyEmpty">No transfers recorded in this browser.</p>
+  </article>
+</section>

@@ -1,0 +1,24 @@
+{
+  "states": [
+    "draft",
+    "staged",
+    "queued",
+    "running",
+    "processing",
+    "complete",
+    "needs_review",
+    "failed",
+    "cancelled",
+    "offline_staged"
+  ],
+  "required": [
+    "id",
+    "prompt",
+    "brief",
+    "state",
+    "provider",
+    "timestamps",
+    "output",
+    "manifestVersion"
+  ]
+}
